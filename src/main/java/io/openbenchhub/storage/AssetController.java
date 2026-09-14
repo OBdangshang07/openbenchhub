@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class AssetController {
     private final AssetService service; private final LocalStorage storage; private final RequestLimits limits;
     public AssetController(AssetService service, LocalStorage storage, RequestLimits limits) { this.service = service; this.storage = storage; this.limits = limits; }
+    @GetMapping("/mine") public io.openbenchhub.common.PageResult<AssetService.AssetView> mine(@AuthenticationPrincipal Actor actor,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size) {return service.mine(actor,page,size);}
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE) @ResponseStatus(HttpStatus.CREATED)
     public AssetService.AssetView upload(@AuthenticationPrincipal Actor actor, @RequestParam String purpose, @RequestPart MultipartFile file) throws IOException {
         limits.check("upload:" + actor.id(), 30); return service.upload(actor, purpose, file);

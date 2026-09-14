@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 
 @Entity @Table(name = "evaluations")
 public class Evaluation extends BaseEntity {
+    @Column(length = 36) public String supersedesId;
+    @Column(nullable = false) public int reviewRound;
     @Column(length = 36, nullable = false) public String submissionId;
     @Column(length = 36, nullable = false) public String versionId;
     @Column(length = 36, nullable = false) public String evaluatorId;

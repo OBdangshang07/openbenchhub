@@ -1,0 +1,26 @@
+{
+  "kind": "MATH_STRUCTURED",
+  "timeoutSeconds": 1,
+  "memoryMiB": 64,
+  "cases": [],
+  "questions": [
+    {
+      "id": "fraction",
+      "type": "RATIONAL",
+      "expected": "1/2",
+      "unit": "",
+      "absoluteTolerance": "0",
+      "relativeTolerance": "0",
+      "weight": 1
+    },
+    {
+      "id": "distance",
+      "type": "DECIMAL",
+      "expected": "1.25",
+      "unit": "m",
+      "absoluteTolerance": "0.001",
+      "relativeTolerance": "0",
+      "weight": 1
+    }
+  ]
+}

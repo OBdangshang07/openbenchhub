@@ -22,7 +22,7 @@ public class SubmissionController {
     @GetMapping("/submissions/{id}") public SubmissionService.View detail(@AuthenticationPrincipal Actor actor, @PathVariable String id) { return service.detail(id, actor); }
     @GetMapping("/versions/{versionId}/submissions") public PageResult<SubmissionService.View> list(@PathVariable String versionId,
         @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) { return service.list(versionId, page, size); }
-    @GetMapping("/me/submissions") public List<SubmissionService.View> mine(@AuthenticationPrincipal Actor actor) { return service.mine(actor); }
+    @GetMapping("/me/submissions") public PageResult<SubmissionService.View> mine(@AuthenticationPrincipal Actor actor,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size) { return service.mine(actor,page,size); }
     @PostMapping("/admin/submissions/{id}/hide") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void hide(@AuthenticationPrincipal Actor actor, @PathVariable String id, @Valid @RequestBody BenchmarkService.Note input) { service.hide(actor, id, input.note()); }
 }

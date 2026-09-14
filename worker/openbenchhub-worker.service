@@ -1,0 +1,23 @@
+[Unit]
+Description=OpenBenchHub isolated execution worker
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=obh-worker
+Group=obh-worker
+SupplementaryGroups=docker
+EnvironmentFile=/etc/openbenchhub/worker.env
+WorkingDirectory=/opt/openbenchhub/worker
+ExecStart=/usr/bin/python3 /opt/openbenchhub/worker/worker.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/openbenchhub-worker
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

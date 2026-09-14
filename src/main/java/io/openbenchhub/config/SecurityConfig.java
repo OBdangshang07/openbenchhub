@@ -41,9 +41,10 @@ public class SecurityConfig {
             .requestCache(c -> c.disable()).httpBasic(c -> c.disable()).formLogin(c -> c.disable())
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/error", "/actuator/health", "/v3/api-docs/**", "/docs", "/swagger-ui/**").permitAll()
+                .requestMatchers("/internal/worker/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/versions/*/numeric-key").authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/v1/catalog", "/api/v1/benchmarks/**", "/api/v1/versions/**", "/api/v1/submissions/**", "/api/v1/assets/*/download", "/b/**", "/internal/preview/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/versions/*/numeric-key", "/api/v1/versions/*/grader/private").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/catalog", "/api/v1/collections/**", "/api/v1/models", "/api/v1/harnesses", "/api/v1/suites/**", "/api/v1/benchmarks/**", "/api/v1/versions/**", "/api/v1/submissions/**", "/api/v1/assets/*/download", "/b/**", "/internal/preview/**").permitAll()
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint((req, res, ex) -> error(res, 401, "UNAUTHENTICATED", json))
@@ -97,9 +98,9 @@ public class SecurityConfig {
     @Bean org.springdoc.core.customizers.OpenApiCustomizer operationSecurity() {
         return api -> api.getPaths().forEach((path, item) -> item.readOperationsMap().forEach((method, operation) -> {
             boolean anonymous = method == io.swagger.v3.oas.models.PathItem.HttpMethod.GET &&
-                (path.equals("/api/v1/catalog") || path.startsWith("/b/") || path.startsWith("/api/v1/benchmarks") ||
+                (path.equals("/api/v1/catalog") || path.startsWith("/api/v1/collections") || path.equals("/api/v1/models") || path.equals("/api/v1/harnesses") || path.startsWith("/api/v1/suites") || path.startsWith("/b/") || path.startsWith("/api/v1/benchmarks") ||
                  path.startsWith("/api/v1/submissions") || path.startsWith("/api/v1/versions") || path.matches("/api/v1/assets/[^/]+/download")) &&
-                 !path.endsWith("/numeric-key");
+                 !path.endsWith("/numeric-key") && !path.endsWith("/grader/private");
             anonymous |= method == io.swagger.v3.oas.models.PathItem.HttpMethod.POST &&
                 (path.equals("/api/v1/auth/register") || path.equals("/api/v1/auth/login"));
             operation.setSecurity(anonymous ? List.of() : List.of(new SecurityRequirement().addList("bearerAuth")));

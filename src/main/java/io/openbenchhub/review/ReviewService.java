@@ -20,12 +20,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Service
 public class ReviewService {
+    private final Db db;
     private final BlindPairs pairs; private final Submissions submissions; private final SubmissionService submissionService;
     private final BenchmarkService benchmarks; private final Evaluations evaluations; private final Assets assets;
     private final Json json; private final Audit audit; private final String previewBase; private final SecureRandom random = new SecureRandom();
     public ReviewService(BlindPairs pairs, Submissions submissions, SubmissionService submissionService, BenchmarkService benchmarks,
-        Evaluations evaluations, Assets assets, Json json, Audit audit, @Value("${app.preview-base-url}") String previewBase) {
-        this.pairs = pairs; this.submissions = submissions; this.submissionService = submissionService; this.benchmarks = benchmarks;
+        Evaluations evaluations, Assets assets, Json json, Audit audit, Db db, @Value("${app.preview-base-url}") String previewBase) {
+        this.db=db; this.pairs = pairs; this.submissions = submissions; this.submissionService = submissionService; this.benchmarks = benchmarks;
         this.evaluations = evaluations; this.assets = assets; this.json = json; this.audit = audit; this.previewBase = previewBase.replaceAll("/+$", "");
     }
     public enum Choice { LEFT, RIGHT, TIE, ABSTAIN }
@@ -38,7 +39,7 @@ public class ReviewService {
     public record RubricInput(@NotNull ReviewStatus status, @NotNull @Size(max = 20) Map<String, @Valid Rating> ratings,
         @NotBlank @Size(max = 4000) String note) {}
     public record EvaluationView(String id, String method, String rubricHash, String status, @Schema(nullable = true) BigDecimal score,
-        com.fasterxml.jackson.databind.JsonNode details, Instant createdAt) {}
+        com.fasterxml.jackson.databind.JsonNode details, Instant createdAt, @Schema(nullable=true) String supersedesId, boolean current) {}
     public record ArtifactCount(String submissionId, int wins, int losses, int ties, int abstentions) {}
     public record Statistics(String versionId, String interpretation, int completedVotes, int uniqueVoters, List<ArtifactCount> artifacts) {}
 
@@ -82,13 +83,21 @@ public class ReviewService {
         if (!Set.of("left", "right").contains(slot)) throw ApiException.missing();
         return submissionService.publicSubmission(slot.equals("left") ? pair.leftId : pair.rightId);
     }
-    @Transactional public EvaluationView rubric(Actor actor, String submissionId, RubricInput input) {
-        actor.requireAdmin(); var submission = submissionService.publicSubmission(submissionId);
+    @Transactional public EvaluationView rubric(Actor actor, String submissionId, RubricInput input) { return rubricRecord(actor,submissionId,input,null); }
+    @Transactional public EvaluationView correction(Actor actor,String evaluationId,RubricInput input) {
+        var prior=evaluations.findById(evaluationId).orElseThrow(ApiException::missing);
+        if(!prior.evaluatorId.equals(actor.id()) || !prior.method.equals("HUMAN_RUBRIC_V1")) throw ApiException.forbidden();
+        if(evaluations.existsBySupersedesId(evaluationId)) throw ApiException.conflict("Review already superseded");
+        return rubricRecord(actor,prior.submissionId,input,prior);
+    }
+    private EvaluationView rubricRecord(Actor actor,String submissionId,RubricInput input,Evaluation prior) {
+        var submission = submissionService.publicSubmission(submissionId);
+        ResearchController.authorizeReviewer(db,actor,submissionId,submission.ownerId);
         if (submission.ownerId.equals(actor.id())) throw ApiException.forbidden();
         var version = benchmarks.published(submission.versionId); var spec = benchmarks.spec(version);
         if (spec.evaluation().mode() != BenchmarkSpec.EvaluationMode.HUMAN_RUBRIC) throw ApiException.bad("This benchmark does not use human rubric evaluation");
         String hash = Json.hash(json.canonical(spec.evaluation())); String method = "HUMAN_RUBRIC_V1";
-        if (evaluations.existsBySubmissionIdAndEvaluatorIdAndMethodAndRubricHash(submissionId, actor.id(), method, hash))
+        if (prior == null && evaluations.existsBySubmissionIdAndEvaluatorIdAndMethodAndRubricHash(submissionId, actor.id(), method, hash))
             throw ApiException.conflict("This reviewer has already submitted a review for this rubric");
         BigDecimal score = null;
         if (input.status == ReviewStatus.COMPLETED) {
@@ -99,7 +108,9 @@ public class ReviewService {
         } else if (!input.ratings.isEmpty()) throw ApiException.bad("UNVERIFIABLE reviews must leave ratings empty");
         var evaluation = new Evaluation(); evaluation.submissionId = submission.id; evaluation.versionId = version.id;
         evaluation.evaluatorId = actor.id(); evaluation.method = method; evaluation.rubricHash = hash; evaluation.status = input.status.name();
+        evaluation.supersedesId=prior==null?null:prior.id; evaluation.reviewRound=prior==null?0:prior.reviewRound+1;
         evaluation.score = score; evaluation.detailsJson = json.write(input); evaluations.saveAndFlush(evaluation);
+        db.jdbc.update("update review_assignments set status='COMPLETED' where submission_id=? and reviewer_id=? and status='ASSIGNED'",submissionId,actor.id());
         audit.record(actor.id(), "RUBRIC_REVIEW_RECORDED", submission.id, evaluation.id); return evaluationView(evaluation);
     }
     public List<EvaluationView> evaluations(String id, Actor actor) {
@@ -150,5 +161,5 @@ public class ReviewService {
         return new BlindArtifact(submission.textContent, site ? previewBase + "/pairs/" + pair.id + "/" + slot + "/index.html" : null, submission.assetId != null && !site);
     }
     private VoteView voteView(BlindPair pair) { return new VoteView(pair.id, Choice.valueOf(pair.choice), pair.votedAt, pair.leftId, pair.rightId); }
-    private EvaluationView evaluationView(Evaluation e) { return new EvaluationView(e.id, e.method, e.rubricHash, e.status, e.score, json.tree(e.detailsJson), e.createdAt); }
+    private EvaluationView evaluationView(Evaluation e) { return new EvaluationView(e.id, e.method, e.rubricHash, e.status, e.score, json.tree(e.detailsJson), e.createdAt, e.supersedesId, !evaluations.existsBySupersedesId(e.id)); }
 }

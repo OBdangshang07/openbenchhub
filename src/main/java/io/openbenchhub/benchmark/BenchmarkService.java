@@ -17,11 +17,12 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Service
 public class BenchmarkService {
+    private final io.openbenchhub.execution.GraderService graders;
     private final Benchmarks benchmarks; private final Versions versions; private final Bookmarks bookmarks;
     private final AssetService assets; private final Json json; private final Audit audit; private final String base;
     public BenchmarkService(Benchmarks benchmarks, Versions versions, Bookmarks bookmarks, AssetService assets,
-            Json json, Audit audit, @Value("${app.public-base-url}") String base) {
-        this.benchmarks = benchmarks; this.versions = versions; this.bookmarks = bookmarks;
+            Json json, Audit audit, io.openbenchhub.execution.GraderService graders, @Value("${app.public-base-url}") String base) {
+        this.graders = graders; this.benchmarks = benchmarks; this.versions = versions; this.bookmarks = bookmarks;
         this.assets = assets; this.json = json; this.audit = audit; this.base = base.replaceAll("/+$", "");
     }
     public record CreateInput(@NotBlank @Pattern(regexp = "[a-z0-9]+(?:-[a-z0-9]+)*") @Size(max = 80) String slug,
@@ -58,7 +59,7 @@ public class BenchmarkService {
         var version = mutable(actor, id);
         if (version.revision != input.expectedRevision) throw ApiException.conflict("Version changed; reload before editing");
         validate(input.spec, benchmarks.findById(version.benchmarkId).orElseThrow().ownerId);
-        setSpec(version, input.spec); version.answerKeyJson = null; version.evaluatorHash = null;
+        setSpec(version, input.spec); graders.clear(id); version.answerKeyJson = null; version.evaluatorHash = null;
         version.status = "DRAFT"; versions.saveAndFlush(version);
         audit.record(actor.id(), "VERSION_UPDATED", id, ""); return view(version, true);
     }
@@ -85,6 +86,7 @@ public class BenchmarkService {
         validate(spec, benchmarks.findById(version.benchmarkId).orElseThrow().ownerId);
         if (spec.evaluation().mode() == BenchmarkSpec.EvaluationMode.NUMERIC_EXACT && version.answerKeyJson == null)
             throw ApiException.bad("Configure the private numeric answer key before submitting for review");
+        if (io.openbenchhub.execution.GraderService.needs(spec) && !graders.exists(id)) throw ApiException.bad("Configure the private grader before review");
         version.status = "IN_REVIEW"; versions.saveAndFlush(version);
         audit.record(actor.id(), "REVIEW_REQUESTED", id, ""); return view(version, true);
     }
@@ -127,15 +129,12 @@ public class BenchmarkService {
         return versions.findByBenchmarkIdOrderByCreatedAtDesc(benchmark.id).stream()
             .filter(v -> owner || (benchmark.active && v.status.equals("PUBLISHED"))).map(v -> view(v, owner)).toList();
     }
-    public List<VersionView> mine(Actor actor) {
-        return benchmarks.findByOwnerIdOrderByCreatedAtDesc(actor.id()).stream()
-            .flatMap(b -> versions.findByBenchmarkIdOrderByCreatedAtDesc(b.id).stream()).map(v -> view(v, true)).toList();
-    }
+    public PageResult<VersionView> mine(Actor actor,int page,int size) { Db.offset(page,size);return PageResult.of(versions.owned(actor.id(),PageRequest.of(page,size,Sort.by("createdAt").descending())).map(v->view(v,true))); }
     public List<VersionView> pending(Actor actor) { actor.requireAdmin(); return versions.findByStatusOrderByCreatedAtAsc("IN_REVIEW").stream().map(v -> view(v, true)).toList(); }
-    public PageResult<Card> catalog(String category, String query, int page, int size) {
-        if (page < 0 || size < 1 || size > 100 || query.length() > 100) throw ApiException.bad("Invalid pagination or search length");
+    public PageResult<Card> catalog(String category, String query, String tag, int page, int size) {
+        if (page < 0 || page > 10000 || (tag != null && tag.length()>40) || size < 1 || size > 100 || query.length() > 100) throw ApiException.bad("Invalid pagination or search length");
         if (category != null) try { BenchmarkSpec.Category.valueOf(category); } catch (IllegalArgumentException ex) { throw ApiException.bad("Unknown category"); }
-        return PageResult.of(versions.catalog(category, query.replace("%", "").replace("_", ""), PageRequest.of(page, size, Sort.by("publishedAt").descending())).map(this::card));
+        return PageResult.of(versions.catalog(category, query.replace("%", "").replace("_", ""), tag, PageRequest.of(page, size, Sort.by("publishedAt").descending())).map(this::card));
     }
     @Transactional public void bookmark(Actor actor, String slug, boolean enabled) {
         var benchmark = bySlug(slug);
@@ -203,6 +202,7 @@ public class BenchmarkService {
             var asset = assets.owned(id, benchmark.ownerId, "RESOURCE");
             return Map.of("id", id, "filename", asset.filename, "sha256", asset.sha256, "sizeBytes", asset.sizeBytes, "url", base + "/api/v1/assets/" + id + "/download");
         }).toList());
+        if (graders.exists(version.id)) manifest.put("grader", graders.publicConfig(version.id));
         manifest.put("submission", Map.of("createUrl", base + "/api/v1/versions/" + version.id + "/submissions", "schema", "openbenchhub/result/v1", "provenance", "SELF_REPORTED"));
         if (s.evaluation().mode() == BenchmarkSpec.EvaluationMode.NUMERIC_EXACT) {
             manifest.put("evaluatorCommitment", version.evaluatorHash);

@@ -1,0 +1,77 @@
+{
+  "kind": "HTTP_TESTS",
+  "runtime": "PYTHON_312_V1",
+  "timeoutSeconds": 5,
+  "memoryMiB": 128,
+  "questions": [],
+  "cases": [
+    {
+      "method": "GET",
+      "path": "/items/missing",
+      "input": "",
+      "statusCode": 404,
+      "expected": "{\"error\": \"invalid\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/items",
+      "input": "{\"id\": \"a\", \"stock\": 5}",
+      "statusCode": 201,
+      "expected": "{\"id\": \"a\", \"stock\": 5}"
+    },
+    {
+      "method": "POST",
+      "path": "/items/a/reserve",
+      "input": "{\"quantity\": 2}",
+      "statusCode": 200,
+      "expected": "{\"id\": \"a\", \"stock\": 3}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Idempotency-Key": "fixture-reserve-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/items/a/reserve",
+      "input": "{\"quantity\": 2}",
+      "statusCode": 200,
+      "expected": "{\"id\": \"a\", \"stock\": 3}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Idempotency-Key": "fixture-reserve-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/items/a",
+      "input": "",
+      "statusCode": 200,
+      "expected": "{\"id\": \"a\", \"stock\": 3}"
+    },
+    {
+      "method": "POST",
+      "path": "/items/a/reserve",
+      "input": "{\"quantity\": 3}",
+      "statusCode": 409,
+      "expected": "{\"error\": \"invalid\"}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Idempotency-Key": "fixture-reserve-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/items/a/reserve",
+      "input": "{\"quantity\": 4}",
+      "statusCode": 409,
+      "expected": "{\"error\": \"invalid\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/items/a/reserve",
+      "input": "{\"quantity\": 0}",
+      "statusCode": 400,
+      "expected": "{\"error\": \"invalid\"}"
+    }
+  ]
+}

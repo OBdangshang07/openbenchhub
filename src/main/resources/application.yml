@@ -5,6 +5,10 @@ spring:
     url: ${DB_URL:jdbc:mysql://localhost:13306/openbenchhub?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
     username: ${DB_USER:openbenchhub}
     password: ${DB_PASSWORD}
+  task:
+    scheduling:
+      pool:
+        size: 4
   jpa:
     open-in-view: false
     hibernate:
@@ -49,3 +53,16 @@ app:
   bootstrap-admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
   token-hours: 12
   max-user-assets: 200
+  provider:
+    enabled: ${PROVIDER_ENABLED:false}
+    name: ${PROVIDER_NAME:openai}
+    base-url: ${PROVIDER_BASE_URL:https://api.openai.com/v1}
+    api-key: ${PROVIDER_API_KEY:}
+  storage:
+    s3:
+      enabled: ${S3_ENABLED:false}
+      endpoint: ${S3_ENDPOINT:}
+      bucket: ${S3_BUCKET:openbenchhub}
+      region: ${S3_REGION:us-east-1}
+      access-key: ${S3_ACCESS_KEY:}
+      secret-key: ${S3_SECRET_KEY:}

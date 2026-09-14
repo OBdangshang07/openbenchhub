@@ -20,20 +20,33 @@ def call(path, method="GET", body=None, token=None):
 
 
 token = call("/api/v1/auth/login", "POST", {"login": config["BOOTSTRAP_ADMIN_LOGIN"], "password": config["BOOTSTRAP_ADMIN_PASSWORD"]})["accessToken"]
-existing = {v["slug"] for v in call("/api/v1/me/versions", token=token)}
+existing = set()
+page = 0
+while True:
+    batch = call(f"/api/v1/me/versions?page={page}&size=100", token=token)
+    existing.update((v["slug"], v["number"]) for v in batch["items"])
+    if page + 1 >= batch["totalPages"]:
+        break
+    page += 1
 for path in sorted((ROOT / "examples" / "benchmarks").glob("*.json")):
     definition = json.loads(path.read_text(encoding="utf-8"))
-    if definition["slug"] in existing:
+    if (definition["slug"], definition["number"]) in existing:
         print("Preserved existing definition: " + definition["slug"])
         continue
-    version = call("/api/v1/benchmarks", "POST", definition, token)
+    if any(slug == definition["slug"] for slug, _ in existing):
+        version = call("/api/v1/benchmarks/" + definition["slug"] + "/versions", "POST", {"number": definition["number"], "spec": definition["spec"]}, token)
+    else:
+        version = call("/api/v1/benchmarks", "POST", definition, token)
+    grader_path = ROOT / "examples" / "graders" / (definition["slug"] + ".json")
+    if grader_path.exists():
+        call("/api/v1/versions/" + version["id"] + "/grader", "PUT", json.loads(grader_path.read_text(encoding="utf-8")), token)
     if definition["spec"]["evaluation"]["mode"] == "NUMERIC_EXACT":
         call("/api/v1/versions/" + version["id"] + "/numeric-key", "PUT", {"expected": "42", "absoluteTolerance": "0.001", "relativeTolerance": "0"}, token)
     call("/api/v1/versions/" + version["id"] + "/request-review", "POST", token=token)
     published = call("/api/v1/admin/versions/" + version["id"] + "/review", "POST", {"approve": True, "note": "本地功能示例；不是经过正式质量审核的测试集合。"}, token)
     print("Published starter definition: " + published["fixedUrl"])
 
-if "example-resource-integrity" not in existing:
+if not any(slug == "example-resource-integrity" for slug, _ in existing):
     boundary = "obh-" + uuid.uuid4().hex
     material = "完全虚构的示例材料：材料 A：第一季度收入 100 万元；第二季度收入 120 万元。材料 B：目前没有毛利、成本或留存数据。".encode("utf-8")
     payload = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"purpose\"\r\n\r\nRESOURCE\r\n"

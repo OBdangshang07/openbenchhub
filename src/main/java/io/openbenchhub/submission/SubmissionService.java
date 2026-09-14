@@ -17,14 +17,15 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Service
 public class SubmissionService {
+    private final io.openbenchhub.execution.GraderService graders; private final io.openbenchhub.execution.ExecutionService execution;
     private final Submissions submissions; private final BenchmarkService benchmarks; private final AssetService assets;
     private final LocalStorage storage; private final Json json; private final Audit audit; private final NumericEvaluator numeric;
     private final String previewBase;
     private final Versions versions; private final Assets assetRepository;
     public SubmissionService(Submissions submissions, BenchmarkService benchmarks, AssetService assets,
-        LocalStorage storage, Json json, Audit audit, NumericEvaluator numeric, Versions versions, Assets assetRepository,
+        LocalStorage storage, Json json, Audit audit, NumericEvaluator numeric, Versions versions, Assets assetRepository, io.openbenchhub.execution.GraderService graders, io.openbenchhub.execution.ExecutionService execution,
         @Value("${app.preview-base-url}") String previewBase) {
-        this.submissions = submissions; this.benchmarks = benchmarks; this.assets = assets; this.storage = storage;
+        this.graders=graders; this.execution=execution; this.submissions = submissions; this.benchmarks = benchmarks; this.assets = assets; this.storage = storage;
         this.json = json; this.audit = audit; this.numeric = numeric; this.previewBase = previewBase.replaceAll("/+$", "");
         this.versions = versions; this.assetRepository = assetRepository;
     }
@@ -63,7 +64,10 @@ public class SubmissionService {
         content.put("assetSha256", submission.assetId == null ? null : assets.owned(submission.assetId, submission.ownerId, "SUBMISSION").sha256);
         submission.contentHash = Json.hash(json.canonical(content)); submission.sealedAt = Instant.now(); submission.status = "SEALED";
         if (spec.evaluation().mode() == BenchmarkSpec.EvaluationMode.NUMERIC_EXACT) numeric.evaluate(submission, version);
-        submissions.saveAndFlush(submission); audit.record(actor.id(), "SUBMISSION_SEALED", id, submission.contentHash); return view(submission, true);
+        submissions.saveAndFlush(submission);
+        if (spec.evaluation().mode() == BenchmarkSpec.EvaluationMode.MATH_STRUCTURED) graders.evaluateMath(submission, version);
+        if (Set.of(BenchmarkSpec.EvaluationMode.HIDDEN_TESTS, BenchmarkSpec.EvaluationMode.HTTP_TESTS).contains(spec.evaluation().mode()) && graders.exists(version.id)) execution.enqueue(submission, version);
+        audit.record(actor.id(), "SUBMISSION_SEALED", id, submission.contentHash); return view(submission, true);
     }
     @Transactional public void hide(Actor actor, String id, String note) {
         actor.requireAdmin(); var submission = submissions.lock(id).orElseThrow(ApiException::missing);
@@ -85,7 +89,7 @@ public class SubmissionService {
         if (page < 0 || size < 1 || size > 100) throw ApiException.bad("Invalid pagination");
         return PageResult.of(submissions.findByVersionIdAndStatus(versionId, "SEALED", PageRequest.of(page, size, Sort.by("sealedAt").descending())).map(s -> view(s, false)));
     }
-    public List<View> mine(Actor actor) { return submissions.findByOwnerIdOrderByCreatedAtDesc(actor.id()).stream().map(s -> view(s, true)).toList(); }
+    public PageResult<View> mine(Actor actor, int page, int size) { Db.offset(page,size); return PageResult.of(submissions.findByOwnerId(actor.id(),PageRequest.of(page,size,Sort.by("createdAt").descending())).map(s -> view(s,true))); }
     public View view(Submission submission, boolean privateView) {
         // Draft owner views intentionally work even if the parent version has been withdrawn.
         var spec = benchmarks.spec(versions.findById(submission.versionId).orElseThrow());
@@ -95,9 +99,9 @@ public class SubmissionService {
         AssetService.AssetView asset = submission.assetId == null ? null : assets.view(assetRepository.findById(submission.assetId).orElseThrow());
         String previewUrl = asset != null && asset.staticSite() && submission.status.equals("SEALED") ? previewBase + "/submissions/" + submission.id + "/site/index.html" : null;
         String evaluationStatus = !submission.status.equals("SEALED") ? "NOT_RUN" : switch (spec.evaluation().mode()) {
-            case NUMERIC_EXACT -> "EVALUATED";
+            case NUMERIC_EXACT, MATH_STRUCTURED -> "EVALUATED";
             case HUMAN_PAIRWISE, HUMAN_RUBRIC -> "HUMAN_EVALUATION_AVAILABLE";
-            default -> "UNSUPPORTED_RUNNER";
+            default -> execution.status(submission.id);
         };
         return new View(submission.id, submission.versionId, submission.status, submission.provenance, submission.leaderboardEligibility,
             condition, run, submission.textContent, asset, submission.contentHash, submission.createdAt, submission.sealedAt, previewUrl, evaluationStatus);

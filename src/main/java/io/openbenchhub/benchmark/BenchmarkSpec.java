@@ -26,7 +26,7 @@ public record BenchmarkSpec(
     public enum Category { FRONTEND, BACKEND, MATH, ALGORITHM, WRITING, RESEARCH }
     public enum Kind { HOSTED, EXTERNAL_INDEX, ADAPTED }
     public enum OutputKind { TEXT, STATIC_SITE, FILES }
-    public enum EvaluationMode { HUMAN_PAIRWISE, HUMAN_RUBRIC, NUMERIC_EXACT, HIDDEN_TESTS, HTTP_TESTS }
+    public enum EvaluationMode { HUMAN_PAIRWISE, HUMAN_RUBRIC, NUMERIC_EXACT, MATH_STRUCTURED, HIDDEN_TESTS, HTTP_TESTS }
     public record Output(@NotNull OutputKind kind, @NotNull @Size(max = 40) List<@NotBlank @Size(max = 180) String> requiredFiles) {}
     public record Permissions(boolean network, boolean browser, boolean shell,
         @NotNull @Size(max = 40) List<@NotBlank @Size(max = 253) String> networkAllowList) {}

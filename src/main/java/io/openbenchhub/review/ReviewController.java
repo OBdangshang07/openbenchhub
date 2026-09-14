@@ -18,4 +18,6 @@ public class ReviewController {
     @GetMapping("/versions/{id}/statistics") public ReviewService.Statistics statistics(@PathVariable String id) { return service.statistics(id); }
     @GetMapping("/submissions/{id}/evaluations") public List<ReviewService.EvaluationView> evaluations(@PathVariable String id, @AuthenticationPrincipal Actor actor) { return service.evaluations(id, actor); }
     @PostMapping("/admin/submissions/{id}/rubric-reviews") public ReviewService.EvaluationView rubric(@PathVariable String id, @AuthenticationPrincipal Actor actor, @Valid @RequestBody ReviewService.RubricInput input) { return service.rubric(actor, id, input); }
+    @PostMapping("/submissions/{id}/reviews") public ReviewService.EvaluationView assignedReview(@AuthenticationPrincipal Actor actor,@PathVariable String id,@Valid @RequestBody ReviewService.RubricInput input) {return service.rubric(actor,id,input);}
+    @PostMapping("/evaluations/{id}/corrections") public ReviewService.EvaluationView correct(@AuthenticationPrincipal Actor actor,@PathVariable String id,@Valid @RequestBody ReviewService.RubricInput input) {return service.correction(actor,id,input);}
 }

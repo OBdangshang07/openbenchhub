@@ -1,8 +1,53 @@
 {
-  "tests": 16,
-  "failures": 0,
-  "errors": 0,
-  "skipped": 0,
-  "jarSha256": "3aae5c1e3ab21a534300322fc108c985a97480fe384a42dea14deb7bc7377ce4",
-  "openApiVersion": "3.1.0"
+  "recordedAt": "2026-09-14T11:44:54.321110+00:00",
+  "java": [
+    {
+      "suite": "io.openbenchhub.BackendExtensionIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.openbenchhub.ControlledRunIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.openbenchhub.ProtocolUnitTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.openbenchhub.RegistryIntegrationTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.openbenchhub.S3StorageIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "totalJavaTests": 27,
+  "passed": true,
+  "workerUnitTests": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0
+  },
+  "artifactSha256": "f2e765a6ab1772e023437a21d3d6da6c137f2c6110d83003834d71e4a1543c1f",
+  "openApiSha256": "bb5f26f093a873059c214e28e631279d2d15f92f65ea122f81bfa9d67e7b51f7",
+  "externalModelCalls": 0,
+  "providerProtocolTest": "LOCAL_HTTP_FIXTURE_ONLY",
+  "sandboxAcceptance": "NOT_RUN: host has no runsc",
+  "storageTest": "REAL_MINIO_S3_PRIVATE_BUCKET"
 }

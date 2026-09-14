@@ -19,6 +19,9 @@ def command(args, **kwargs):
 
 
 def backup():
+    configuration = dict(line.split("=", 1) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines() if line and not line.startswith("#") and "=" in line)
+    if configuration.get("S3_ENABLED", "false").lower() == "true" or os.environ.get("S3_ENABLED", "false").lower() == "true":
+        raise ValueError("This script backs up local storage. For S3 use a database snapshot plus a matching versioned bucket backup as described in docs/OPERATIONS.md; a local cache is not a complete backup.")
     parent = (ROOT / ".runtime" / "backups").resolve()
     destination = parent / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + secrets.token_hex(3))
     if not destination.is_relative_to(parent) or destination == parent:

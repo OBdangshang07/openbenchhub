@@ -2,7 +2,7 @@
 
 Spring Boot + MySQL 实现的开放 AI 基准与评测社区后端。网站界面由独立前端工程负责。
 
-当前交付：**R1 核心闭环的可运行后端，以及一个受限的数学数值评测器**。这不是已完成的六领域 V1；具体范围与待办见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。
+当前交付：**可联调的后端主要模块、独立 worker、对象存储、受控运行与固定测试集，以及前端交接包**。生产 runsc 和真实供应商仍需部署验收；具体范围见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。
 
 ## 本地启动
 
@@ -25,11 +25,11 @@ Spring Boot + MySQL 实现的开放 AI 基准与评测社区后端。网站界�
 
 所有宿主机端口仅绑定环回地址。Docker Compose 使用自身数据库与数据卷，不连接宿主机现有 MySQL。
 
-可选：`py -3.11 scripts/seed_examples.py` 导入覆盖六领域的七个示例基准（含一个资源示例）。脚本不创建模型运行、作品分数或投票，并保留已经存在的同名定义。
+可选：`py -3.11 scripts/seed_examples.py` 导入覆盖六领域的示例基准（含资源与结构化数学；算法/后端发布新版保留旧版）。脚本不创建模型运行、作品分数或投票，并保留已经存在的同名定义。
 
 ## 前端交接
 
-先阅读 [FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md)。接口以运行中 `/v3/api-docs` 为准，导出的规范和 TypeScript 类型位于 `contracts/`。前端不要直接操作数据库，也不要把上传的 HTML 或未经处理的 Markdown 插入主站 DOM。
+将 [FRONTEND_START.md](docs/FRONTEND_START.md) 发给下一位 Agent，并阅读 [FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md)。接口以运行中 `/v3/api-docs` 为准，导出的规范和 TypeScript 类型位于 `contracts/`。前端不要直接操作数据库，也不要把上传的 HTML 或未经处理的 Markdown 插入主站 DOM。
 
 ## Agent 参考客户端
 
@@ -56,7 +56,7 @@ obh submit .\task-workspace\result.json --api http://localhost:18080 --seal
 docker compose --profile test run --rm verify
 ```
 
-集成测试只连接 `openbenchhub_test` 测试库，验证真实 MySQL/Flyway、权限、版本不可变、文件封存、数值判定、盲评和接口契约。示例与测试元数据明确标为 fixture；不包含真实模型调用，也不生成正式模型成绩。
+集成测试只连接 `openbenchhub_test` 测试库，验证真实 MySQL/Flyway、S3 兼容存储、权限/不可变性、队列租约、六领域数据、评审纠错、受控调用协议和测试集统计。示例与测试元数据明确标为 fixture；没有真实供应商调用；受控运行测试使用明确标记的本地协议服务器。
 
 浏览器与 CLI smoke 测试使用 `scripts/smoke-stack.ps1` 启动的独立服务（18082/18083），运行环境需要安装参考 CLI 和 Playwright。`scripts/smoke_test.py` 默认仅连接该测试服务；使用 `scripts/smoke-stack.ps1 -Stop` 清理测试服务。查看 [验证报告](docs/VERIFICATION.md) 的实际验证范围。
 

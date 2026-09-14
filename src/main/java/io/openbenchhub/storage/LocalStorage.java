@@ -11,10 +11,11 @@ import org.springframework.stereotype.Component;
 /** Inert storage only. Uploaded files are never executed by this process. */
 @Component
 public class LocalStorage {
-    private final Path root;
+    private final Path root; private final S3Mirror s3;
     private static final long MAX_EXPANDED = 50L * 1024 * 1024;
     private static final Set<String> SITE_EXTENSIONS = Set.of("html","css","js","mjs","json","map","txt","png","jpg","jpeg","gif","webp","svg","ico","woff","woff2","ttf","otf","avif");
-    public LocalStorage(@Value("${app.storage-root}") String root) throws IOException {
+    public LocalStorage(@Value("${app.storage-root}") String root, S3Mirror s3) throws IOException {
+        this.s3=s3;
         this.root = Path.of(root).toAbsolutePath().normalize(); Files.createDirectories(this.root);
     }
     public record Stored(String sha256, long sizeBytes, boolean staticSite) {}
@@ -36,6 +37,7 @@ public class LocalStorage {
                 Files.createDirectory(directory.resolve("expanded"));
                 Files.copy(blob, directory.resolve("expanded/index.html")); site = true;
             }
+            s3.upload(id,directory);
             return new Stored(Json.hash(Files.readAllBytes(blob)), Files.size(blob), site);
         } catch (Exception ex) { remove(id); throw ex; }
     }
@@ -79,13 +81,15 @@ public class LocalStorage {
         } catch (IOException ex) { throw ApiException.conflict("Stored file is unavailable"); }
     }
     public boolean contains(String id, String name) {
-        validatePath(name); return Files.isRegularFile(directory(id).resolve("expanded").resolve(name));
+        validatePath(name); return Files.isRegularFile(directory(id).resolve("expanded").resolve(name)) || s3.contains(id+"/expanded/"+name);
     }
     public Path preview(String id, String name) {
         validatePath(name); Path path = directory(id).resolve("expanded").resolve(name).normalize();
+        hydrate(id+"/expanded/"+name,path);
         if (!Files.isRegularFile(path)) throw ApiException.missing(); return path;
     }
-    public Path blob(String id) { return directory(id).resolve("blob"); }
+    public Path blob(String id) { Path path=directory(id).resolve("blob"); hydrate(id+"/blob",path); return path; }
+    private void hydrate(String key,Path path) { if(!Files.isRegularFile(path) && s3.enabled()) try { s3.fetch(key,path); } catch(IOException ex) { throw ApiException.missing(); } }
     private Path directory(String id) {
         if (!id.matches("[0-9a-f-]{36}")) throw ApiException.missing();
         return root.resolve(id);
@@ -93,6 +97,7 @@ public class LocalStorage {
     public void remove(String id) throws IOException {
         Path target = directory(id);
         if (!target.startsWith(root) || target.equals(root)) throw new IllegalStateException("Invalid storage cleanup target");
+        s3.remove(id);
         if (!Files.exists(target)) return;
         try (var paths = Files.walk(target)) {
             for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(path);

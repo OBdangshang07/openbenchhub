@@ -1,12 +1,12 @@
 {
   "slug": "example-backend-inventory-api",
-  "number": "1.0.0",
+  "number": "1.1.0",
   "spec": {
     "title": "库存业务 API（示例）",
     "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
     "category": "BACKEND",
     "kind": "HOSTED",
-    "prompt": "实现库存服务：POST /items 创建商品，GET /items/{id} 查询，POST /items/{id}/reserve 预留正整数数量。库存不能为负；未知商品返回 404；无效数量返回 400；库存不足返回 409。相同 Idempotency-Key 的相同预留请求只能扣减一次，不同请求体复用键返回 409。提交源码 ZIP 和启动说明。",
+    "prompt": "使用 Python 3.12 标准库实现内存库存 HTTP 服务，入口 main.py，监听 0.0.0.0:8080。POST /items 接收 {\"id\":\"a\",\"stock\":5}，返回 201 和相同 JSON；GET /items/{id} 返回 200 和当前库存。POST /items/{id}/reserve 接收 {\"quantity\":2}，成功返回 200 和更新后的 {\"id\":\"a\",\"stock\":3}。未知商品 404、无效数量 400、库存不足 409，错误正文均为 {\"error\":\"invalid\"}。相同 Idempotency-Key 和请求体重复预留只扣一次，返回第一次结果；不同请求体复用键返回 409。提交包含 main.py 的 ZIP，不使用外部依赖。",
     "license": "CC0-1.0",
     "attribution": "OpenBenchHub starter examples",
     "tags": [
@@ -16,7 +16,9 @@
     "resourceIds": [],
     "output": {
       "kind": "FILES",
-      "requiredFiles": []
+      "requiredFiles": [
+        "main.py"
+      ]
     },
     "permissions": {
       "network": false,
@@ -32,7 +34,7 @@
     "evaluation": {
       "mode": "HTTP_TESTS",
       "criteria": [],
-      "instructions": "当前只收录任务与作品，隔离执行器和隐藏测试尚未接入；不得把未运行的测试标为通过。"
+      "instructions": "固定 HTTP 黑盒测试，比较状态码与 JSON 结构；JSON 空格及对象键顺序不影响结果。服务有固定 2 秒启动宽限。该示例不涵盖全部业务边界，不提供吞吐量排名。只有独立 runsc worker 在线后才执行。"
     }
   }
 }

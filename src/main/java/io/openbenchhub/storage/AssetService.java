@@ -12,14 +12,15 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class AssetService {
-    private final Assets assets; private final LocalStorage storage; private final int maxUserAssets;
-    public AssetService(Assets assets, LocalStorage storage, @Value("${app.max-user-assets}") int maxUserAssets) {
-        this.assets = assets; this.storage = storage; this.maxUserAssets = maxUserAssets;
+    private final io.openbenchhub.common.Db db; private final Assets assets; private final LocalStorage storage; private final int maxUserAssets;
+    public AssetService(Assets assets, LocalStorage storage, io.openbenchhub.common.Db db, @Value("${app.max-user-assets}") int maxUserAssets) {
+        this.db=db; this.assets = assets; this.storage = storage; this.maxUserAssets = maxUserAssets;
     }
     public record AssetView(String id, String filename, String mediaType, String sha256, long sizeBytes, String purpose, boolean staticSite) {}
     @Transactional
     public AssetView upload(Actor actor, String purpose, MultipartFile file) throws IOException {
         if (!Set.of("RESOURCE", "SUBMISSION").contains(purpose)) throw ApiException.bad("Purpose must be RESOURCE or SUBMISSION");
+        db.one("select id from user_accounts where id=? for update",actor.id());
         if (assets.countByOwnerId(actor.id()) >= maxUserAssets) throw ApiException.conflict("Account storage quota reached");
         String filename = Optional.ofNullable(file.getOriginalFilename()).orElse("").toLowerCase(Locale.ROOT);
         if (!filename.matches("[a-z0-9_][a-z0-9_.-]{0,159}")) throw ApiException.bad("Use an ASCII filename without directory components");
@@ -40,6 +41,7 @@ public class AssetService {
         asset.sha256 = stored.sha256(); asset.sizeBytes = stored.sizeBytes(); asset.staticSite = stored.staticSite();
         assets.saveAndFlush(asset); return view(asset);
     }
+    public io.openbenchhub.common.PageResult<AssetView> mine(Actor actor,int page,int size) {io.openbenchhub.common.Db.offset(page,size);return io.openbenchhub.common.PageResult.of(assets.findByOwnerId(actor.id(),org.springframework.data.domain.PageRequest.of(page,size,org.springframework.data.domain.Sort.by("createdAt").descending())).map(this::view));}
     public Asset owned(String id, String owner, String purpose) {
         Asset asset = assets.findById(id).orElseThrow(ApiException::missing);
         if (!asset.ownerId.equals(owner) || !asset.purpose.equals(purpose)) throw ApiException.forbidden();

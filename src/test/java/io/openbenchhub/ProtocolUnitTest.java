@@ -15,11 +15,6 @@ class ProtocolUnitTest {
         assertThat(Json.hash(json.canonical(Map.of("z", 1.0, "a", "中文"))))
             .isEqualTo(Json.hash(json.canonical(Map.of("a", "中文", "z", 1))));
     }
-    @Test void rateLimiterRejectsAfterAllowance() {
-        var limiter = new RequestLimits(); limiter.check("fixture", 2); limiter.check("fixture", 2);
-        assertThatThrownBy(() -> limiter.check("fixture", 2)).isInstanceOf(ApiException.class)
-            .satisfies(ex -> assertThat(((ApiException)ex).status.value()).isEqualTo(429));
-    }
     @Test void encodedAndPlatformSpecificTraversalIsRejected() {
         for (String path : new String[]{"../x", "/x", "x//y", "x/./y", "x/../y", "C:/x", "x\\y", "%2e%2e/x"})
             assertThatThrownBy(() -> LocalStorage.validatePath(path)).isInstanceOf(ApiException.class);

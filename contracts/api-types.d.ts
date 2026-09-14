@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/versions/{id}/grader": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rule"];
+        put: operations["configure"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/benchmarks/{slug}/bookmark": {
         parameters: {
             query?: never;
@@ -116,6 +132,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/submissions/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignedReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["evidence"];
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/citation-checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["check"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pairs/{id}/vote": {
         parameters: {
             query?: never;
@@ -132,6 +212,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/jobs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluations/{id}/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["correct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/controlled-runs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["collections"];
+        put?: never;
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/benchmarks": {
         parameters: {
             query?: never;
@@ -141,7 +285,7 @@ export interface paths {
         };
         get: operations["list_1"];
         put?: never;
-        post: operations["create_1"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -196,6 +340,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/logout-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["logoutAll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login": {
         parameters: {
             query?: never;
@@ -212,6 +372,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["password"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/assets": {
         parameters: {
             query?: never;
@@ -222,6 +398,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/workers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["workers"];
+        put?: never;
+        post: operations["register_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -260,6 +452,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/users/{id}/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["disable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/suites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/suites/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/submissions/{id}/rubric-reviews": {
         parameters: {
             query?: never;
@@ -286,6 +526,150 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["hide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/submissions/{id}/auxiliary-judgements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/review-assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/review-assignments/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["model"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/harnesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["harness"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/controlled-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["run"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/collections/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/collections/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publish_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -388,6 +772,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/versions/{id}/grader/private": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["key_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suites"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suite"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suites/{id}/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["leaderboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/submissions/{id}": {
         parameters: {
             query?: never;
@@ -420,6 +868,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/submissions/{id}/auxiliary-judgements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pairs/{id}": {
         parameters: {
             query?: never;
@@ -428,6 +892,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["pair"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["models"];
         put?: never;
         post?: never;
         delete?: never;
@@ -468,6 +948,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/review-assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assignments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["jobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/controlled-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mine_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mine_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/bookmarks": {
         parameters: {
             query?: never;
@@ -476,6 +1036,70 @@ export interface paths {
             cookie?: never;
         };
         get: operations["bookmarks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["job"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/harnesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["harnesses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/controlled-runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["run_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/collections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["collection"];
         put?: never;
         post?: never;
         delete?: never;
@@ -532,6 +1156,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assets/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mine_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["users"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/reviews": {
         parameters: {
             query?: never;
@@ -540,6 +1196,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["pending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["moderation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["adminCollections"];
         put?: never;
         post?: never;
         delete?: never;
@@ -559,6 +1247,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/workers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revoke"];
         options?: never;
         head?: never;
         patch?: never;
@@ -600,7 +1304,7 @@ export interface components {
         };
         "io.openbenchhub.benchmark.BenchmarkSpec.EvaluationRule": {
             /** @enum {string} */
-            mode: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "HIDDEN_TESTS" | "HTTP_TESTS";
+            mode: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS";
             criteria: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Criterion"][];
             instructions: string;
         };
@@ -648,6 +1352,64 @@ export interface components {
             absoluteTolerance: string;
             /** Format: decimal */
             relativeTolerance: string;
+        };
+        "io.openbenchhub.execution.GraderService.Config": {
+            /** @enum {string} */
+            kind: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS";
+            /** @enum {string} */
+            runtime?: "PYTHON_312_V1" | "NODE_22_V1";
+            /** Format: int32 */
+            timeoutSeconds?: number;
+            /** Format: int32 */
+            memoryMiB?: number;
+            questions: components["schemas"]["io.openbenchhub.execution.GraderService.Question"][];
+            cases: components["schemas"]["io.openbenchhub.execution.GraderService.TestCase"][];
+        };
+        "io.openbenchhub.execution.GraderService.Question": {
+            id: string;
+            /** @enum {string} */
+            type: "DECIMAL" | "RATIONAL" | "EXACT_STRING";
+            expected: string;
+            unit: string;
+            absoluteTolerance: string;
+            relativeTolerance: string;
+            /** Format: int32 */
+            weight?: number;
+        };
+        "io.openbenchhub.execution.GraderService.TestCase": {
+            input: string;
+            expected: string;
+            path?: string;
+            method?: string;
+            /** Format: int32 */
+            statusCode?: number;
+            headers?: {
+                [key: string]: string;
+            };
+        };
+        "io.openbenchhub.execution.GraderService.PublicConfig": {
+            kind?: string;
+            /** @enum {string} */
+            runtime?: "PYTHON_312_V1" | "NODE_22_V1";
+            /** Format: int32 */
+            timeoutSeconds?: number;
+            /** Format: int32 */
+            memoryMiB?: number;
+            /** Format: int32 */
+            testCount?: number;
+            questions?: components["schemas"]["io.openbenchhub.execution.GraderService.PublicQuestion"][];
+            commitment?: string;
+            comparison?: string;
+        };
+        "io.openbenchhub.execution.GraderService.PublicQuestion": {
+            id?: string;
+            /** @enum {string} */
+            type?: "DECIMAL" | "RATIONAL" | "EXACT_STRING";
+            unit?: string;
+            absoluteTolerance?: string;
+            relativeTolerance?: string;
+            /** Format: int32 */
+            weight?: number;
         };
         "io.openbenchhub.submission.RunConfig": {
             model: string;
@@ -712,6 +1474,100 @@ export interface components {
             right?: components["schemas"]["io.openbenchhub.review.ReviewService.BlindArtifact"];
             provenanceNotice?: string;
         };
+        "io.openbenchhub.review.ReviewService.Rating": {
+            score: number;
+            evidence: string;
+        };
+        "io.openbenchhub.review.ReviewService.RubricInput": {
+            /** @enum {string} */
+            status: "COMPLETED" | "UNVERIFIABLE";
+            ratings: {
+                [key: string]: components["schemas"]["io.openbenchhub.review.ReviewService.Rating"];
+            };
+            note: string;
+        };
+        "com.fasterxml.jackson.databind.JsonNode": unknown;
+        "io.openbenchhub.review.ReviewService.EvaluationView": {
+            id?: string;
+            method?: string;
+            rubricHash?: string;
+            status?: string;
+            score?: number | null;
+            details?: components["schemas"]["com.fasterxml.jackson.databind.JsonNode"];
+            /** Format: date-time */
+            createdAt?: string;
+            supersedesId?: string | null;
+            current?: boolean;
+        };
+        "io.openbenchhub.review.ResearchController.Claim": {
+            id: string;
+            statement: string;
+            sourceIds: string[];
+            reasoning: string;
+        };
+        "io.openbenchhub.review.ResearchController.EvidenceInput": {
+            /** @enum {string} */
+            track: "FIXED_MATERIAL" | "LIVE_WEB";
+            sources: components["schemas"]["io.openbenchhub.review.ResearchController.Source"][];
+            claims: components["schemas"]["io.openbenchhub.review.ResearchController.Claim"][];
+        };
+        "io.openbenchhub.review.ResearchController.Source": {
+            id: string;
+            title: string;
+            url?: string;
+            resourceId?: string;
+            /** Format: date-time */
+            accessedAt?: string;
+            quotation: string;
+        };
+        "io.openbenchhub.review.ResearchController.CitationView": {
+            id?: string;
+            sourceId?: string;
+            reviewerId?: string;
+            verdict?: string;
+            evidence?: string;
+            supersedesId?: string | null;
+            current?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        "io.openbenchhub.review.ResearchController.EvidenceView": {
+            id?: string;
+            submissionId?: string;
+            /** @enum {string} */
+            track?: "FIXED_MATERIAL" | "LIVE_WEB";
+            sources?: components["schemas"]["io.openbenchhub.review.ResearchController.Source"][];
+            claims?: components["schemas"]["io.openbenchhub.review.ResearchController.Claim"][];
+            contentHash?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            checks?: components["schemas"]["io.openbenchhub.review.ResearchController.CitationView"][];
+        };
+        "io.openbenchhub.review.ResearchController.CitationInput": {
+            sourceId: string;
+            /** @enum {string} */
+            verdict: "SUPPORTED" | "CONTRADICTED" | "UNVERIFIABLE" | "SOURCE_UNAVAILABLE";
+            evidence: string;
+            supersedesId?: string;
+        };
+        "io.openbenchhub.community.CommunityController.ReportInput": {
+            /** @enum {string} */
+            targetType: "VERSION" | "SUBMISSION";
+            targetId: string;
+            reason: string;
+        };
+        "io.openbenchhub.community.CommunityController.ReportView": {
+            id?: string;
+            targetType?: string;
+            targetId?: string;
+            reason?: string;
+            status?: string;
+            resolution?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            resolvedAt?: string | null;
+        };
         "io.openbenchhub.review.ReviewService.VoteInput": {
             /** @enum {string} */
             choice: "LEFT" | "RIGHT" | "TIE" | "ABSTAIN";
@@ -724,6 +1580,20 @@ export interface components {
             votedAt?: string;
             leftSubmissionId?: string;
             rightSubmissionId?: string;
+        };
+        "io.openbenchhub.community.CommunityController.CollectionInput": {
+            slug: string;
+            title: string;
+            description: string;
+            versionIds: string[];
+        };
+        "io.openbenchhub.community.CommunityController.CollectionView": {
+            id?: string;
+            slug?: string;
+            title?: string;
+            description?: string;
+            status?: string;
+            versions?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"][];
         };
         "io.openbenchhub.benchmark.BenchmarkService.CreateInput": {
             slug: string;
@@ -750,6 +1620,21 @@ export interface components {
             expiresAt?: string;
             user?: components["schemas"]["io.openbenchhub.auth.Actor"];
         };
+        "io.openbenchhub.auth.AccountController.PasswordChange": {
+            currentPassword: string;
+            newPassword: string;
+        };
+        "io.openbenchhub.execution.ExecutionService.WorkerInput": {
+            name: string;
+            /** @enum {string} */
+            profile: "PYTHON_312_V1" | "NODE_22_V1";
+        };
+        "io.openbenchhub.execution.ExecutionService.WorkerCredential": {
+            id?: string;
+            name?: string;
+            profile?: string;
+            token?: string;
+        };
         "io.openbenchhub.benchmark.BenchmarkService.Note": {
             note: string;
         };
@@ -757,28 +1642,124 @@ export interface components {
             approve?: boolean;
             note: string;
         };
-        "io.openbenchhub.review.ReviewService.Rating": {
-            score: number;
-            evidence: string;
-        };
-        "io.openbenchhub.review.ReviewService.RubricInput": {
-            /** @enum {string} */
-            status: "COMPLETED" | "UNVERIFIABLE";
-            ratings: {
-                [key: string]: components["schemas"]["io.openbenchhub.review.ReviewService.Rating"];
-            };
+        "io.openbenchhub.auth.AccountController.DisableInput": {
+            disabled?: boolean;
             note: string;
         };
-        "com.fasterxml.jackson.databind.JsonNode": unknown;
-        "io.openbenchhub.review.ReviewService.EvaluationView": {
+        "io.openbenchhub.controlled.SuiteService.Member": {
+            versionId: string;
+            /** Format: int32 */
+            weight?: number;
+        };
+        "io.openbenchhub.controlled.SuiteService.SuiteInput": {
+            slug: string;
+            number: string;
+            title: string;
+            members: components["schemas"]["io.openbenchhub.controlled.SuiteService.Member"][];
+            /** Format: int32 */
+            minimumRuns?: number;
+        };
+        "io.openbenchhub.controlled.SuiteService.SuiteView": {
             id?: string;
-            method?: string;
-            rubricHash?: string;
+            slug?: string;
+            number?: string;
+            title?: string;
             status?: string;
-            score?: number | null;
-            details?: components["schemas"]["com.fasterxml.jackson.databind.JsonNode"];
+            definition?: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
+            definitionHash?: string | null;
+            missingPolicy?: string;
+        };
+        "io.openbenchhub.controlled.AuxiliaryJudge.Input": {
+            modelId: string;
+        };
+        "io.openbenchhub.controlled.AuxiliaryJudge.View": {
+            id?: string;
+            submissionId?: string;
+            modelId?: string;
+            status?: string;
+            content?: string | null;
+            errorCode?: string | null;
             /** Format: date-time */
             createdAt?: string;
+            interpretation?: string;
+        };
+        "io.openbenchhub.review.ResearchController.AssignmentInput": {
+            submissionId: string;
+            reviewerId: string;
+            /** Format: date-time */
+            dueAt: string;
+        };
+        "io.openbenchhub.review.ResearchController.AssignmentView": {
+            id?: string;
+            submissionId?: string;
+            reviewerId?: string;
+            status?: string;
+            /** Format: date-time */
+            dueAt?: string;
+        };
+        "io.openbenchhub.community.CommunityController.ResolutionInput": {
+            /** @enum {string} */
+            status: "RESOLVED" | "DISMISSED";
+            note: string;
+        };
+        "io.openbenchhub.controlled.SuiteService.ModelInput": {
+            provider: string;
+            modelKey: string;
+            displayName: string;
+            revision: string;
+        };
+        "io.openbenchhub.controlled.SuiteService.ModelView": {
+            id?: string;
+            provider?: string;
+            modelKey?: string;
+            displayName?: string;
+            revision?: string;
+            enabled?: boolean;
+        };
+        "io.openbenchhub.controlled.SuiteService.HarnessInput": {
+            name: string;
+            revision: string;
+            /** Format: int32 */
+            maxOutputTokens?: number;
+            /** Format: int64 */
+            maxTotalTokens?: number;
+        };
+        "io.openbenchhub.controlled.SuiteService.HarnessView": {
+            id?: string;
+            name?: string;
+            revision?: string;
+            configuration?: components["schemas"]["io.openbenchhub.controlled.SuiteService.HarnessInput"];
+            configurationHash?: string;
+            executionMode?: string;
+        };
+        "io.openbenchhub.controlled.ControlledService.RunInput": {
+            suiteId: string;
+            modelId: string;
+            harnessId: string;
+        };
+        "io.openbenchhub.controlled.ControlledService.ItemView": {
+            id?: string;
+            versionId?: string;
+            status?: string;
+            submissionId?: string | null;
+            errorCode?: string | null;
+            /** Format: int64 */
+            inputTokens?: number | null;
+            /** Format: int64 */
+            outputTokens?: number | null;
+            /** Format: int64 */
+            reservedTokens?: number;
+            providerRequestId?: string | null;
+        };
+        "io.openbenchhub.controlled.ControlledService.RunView": {
+            id?: string;
+            suiteId?: string;
+            modelId?: string;
+            harnessId?: string;
+            status?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            items?: components["schemas"]["io.openbenchhub.controlled.ControlledService.ItemView"][];
         };
         "io.openbenchhub.common.PageResultIo.openbenchhub.submission.SubmissionService.View": {
             items?: components["schemas"]["io.openbenchhub.submission.SubmissionService.View"][];
@@ -811,6 +1792,135 @@ export interface components {
             uniqueVoters?: number;
             artifacts?: components["schemas"]["io.openbenchhub.review.ReviewService.ArtifactCount"][];
         };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView": {
+            items?: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.controlled.SuiteService.Leaderboard": {
+            suiteId?: string;
+            definitionHash?: string;
+            /** Format: int32 */
+            minimumRuns?: number;
+            missingPolicy?: string;
+            entries?: components["schemas"]["io.openbenchhub.controlled.SuiteService.LeaderboardRow"][];
+            interpretation?: string;
+        };
+        "io.openbenchhub.controlled.SuiteService.LeaderboardRow": {
+            modelId?: string;
+            harnessId?: string;
+            /** Format: int32 */
+            runs?: number;
+            /** Format: double */
+            meanScore?: number;
+            /** Format: double */
+            lower95?: number;
+            /** Format: double */
+            upper95?: number;
+            /** Format: double */
+            coverage?: number;
+            intervalMethod?: string;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.benchmark.BenchmarkService.VersionView": {
+            items?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.review.ResearchController.AssignmentView": {
+            items?: components["schemas"]["io.openbenchhub.review.ResearchController.AssignmentView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.ReportView": {
+            items?: components["schemas"]["io.openbenchhub.community.CommunityController.ReportView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.execution.ExecutionService.JobView": {
+            items?: components["schemas"]["io.openbenchhub.execution.ExecutionService.JobView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.execution.ExecutionService.Attempt": {
+            /** Format: int32 */
+            number?: number;
+            workerId?: string;
+            /** Format: date-time */
+            startedAt?: string;
+            /** Format: date-time */
+            finishedAt?: string | null;
+            outcome?: string | null;
+        };
+        "io.openbenchhub.execution.ExecutionService.JobView": {
+            id?: string;
+            submissionId?: string;
+            versionId?: string;
+            kind?: string;
+            profile?: string;
+            status?: string;
+            /** Format: int32 */
+            attempt?: number;
+            /** Format: int32 */
+            maxAttempts?: number;
+            failureCode?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            finishedAt?: string | null;
+            attempts?: components["schemas"]["io.openbenchhub.execution.ExecutionService.Attempt"][];
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.controlled.ControlledService.RunView": {
+            items?: components["schemas"]["io.openbenchhub.controlled.ControlledService.RunView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.CollectionView": {
+            items?: components["schemas"]["io.openbenchhub.community.CommunityController.CollectionView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
         "io.openbenchhub.benchmark.BenchmarkController.Capability": {
             enabled?: boolean;
             explanation?: string;
@@ -819,7 +1929,7 @@ export interface components {
             categories?: ("FRONTEND" | "BACKEND" | "MATH" | "ALGORITHM" | "WRITING" | "RESEARCH")[];
             kinds?: ("HOSTED" | "EXTERNAL_INDEX" | "ADAPTED")[];
             outputKinds?: ("TEXT" | "STATIC_SITE" | "FILES")[];
-            evaluationModes?: ("HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "HIDDEN_TESTS" | "HTTP_TESTS")[];
+            evaluationModes?: ("HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS")[];
             capabilities?: {
                 [key: string]: components["schemas"]["io.openbenchhub.benchmark.BenchmarkController.Capability"];
             };
@@ -842,6 +1952,42 @@ export interface components {
         };
         "io.openbenchhub.common.PageResultIo.openbenchhub.benchmark.BenchmarkService.Card": {
             items?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.Card"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.storage.AssetService.AssetView": {
+            items?: components["schemas"]["io.openbenchhub.storage.AssetService.AssetView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.execution.ExecutionService.WorkerView": {
+            id?: string;
+            name?: string;
+            profile?: string;
+            enabled?: boolean;
+            /** Format: date-time */
+            lastSeenAt?: string | null;
+        };
+        "io.openbenchhub.auth.AccountController.UserView": {
+            id?: string;
+            login?: string;
+            role?: string;
+            disabled?: boolean;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.auth.AccountController.UserView": {
+            items?: components["schemas"]["io.openbenchhub.auth.AccountController.UserView"][];
             /** Format: int32 */
             page?: number;
             /** Format: int32 */
@@ -961,6 +2107,54 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"];
+                };
+            };
+        };
+    };
+    rule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.execution.GraderService.PublicConfig"];
+                };
+            };
+        };
+    };
+    configure: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.execution.GraderService.Config"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.execution.GraderService.PublicConfig"];
                 };
             };
         };
@@ -1124,6 +2318,130 @@ export interface operations {
             };
         };
     };
+    assignedReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ReviewService.RubricInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.EvaluationView"];
+                };
+            };
+        };
+    };
+    evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ResearchController.EvidenceView"];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ResearchController.EvidenceInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ResearchController.EvidenceView"];
+                };
+            };
+        };
+    };
+    check: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ResearchController.CitationInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ResearchController.CitationView"];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.community.CommunityController.ReportInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.CommunityController.ReportView"];
+                };
+            };
+        };
+    };
     vote: {
         parameters: {
             query?: never;
@@ -1150,10 +2468,124 @@ export interface operations {
             };
         };
     };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    correct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ReviewService.RubricInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.EvaluationView"];
+                };
+            };
+        };
+    };
+    cancel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    collections: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.CollectionView"];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.community.CommunityController.CollectionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.CommunityController.CollectionView"];
+                };
+            };
+        };
+    };
     list_1: {
         parameters: {
             query?: {
                 category?: string;
+                tag?: string;
                 q?: string;
                 page?: number;
                 size?: number;
@@ -1175,7 +2607,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1291,6 +2723,24 @@ export interface operations {
             };
         };
     };
+    logoutAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     login: {
         parameters: {
             query?: never;
@@ -1312,6 +2762,28 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.auth.AuthService.Session"];
                 };
+            };
+        };
+    };
+    password: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AccountController.PasswordChange"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -1340,6 +2812,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.storage.AssetService.AssetView"];
+                };
+            };
+        };
+    };
+    workers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.execution.ExecutionService.WorkerView"][];
+                };
+            };
+        };
+    };
+    register_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.execution.ExecutionService.WorkerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.execution.ExecutionService.WorkerCredential"];
                 };
             };
         };
@@ -1394,6 +2910,76 @@ export interface operations {
             };
         };
     };
+    disable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AccountController.DisableInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    create_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
     rubric: {
         parameters: {
             query?: never;
@@ -1441,6 +3027,222 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    create_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.AuxiliaryJudge.Input"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.AuxiliaryJudge.View"];
+                };
+            };
+        };
+    };
+    assign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ResearchController.AssignmentInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ResearchController.AssignmentView"];
+                };
+            };
+        };
+    };
+    cancel_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    resolve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.community.CommunityController.ResolutionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.CommunityController.ReportView"];
+                };
+            };
+        };
+    };
+    model: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.ModelInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.ModelView"];
+                };
+            };
+        };
+    };
+    harness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.HarnessInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.HarnessView"];
+                };
+            };
+        };
+    };
+    run: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.ControlledService.RunInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.ControlledService.RunView"];
+                };
+            };
+        };
+    };
+    withdraw_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.Note"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    publish_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.CommunityController.CollectionView"];
+                };
             };
         };
     };
@@ -1578,6 +3380,95 @@ export interface operations {
             };
         };
     };
+    key_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.execution.GraderService.Config"];
+                };
+            };
+        };
+    };
+    suites: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    suite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    leaderboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.Leaderboard"];
+                };
+            };
+        };
+    };
     detail_1: {
         parameters: {
             query?: never;
@@ -1622,6 +3513,28 @@ export interface operations {
             };
         };
     };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.AuxiliaryJudge.View"][];
+                };
+            };
+        };
+    };
     pair: {
         parameters: {
             query?: never;
@@ -1644,7 +3557,7 @@ export interface operations {
             };
         };
     };
-    mine: {
+    models: {
         parameters: {
             query?: never;
             header?: never;
@@ -1659,14 +3572,40 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"][];
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.ModelView"][];
+                };
+            };
+        };
+    };
+    mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.benchmark.BenchmarkService.VersionView"];
                 };
             };
         };
     };
     mine_1: {
         parameters: {
-            query?: never;
+            query?: {
+                page?: number;
+                size?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1679,7 +3618,122 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.View"][];
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.submission.SubmissionService.View"];
+                };
+            };
+        };
+    };
+    assignments: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.review.ResearchController.AssignmentView"];
+                };
+            };
+        };
+    };
+    reports: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.ReportView"];
+                };
+            };
+        };
+    };
+    jobs: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.execution.ExecutionService.JobView"];
+                };
+            };
+        };
+    };
+    mine_2: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.controlled.ControlledService.RunView"];
+                };
+            };
+        };
+    };
+    mine_3: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.CollectionView"];
                 };
             };
         };
@@ -1700,6 +3754,92 @@ export interface operations {
                 };
                 content: {
                     "*/*": string[];
+                };
+            };
+        };
+    };
+    job: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.execution.ExecutionService.JobView"];
+                };
+            };
+        };
+    };
+    harnesses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.HarnessView"][];
+                };
+            };
+        };
+    };
+    run_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.ControlledService.RunView"];
+                };
+            };
+        };
+    };
+    collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.CommunityController.CollectionView"];
                 };
             };
         };
@@ -1766,6 +3906,52 @@ export interface operations {
             };
         };
     };
+    mine_4: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.storage.AssetService.AssetView"];
+                };
+            };
+        };
+    };
+    users: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.auth.AccountController.UserView"];
+                };
+            };
+        };
+    };
     pending: {
         parameters: {
             query?: never;
@@ -1782,6 +3968,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"][];
+                };
+            };
+        };
+    };
+    moderation: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.ReportView"];
+                };
+            };
+        };
+    };
+    adminCollections: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.CollectionView"];
                 };
             };
         };
@@ -1805,6 +4037,26 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.common.AuditEvent"][];
                 };
+            };
+        };
+    };
+    revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -1,0 +1,17 @@
+{
+  "kind": "HIDDEN_TESTS",
+  "runtime": "PYTHON_312_V1",
+  "timeoutSeconds": 5,
+  "memoryMiB": 128,
+  "questions": [],
+  "cases": [
+    {
+      "input": "5 3\n1 2 3 4 5\n1 5\n2 4\n3 3\n",
+      "expected": "15\n9\n3\n"
+    },
+    {
+      "input": "3 2\n-5 0 8\n1 1\n1 3\n",
+      "expected": "-5\n3\n"
+    }
+  ]
+}

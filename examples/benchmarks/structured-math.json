@@ -1,0 +1,38 @@
+{
+  "slug": "example-structured-math",
+  "number": "1.0.0",
+  "spec": {
+    "title": "多题数学与单位（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "MATH",
+    "kind": "HOSTED",
+    "prompt": "回答两题：fraction 为 2/4 的最简分数，unit 为空字符串；distance 为 125 厘米换算成米，unit 为 m。仅返回 JSON：{\"fraction\":{\"answer\":\"...\",\"unit\":\"\"},\"distance\":{\"answer\":\"...\",\"unit\":\"m\"}}。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "math"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "TEXT",
+      "requiredFiles": []
+    },
+    "permissions": {
+      "network": false,
+      "browser": false,
+      "shell": true,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "MATH_STRUCTURED",
+      "criteria": [],
+      "instructions": "每题权重相同。分数按精确有理数比较；距离绝对容差 0.001，单位必须为 m。只判断答案，不评定证明。"
+    }
+  }
+}
