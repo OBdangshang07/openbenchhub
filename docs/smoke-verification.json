@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "CLI fetch verifies canonical manifest and resource digest",
+    "CLI draft/create/seal/retry reuses one submission",
+    "Real numeric evaluation with no model provenance claim",
+    "Independent Nginx preview serves sealed assets with CSP and without X-Frame-Options denial",
+    "Chromium renders local CSS and module JavaScript",
+    "Sandbox denies parent DOM and localStorage access",
+    "CSP blocks a scripted API fetch",
+    "Moderation immediately revokes preview access"
+  ],
+  "api": "http://localhost:18082",
+  "testDatabaseOnly": true,
+  "modelCallsMade": 0,
+  "browserAssertions": {
+    "script": true,
+    "parentAccess": "blocked",
+    "storage": "blocked",
+    "network": "blocked",
+    "module": "loaded"
+  }
+}

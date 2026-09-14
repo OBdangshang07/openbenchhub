@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL}
+    username: ${TEST_DB_USER}
+    password: ${TEST_DB_PASSWORD}
+app:
+  preview-key: integration-test-only-preview-secret-32-characters
+  bootstrap-admin-login: ''
+  bootstrap-admin-password: ''
+  storage-root: ./target/test-storage
+logging:
+  level:
+    org.springframework: WARN
+    org.hibernate: WARN

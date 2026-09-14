@@ -1,0 +1,38 @@
+{
+  "slug": "example-math-scalar-tolerance",
+  "number": "1.0.0",
+  "spec": {
+    "title": "标量数学答案与容差（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "MATH",
+    "kind": "HOSTED",
+    "prompt": "计算 6 × 7。只输出一个普通十进制数，不带单位、解释、Markdown 或科学计数法。此题仅演示数值判定流程，不衡量模型综合数学能力。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "math"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "TEXT",
+      "requiredFiles": []
+    },
+    "permissions": {
+      "network": false,
+      "browser": false,
+      "shell": false,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "NUMERIC_EXACT",
+      "criteria": [],
+      "instructions": "依据题目要求评价作品；这是功能示例，结果不进入正式模型榜。"
+    }
+  }
+}

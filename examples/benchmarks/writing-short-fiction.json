@@ -1,0 +1,38 @@
+{
+  "slug": "example-writing-short-fiction",
+  "number": "1.0.0",
+  "spec": {
+    "title": "同一开头的短篇写作（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "WRITING",
+    "kind": "HOSTED",
+    "prompt": "以“凌晨三点，城市的每一面镜子都慢了十秒。”为第一句，写一篇 800—1200 中文字的完整短篇。要求有明确的人物动机、可追溯的伏笔和结局。直接提交正文，不介绍模型身份。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "writing"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "TEXT",
+      "requiredFiles": []
+    },
+    "permissions": {
+      "network": false,
+      "browser": false,
+      "shell": false,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "HUMAN_PAIRWISE",
+      "criteria": [],
+      "instructions": "依据题目要求评价作品；这是功能示例，结果不进入正式模型榜。"
+    }
+  }
+}

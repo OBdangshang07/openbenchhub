@@ -1,0 +1,96 @@
+"""Consistent local backup and isolated restore rehearsal; never overwrites the active database."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parent.parent
+MYSQL_IMAGE = "mysql:8.4@sha256:85b9bf2e29cf836ecb8c2a15a935d4ba0c606631dff1dd79531a11983c638f2a"
+
+
+def command(args, **kwargs):
+    return subprocess.run(args, cwd=ROOT, check=True, **kwargs)
+
+
+def backup():
+    parent = (ROOT / ".runtime" / "backups").resolve()
+    destination = parent / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + secrets.token_hex(3))
+    if not destination.is_relative_to(parent) or destination == parent:
+        raise ValueError("Invalid backup target")
+    destination.mkdir(parents=True)
+    running = command(["docker", "compose", "ps", "--status", "running", "--services"], capture_output=True, text=True).stdout.split()
+    paused = [service for service in ("api", "preview") if service in running]
+    try:
+        if paused:
+            command(["docker", "compose", "stop", *paused])
+        with (destination / "database.sql").open("wb") as output:
+            command(["docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+                     'MYSQL_PWD="$MYSQL_PASSWORD" exec mysqldump -u"$MYSQL_USER" --single-transaction --no-tablespaces --set-gtid-purged=OFF --default-character-set=utf8mb4 "$MYSQL_DATABASE"'], stdout=output)
+        with (destination / "assets-index.jsonl").open("wb") as output:
+            command(["docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+                     'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" --batch --skip-column-names "$MYSQL_DATABASE" -e "SELECT JSON_OBJECT(\'id\',id,\'sha256\',sha256,\'sizeBytes\',size_bytes) FROM assets"'], stdout=output)
+        command(["docker", "compose", "cp", "api:/data", str(destination / "assets")])
+        metadata = {"createdAt": datetime.now(timezone.utc).isoformat(), "databaseSha256": hashlib.sha256((destination / "database.sql").read_bytes()).hexdigest(), "mysqlImage": MYSQL_IMAGE}
+        (destination / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    finally:
+        if paused:
+            command(["docker", "compose", "start", *paused])
+    print(destination)
+
+
+def restore(path):
+    source = Path(path).resolve()
+    metadata = json.loads((source / "metadata.json").read_text(encoding="utf-8"))
+    if hashlib.sha256((source / "database.sql").read_bytes()).hexdigest() != metadata["databaseSha256"]:
+        raise ValueError("Database backup digest mismatch")
+    asset_count = 0
+    for line in (source / "assets-index.jsonl").read_text(encoding="utf-8").splitlines():
+        asset = json.loads(line)
+        if not re.fullmatch(r"[0-9a-f-]{36}", asset["id"]):
+            raise ValueError("Invalid backup asset ID")
+        blob = (source / "assets" / asset["id"] / "blob").resolve()
+        if not blob.is_relative_to(source / "assets") or blob.stat().st_size != asset["sizeBytes"] or hashlib.sha256(blob.read_bytes()).hexdigest() != asset["sha256"]:
+            raise ValueError("Asset integrity check failed: " + asset["id"])
+        asset_count += 1
+    container = "openbenchhub-restore-" + secrets.token_hex(6)
+    environment = dict(os.environ, MYSQL_ROOT_PASSWORD=secrets.token_hex(32))
+    created = False
+    try:
+        command(["docker", "run", "-d", "--name", container, "--network", "none",
+                 "--label", "io.openbenchhub.purpose=restore-drill", "-e", "MYSQL_ROOT_PASSWORD",
+                 "-e", "MYSQL_DATABASE=obh_restore", MYSQL_IMAGE], env=environment, stdout=subprocess.DEVNULL)
+        created = True
+        for _ in range(60):
+            ready = subprocess.run(["docker", "exec", container, "sh", "-c", 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot -N -e "SELECT 1" obh_restore'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if ready.returncode == 0:
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("Isolated restore database did not become ready")
+        command(["docker", "cp", str(source / "database.sql"), container + ":/tmp/restore.sql"])
+        command(["docker", "exec", container, "sh", "-c", 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot obh_restore < /tmp/restore.sql'])
+        result = command(["docker", "exec", container, "sh", "-c", 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -N obh_restore -e "SELECT COUNT(*) FROM assets; SELECT COUNT(*) FROM flyway_schema_history WHERE success=1"'], capture_output=True, text=True)
+        counts = result.stdout.split()
+        if int(counts[0]) != asset_count or int(counts[1]) < 1:
+            raise ValueError("Restored database does not match the asset index or migration history")
+        report = {"restored": True, "assetDigestsVerified": asset_count, "successfulMigrations": int(counts[1]), "activeDatabaseModified": False, "testedAt": datetime.now(timezone.utc).isoformat()}
+        (source / "restore-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(json.dumps(report, indent=2))
+    finally:
+        if created:
+            command(["docker", "rm", "-f", "-v", container], stdout=subprocess.DEVNULL)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("backup")
+    sub.add_parser("restore").add_argument("directory")
+    args = parser.parse_args()
+    backup() if args.action == "backup" else restore(args.directory)

@@ -1,0 +1,38 @@
+{
+  "slug": "example-backend-inventory-api",
+  "number": "1.0.0",
+  "spec": {
+    "title": "库存业务 API（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "BACKEND",
+    "kind": "HOSTED",
+    "prompt": "实现库存服务：POST /items 创建商品，GET /items/{id} 查询，POST /items/{id}/reserve 预留正整数数量。库存不能为负；未知商品返回 404；无效数量返回 400；库存不足返回 409。相同 Idempotency-Key 的相同预留请求只能扣减一次，不同请求体复用键返回 409。提交源码 ZIP 和启动说明。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "backend"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "FILES",
+      "requiredFiles": []
+    },
+    "permissions": {
+      "network": false,
+      "browser": false,
+      "shell": true,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "HTTP_TESTS",
+      "criteria": [],
+      "instructions": "当前只收录任务与作品，隔离执行器和隐藏测试尚未接入；不得把未运行的测试标为通过。"
+    }
+  }
+}

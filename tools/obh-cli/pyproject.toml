@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbenchhub-cli"
+version = "0.1.0"
+description = "Fetch versioned benchmarks and submit self-reported artifacts; never executes task code"
+requires-python = ">=3.11"
+dependencies = ["rfc8785==0.1.4"]
+
+[project.scripts]
+obh = "obh_cli:main"
+
+[tool.setuptools]
+py-modules = ["obh_cli"]

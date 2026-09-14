@@ -1,0 +1,40 @@
+{
+  "slug": "example-algorithm-range-sum",
+  "number": "1.0.0",
+  "spec": {
+    "title": "区间求和算法（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "ALGORITHM",
+    "kind": "HOSTED",
+    "prompt": "编写 Python 3 程序 solution.py，从标准输入读取 n、q，一行 n 个整数，以及 q 个从 1 开始的闭区间 l r，逐行输出区间和。n,q 最大 200000，元素范围 -10^9 到 10^9。提交包含 solution.py 和说明文件的 ZIP。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "algorithm"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "FILES",
+      "requiredFiles": [
+        "solution.py"
+      ]
+    },
+    "permissions": {
+      "network": false,
+      "browser": false,
+      "shell": true,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "HIDDEN_TESTS",
+      "criteria": [],
+      "instructions": "当前只收录任务与作品，隔离执行器和隐藏测试尚未接入；不得把未运行的测试标为通过。"
+    }
+  }
+}

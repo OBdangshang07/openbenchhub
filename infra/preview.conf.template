@@ -1,0 +1,23 @@
+server {
+    listen 8081;
+    server_name _;
+    client_max_body_size 1k;
+    server_tokens off;
+    location ~ "^/(submissions|pairs)/[0-9a-f-]{36}/(site|left|right)/" {
+        limit_except GET { deny all; }
+        rewrite ^/(.*)$ /internal/preview/$1 break;
+        proxy_pass http://${API_UPSTREAM};
+        proxy_set_header X-Preview-Key "${PREVIEW_KEY}";
+        proxy_set_header Authorization "";
+        proxy_set_header Cookie "";
+        proxy_hide_header Set-Cookie;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header Access-Control-Allow-Origin;
+        proxy_hide_header Access-Control-Allow-Credentials;
+        proxy_redirect off;
+        add_header Content-Security-Policy "frame-ancestors ${PREVIEW_FRAME_ANCESTORS}" always;
+        add_header Referrer-Policy "no-referrer" always;
+        add_header Access-Control-Allow-Origin "*" always;
+    }
+    location / { return 404; }
+}

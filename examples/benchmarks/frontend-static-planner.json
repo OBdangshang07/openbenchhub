@@ -1,0 +1,40 @@
+{
+  "slug": "example-frontend-static-planner",
+  "number": "1.0.0",
+  "spec": {
+    "title": "静态任务看板（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "FRONTEND",
+    "kind": "HOSTED",
+    "prompt": "制作一个无需联网的任务看板，支持添加任务、切换待办/进行中/完成状态、按关键词过滤。提交根目录 index.html 和本地静态资源。所有状态仅保存在本次页面会话的内存中，不要求 localStorage。禁止引用外部 CDN。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "frontend"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "STATIC_SITE",
+      "requiredFiles": [
+        "index.html"
+      ]
+    },
+    "permissions": {
+      "network": false,
+      "browser": true,
+      "shell": true,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "HUMAN_PAIRWISE",
+      "criteria": [],
+      "instructions": "依据题目要求评价作品；这是功能示例，结果不进入正式模型榜。"
+    }
+  }
+}

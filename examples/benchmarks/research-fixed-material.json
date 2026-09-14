@@ -1,0 +1,57 @@
+{
+  "slug": "example-research-fixed-material",
+  "number": "1.0.0",
+  "spec": {
+    "title": "固定材料证据分析（示例）",
+    "summary": "OpenBenchHub 功能示例，用于演示协议与提交流程；不构成正式模型测试集合。",
+    "category": "RESEARCH",
+    "kind": "HOSTED",
+    "prompt": "以下为完全虚构的教学材料。材料 A：某公司一季度收入 100 万元、获客费用 20 万元；二季度收入 120 万元、获客费用 30 万元。材料 B：二季度新增一条销售渠道，但没有按渠道统计收入，也没有毛利或客户留存数据。请写一份不超过 800 中文字的分析，分别列出可由材料直接支持的结论、合理假设、目前不能判断的事项，以及下一步需要补充的数据。每项事实注明材料 A 或 B；不得编造外部来源。",
+    "license": "CC0-1.0",
+    "attribution": "OpenBenchHub starter examples",
+    "tags": [
+      "starter-example",
+      "research"
+    ],
+    "resourceIds": [],
+    "output": {
+      "kind": "TEXT",
+      "requiredFiles": []
+    },
+    "permissions": {
+      "network": false,
+      "browser": false,
+      "shell": false,
+      "networkAllowList": []
+    },
+    "limits": {
+      "maxSeconds": 3600,
+      "maxAttempts": 1,
+      "maxTokens": 100000
+    },
+    "evaluation": {
+      "mode": "HUMAN_RUBRIC",
+      "criteria": [
+        {
+          "id": "factual_support",
+          "label": "事实支撑",
+          "description": "引用材料准确，结论不超出材料所支持的范围",
+          "weight": 50
+        },
+        {
+          "id": "uncertainty",
+          "label": "不确定性",
+          "description": "区分事实、假设与无法判断的事项",
+          "weight": 30
+        },
+        {
+          "id": "next_steps",
+          "label": "后续数据",
+          "description": "提出能验证关键假设的具体数据需求",
+          "weight": 20
+        }
+      ],
+      "instructions": "依据题目要求评价作品；这是功能示例，结果不进入正式模型榜。"
+    }
+  }
+}

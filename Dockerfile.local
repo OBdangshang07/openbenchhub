@@ -1,0 +1,8 @@
+# Local development uses the jar already built and tested by the verify service.
+FROM maven:3.9.11-eclipse-temurin-21
+RUN groupadd --gid 10001 openbenchhub && useradd --uid 10001 --gid 10001 --no-create-home openbenchhub && mkdir /data && chown openbenchhub:openbenchhub /data
+WORKDIR /app
+COPY target/openbenchhub-api-0.1.0-SNAPSHOT.jar /app/app.jar
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

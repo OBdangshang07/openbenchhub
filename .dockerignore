@@ -1,0 +1,5 @@
+.git
+.env*
+target/*
+!target/openbenchhub-api-0.1.0-SNAPSHOT.jar
+.runtime
