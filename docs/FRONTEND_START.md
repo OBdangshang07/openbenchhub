@@ -1,5 +1,7 @@
 # 给下一位前端 Agent 的启动指令
 
+当前本机项目根目录是 `G:\projects\openbenchhub`。请直接在该目录开展工作；此前 C 盘目录仅作为兼容入口。开发缓存位于项目的 `.runtime/work/`，本机环境说明见 `docs/LOCAL_ENVIRONMENT.md`。
+
 你要在 OpenBenchHub 项目中实现完整网站前端和管理后台。后端已经在此仓库，技术栈为 Spring Boot + MySQL。请先读取 AGENTS.md、docs/FRONTEND_HANDOFF.md、docs/IMPLEMENTATION_STATUS.md，再读取 contracts/openapi.json 和 contracts/api-types.d.ts；先检查现有前端目录，保留已有工作。
 
 从真实 API 完成界面，不再重新规划或替换后端。前端放在 frontend/，遵守手册中的六领域展示、认证、固定版本、作品 sandbox、公开/私有数据边界及评分来源区分。管理员界面也由你实现。API 默认 http://localhost:18080，作品预览 http://localhost:18081；先检查 /actuator/health 和 /api/v1/catalog。
