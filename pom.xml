@@ -5,7 +5,7 @@
   <groupId>io.openbenchhub</groupId><artifactId>openbenchhub-api</artifactId><version>0.1.0-SNAPSHOT</version>
   <name>OpenBenchHub</name><description>Versioned benchmark registry and community evaluation API</description>
   <properties>
-    <java.version>21</java.version><springdoc.version>2.8.17</springdoc.version>
+    <java.version>21</java.version><springdoc.version>3.3.0</springdoc.version>
     <!-- Compatible patch releases verified against the 2026-09-25 OSV audit. -->
     <log4j2.version>2.25.5</log4j2.version>
     <netty.version>4.1.137.Final</netty.version>
