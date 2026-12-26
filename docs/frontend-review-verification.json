@@ -1,0 +1,94 @@
+{
+  "checkedAt": "2026-09-14T18:47:43.392730+00:00",
+  "scope": "Frontend functional review; existing theme styles preserved",
+  "backendTests": {
+    "passed": 28,
+    "mysql": 25,
+    "s3": 1,
+    "protocolUnit": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendBuild": {
+    "typescriptPassed": true,
+    "viteBuildPassed": true,
+    "entryJavaScriptKB": 122.73,
+    "entryGzipKB": 47.55,
+    "largestLazyPageJavaScriptKB": 297.1
+  },
+  "browser": {
+    "passed": true,
+    "checks": [
+      "Published detail pages, external-source link, and 21-item submission pagination",
+      "Combined server-side kind/tag filtering and keyboard card navigation",
+      "All six result domains, structured math, proof prose/formulas and isolated interactive preview",
+      "Raw HTML remains text, unsafe links removed, normal Markdown preserved",
+      "Math delimiters and subscripts survive Markdown; code, links and untrusted TeX stay safe",
+      "Ordinary account cannot enter admin routes",
+      "Lost submission response reuses identical body/key, then seals successfully",
+      "Successful empty-body logout-all clears session without JSON errors",
+      "Research citation review/correction and reviewer-owned rubric correction preserve other reviewers and history",
+      "Admin route sweep against actual isolated API",
+      "390px research detail has no page-level horizontal overflow"
+    ],
+    "pageErrors": [],
+    "api": "isolated smoke API / openbenchhub_test",
+    "externalModelCalls": 0
+  },
+  "release": {
+    "passed": true,
+    "themeStylesUnchanged": [
+      "src\\styles\\bureau.css",
+      "src\\views\\PairVoteView.vue",
+      "src\\views\\admin\\AdminAuditView.vue",
+      "src\\views\\admin\\AdminDialog.vue",
+      "src\\views\\admin\\AdminHomeView.vue",
+      "src\\views\\admin\\AdminLayout.vue",
+      "src\\views\\admin\\AdminWorkersView.vue",
+      "src\\views\\submission\\BlindPane.vue",
+      "src\\views\\submission\\EvalDetails.vue",
+      "src\\views\\submission\\EvaluationsPanel.vue",
+      "src\\views\\submission\\FrontendBody.vue",
+      "src\\views\\submission\\MathBody.vue",
+      "src\\views\\submission\\ResearchBody.vue",
+      "src\\views\\submission\\WritingBody.vue"
+    ],
+    "checks": [
+      "Business API: homepage, working detail and screenshots",
+      "Admin dialog focus entry, Tab containment, Escape and focus restoration",
+      "Actually revoked token triggers 401, clears the session and redirects protected pages",
+      "Built preview: deep-link refresh and real browser login through /api proxy"
+    ],
+    "pageErrors": [],
+    "themeCssSha256": "c80d274de6f248e77064864ab090cde131fe35d40f748a7180ee6be8829f23bd"
+  },
+  "runningService": {
+    "checkedAt": "2026-09-14T18:42:57.243394+00:00",
+    "apiHealth": "UP",
+    "apiPaths": 79,
+    "generatedContractsMatchRunningApi": true,
+    "runningJarMatchesTestedBuild": true,
+    "businessTablesUnchangedSincePreUpdateBackup": [
+      "benchmarks",
+      "benchmark_versions",
+      "assets",
+      "submissions"
+    ],
+    "businessCounts": {
+      "allBenchmarks": 9,
+      "publishedVersions": 10,
+      "assets": 3,
+      "submissions": 9
+    },
+    "publishedBenchmarkCards": 8,
+    "note": "Business submissions predate this review; browser regression writes use the isolated test API."
+  },
+  "limits": [
+    "No real provider calls",
+    "No runsc worker acceptance on this host",
+    "Admin navigation and selected interactions tested; not every admin mutation",
+    "No public deployment, load-test or security certification"
+  ],
+  "evidenceLocation": "Detailed logs, screenshots, credentials and pre-review source backup remain in ignored .runtime directories; no credentials included here."
+}

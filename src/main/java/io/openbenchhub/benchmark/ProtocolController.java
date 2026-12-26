@@ -22,14 +22,13 @@ public class ProtocolController {
         var result = mapper.createObjectNode(); result.put("schema", "openbenchhub/result/v1");
         result.put("versionId", version.id); result.put("manifestHash", version.manifestHash);
         var run = result.putObject("run");
-        for (String field : new String[]{"model", "provider", "harness", "harnessVersion"}) run.putNull(field);
-        run.put("attempts", 1).put("humanEdited", false).put("networkUsed", false).put("durationSeconds", 0).put("totalTokens", 0).put("notes", "");
+        for (String field : new String[]{"model", "provider", "harness", "harnessVersion", "reasoningEffort", "attempts", "humanEdited", "networkUsed", "durationSeconds", "totalTokens", "notes"}) run.putNull(field);
         if (spec.output().kind() == BenchmarkSpec.OutputKind.TEXT) result.put("textContent", "");
         else result.putNull("artifactPath");
         return result;
     }
     @GetMapping("/{slug}") public ResponseEntity<Void> latest(@PathVariable String slug) {
-        var latest = service.history(slug, null).stream().max(Comparator.comparing(BenchmarkService.VersionView::publishedAt)).orElseThrow(ApiException::missing);
+        var latest = service.history(slug, null).stream().max(Comparator.comparing(BenchmarkService.VersionView::publishedAt).thenComparing(BenchmarkService.VersionView::id)).orElseThrow(ApiException::missing);
         return ResponseEntity.status(302).location(URI.create(latest.fixedUrl())).cacheControl(CacheControl.noCache()).build();
     }
     @GetMapping(value = "/{slug}/versions/{number}/benchmark.json", produces = MediaType.APPLICATION_JSON_VALUE)

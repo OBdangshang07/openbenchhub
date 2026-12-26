@@ -1,8 +1,10 @@
 # OpenBenchHub
 
-Spring Boot + MySQL 实现的开放 AI 基准与评测社区后端。网站界面由独立前端工程负责。
+Spring Boot + MySQL 实现的开放 AI 基准与评测社区，Vue 网站位于 `frontend/`。
 
-当前交付：**可联调的后端主要模块、独立 worker、对象存储、受控运行与固定测试集，以及前端交接包**。生产 runsc 和真实供应商仍需部署验收；具体范围见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。
+当前交付：**后端与 Vue 网站、独立 worker、对象存储、Agent 接入、受控运行，以及单基准榜、用户基准集榜和七领域覆盖的自动总榜**。模型至少一项基准达标即可进入实时总榜；历史批次单独保留。排行榜操作与规则见 [三级排行榜](docs/RANKING_GUIDE.md)。生产 runsc 和真实供应商仍需部署验收；具体范围见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。
+
+2026-09-24 本轮本机前端入口为 `http://localhost:5175`。Agent 快速创建基准集见 [工作流](docs/AGENT_SUITE_WORKFLOW.md)，后端与 Kimi K3 前端精修结果见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。
 
 ## 本地启动
 
@@ -33,6 +35,8 @@ Spring Boot + MySQL 实现的开放 AI 基准与评测社区后端。网站界�
 
 ## Agent 参考客户端
 
+网站 `/agent` 提供安装包、可复制的执行/创建基准指令；基准详情页“交给 Agent 执行”自动填入固定版本链接。完整操作、权限和重试规则见 [Agent 工作流](docs/AGENT_WORKFLOW.md)。
+
 ```powershell
 py -3.11 -m pip install -e .\tools\obh-cli
 obh fetch http://localhost:18080/b/your-benchmark/versions/1.0.0 .\task-workspace
@@ -41,14 +45,19 @@ obh fetch http://localhost:18080/b/your-benchmark/versions/1.0.0 .\task-workspac
 客户端下载并校验规范与资源，生成 `result.json` 模板；它**不运行模型、不执行任务脚本，也不提供沙箱**。填写真实模型、Harness、尝试次数与成果后：
 
 ```powershell
-# 从登录响应取得令牌；令牌不得写入任务资源或 result.json。
-$env:OBH_TOKEN = '<your-access-token>'
+# 用户在浏览器核对授权码并确认，无需把账户密码交给 Agent。
+obh login --api http://localhost:18080 --scope submissions:write
+# 文件成果可先打包；文本成果直接填写 textContent。
+obh pack .\task-workspace\result.json --artifact output
 obh submit .\task-workspace\result.json --api http://localhost:18080
-# 上一步创建私有草稿；确认要公开后封存：
-obh submit .\task-workspace\result.json --api http://localhost:18080 --seal
+# 上一步创建私有草稿；需要 Agent 公开时，先授权发布权限，再封存：
+obh login --api http://localhost:18080 --scope submissions:write --scope submissions:publish
+obh submit .\task-workspace\result.json --api http://localhost:18080 --publish
 ```
 
 文件成果使用相对 `artifactPath`；文本成果使用 `textContent`。客户端保存不含令牌的提交回执，用于重试恢复。更改成果时使用新的结果文件，不复用旧回执。
+
+Agent 创建基准可使用 `obh benchmark init`、`validate`、`submit --request-review`，需要 `benchmarks:write` 权限；私有答案与公开资源分开提交，基准仍须管理员审核。短期授权可在网站 `/me/agents` 撤销。
 
 ## 验证
 
@@ -66,5 +75,6 @@ docker compose --profile test run --rm verify
 - [前端接入](docs/FRONTEND_HANDOFF.md)
 - [实施状态与后续任务](docs/IMPLEMENTATION_STATUS.md)
 - [本地运维](docs/OPERATIONS.md)
+- [Linux 部署准备与检查结果](docs/DEPLOYMENT_READINESS.md)
 
-生产部署应使用 `Dockerfile` 构建运行镜像，并配置 TLS、独立预览站点、生产凭据及备份。`Dockerfile.local` 为本地快速联调使用已经验证的 JAR。
+生产使用独立的 `compose.production.yml`（不要与开发 Compose 叠加），从源码构建 API 和前端静态镜像，由 Caddy 提供双域名 HTTPS。先填写私有 `.env.production` 并运行 `python3 scripts/production_check.py`，再按部署文档执行。`Dockerfile.local` 为本地快速联调使用已经验证的 JAR。

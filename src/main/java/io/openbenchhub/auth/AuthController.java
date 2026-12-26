@@ -9,17 +9,26 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController @RequestMapping("/api/v1/auth")
 public class AuthController {
+    @org.springframework.beans.factory.annotation.Autowired private RegistrationChallenge challenge;
+    @org.springframework.beans.factory.annotation.Autowired private RegistrationPolicy registrationPolicy;
     private final AuthService auth; private final RequestLimits limits;
     public AuthController(AuthService auth, RequestLimits limits) { this.auth = auth; this.limits = limits; }
-    public record Credentials(@NotBlank @Pattern(regexp = "[a-z0-9][a-z0-9_-]{2,63}") String login,
-                              @NotBlank @Size(min = 12, max = 72) String password) {}
+    public record Credentials(@NotBlank @Size(max=64) String login, @NotNull @Size(max=1024) String password) {}
+    public record Registration(@NotBlank @Size(max=64) String login, @NotNull @Size(max=1024) String password,
+        @Size(max=160) @io.swagger.v3.oas.annotations.media.Schema(nullable=true) String displayName,
+        @Size(max=2048) @io.swagger.v3.oas.annotations.media.Schema(nullable=true) String challengeToken) {
+        public Registration(String login,String password,String displayName){this(login,password,displayName,null);}
+    }
+    public record RegistrationCapability(boolean enabled,RegistrationChallenge.Capability challenge){}
+    @GetMapping("/registration/capabilities") public RegistrationCapability registrationCapabilities(){return new RegistrationCapability(registrationPolicy.enabled(),challenge.capability());}
     @PostMapping("/register") @ResponseStatus(HttpStatus.CREATED)
-    public AuthService.Session register(@Valid @RequestBody Credentials input, HttpServletRequest request) {
-        limits.check("register:" + request.getRemoteAddr(), 10); return auth.register(input.login, input.password);
+    public AuthService.Session register(@Valid @RequestBody Registration input, HttpServletRequest request) {
+        limits.check("register:" + request.getRemoteAddr(), 3);registrationPolicy.ensureOpen();challenge.verify(input.challengeToken,request.getRemoteAddr());
+        return auth.register(input.login, input.password,input.displayName,request.getRemoteAddr());
     }
     @PostMapping("/login")
     public AuthService.Session login(@Valid @RequestBody Credentials input, HttpServletRequest request) {
-        limits.check("login-ip:" + request.getRemoteAddr(), 60); limits.check("login-user:" + input.login, 20);
+        limits.check("login-ip:" + request.getRemoteAddr(), 60); limits.check("login-user:" + AccountRules.login(input.login), 20);
         return auth.login(input.login, input.password);
     }
     @GetMapping("/me") public Actor me(@AuthenticationPrincipal Actor actor) { return actor; }

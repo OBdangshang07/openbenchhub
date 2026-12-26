@@ -10,7 +10,7 @@
 
 ## 生产 API/数据库/预览
 
-使用 TLS、独立数据库凭据、定期轮换 secret。配置 DB_URL/DB_USER/DB_PASSWORD、PUBLIC_BASE_URL、PREVIEW_BASE_URL、CORS_ORIGINS、PREVIEW_FRAME_ANCESTORS 和 PREVIEW_KEY。非本地 public origins 要求 HTTPS，API 与作品预览必须不同 origin；推荐不同站点域名且不共享 Cookie。
+使用 TLS、独立数据库凭据、定期轮换 secret。配置 DB_URL/DB_USER/DB_PASSWORD、PUBLIC_BASE_URL（API）、FRONTEND_BASE_URL（网站及 Agent 授权页）、PREVIEW_BASE_URL、CORS_ORIGINS、PREVIEW_FRAME_ANCESTORS 和 PREVIEW_KEY。非本地 public origins 要求 HTTPS，作品预览必须与 API 和前端使用不同 origin；推荐不同站点域名且不共享 Cookie。Agent 接入与凭据运维见 `docs/AGENT_WORKFLOW.md`。
 
 MySQL 8.4 + InnoDB；账号需要应用读写和迁移权限，可将迁移部署账号与运行账号分开。连接会话使用 UTC。API 使用真实 MySQL 事务与行锁；不要改成 H2 来规避 SQL 差异。限流计数在 MySQL 共享，15 分钟固定窗口；若多层代理需要真实 IP，必须只信任受控反向代理，不能接受任意用户伪造的 X-Forwarded-For。
 
@@ -37,11 +37,11 @@ job lease 60 秒，每 15 秒续约；失联后取消本地执行。API 15 秒�
 
 ## S3 兼容存储
 
-默认 S3_ENABLED=false，使用持久本地资产卷。启用时配置 S3_ENDPOINT、S3_BUCKET、S3_REGION、S3_ACCESS_KEY、S3_SECRET_KEY。应用不创建生产 bucket；预先配置私有 bucket、TLS、服务端加密、版本保留和最小权限策略。浏览器始终走 API/preview 的权限检查，没有公开 ACL 或 S3 直传。
+默认 S3_ENABLED=false，使用持久本地资产卷。启用时配置 S3_ENDPOINT、S3_BUCKET、S3_REGION、S3_ACCESS_KEY、S3_SECRET_KEY。应用不创建生产 bucket；预先配置私有 bucket、TLS、服务端加密、版本保留和最小权限策略。读取始终走 API/preview 的权限检查，无公开 ACL；图片分片支持经过鉴权的预签名 PUT 及长度/摘要确认，需主站 Origin 的私有桶 CORS。
 
 对象路径与本地卷一致：`{assetId}/blob` 和 `{assetId}/expanded/{relativePath}`。切换已有部署时先暂停写入、备份数据库和文件，将已有目录完整同步到 bucket，再启用 S3 并用冷缓存节点验证摘要与预览。不能先开启 S3 再把旧本地卷丢弃。
 
-SDK 适配器已在测试专用 MinIO 上验证上传、第二节点读取、摘要检查和清理。其他供应商需验证 TLS、签名、条件写入、对象大小及保留策略。上传文件不可覆盖；本地缓存可以回收，但只能删除已确认可从 S3 恢复的缓存。
+SDK 适配器已在测试专用 MinIO 上验证上传、第二节点读取、摘要检查和清理。其他供应商需验证 TLS、签名、条件写入、对象大小及保留策略。上传文件不可覆盖；当前保留本地镜像，没有自动缓存回收功能。不能因启用 S3 就删除本地资产卷。
 
 ## 受控调用与预算
 
@@ -57,12 +57,34 @@ SDK 适配器已在测试专用 MinIO 上验证上传、第二节点读取、摘
 
 ## 备份、恢复与升级
 
-本地存储：`scripts/backup.ps1` 暂停 API/preview 写入，导出业务数据库、文件和摘要，再恢复原服务；备份在 `.runtime/backups/`，包含私有数据，禁止提交 Git/源码包。`scripts/restore-drill.ps1 -BackupDirectory <目录>` 只在新隔离 MySQL 导入并校验，不覆盖业务库。
+本地存储：`scripts/backup.ps1` 停止正在运行的 API/preview/media-worker 写入，导出业务数据库、文件和摘要，再恢复原服务；备份在 `.runtime/backups/`，包含私有数据，禁止提交 Git/源码包。Linux 使用选定生产 Compose/env 的 `scripts/maintenance.py backup`，不是开发栈。大资产摘要流式校验。`scripts/restore-drill.ps1 -BackupDirectory <目录>` 只在新隔离 MySQL 导入并校验，不覆盖业务库。
 
 S3 存储：使用数据库快照与匹配时点的私有 bucket 版本备份；本地缓存不是完整备份，现有本地脚本会拒绝 S3 模式，避免误报成功。恢复必须同时核对 assets 索引、对象字节数/SHA256、预览可读取性与对应的 bucket 版本。对象备份和数据库快照都应加密并控制访问权限。
 
-升级前备份；Flyway 执行 V1–V5，已有发布版本不重写。V3 为评审纠错新增索引；MySQL 不允许删除外键依赖的唯一索引，迁移先建立替代索引。遇到失败迁移应检查每条 SQL 的真实效果再修复，禁止通过删除业务数据来“重跑通过”。
+升级前备份；当前源码包含 Flyway V1–V24，已有发布版本不重写。V3 为评审纠错新增索引，V6 为 Agent 授权/回执，V7 为三级榜与基准集审核，V8 为账号显示名与统一模型身份，V14/V15为图片集、分片和容量锁，V23/V24为公开排行缓存修订元数据。MySQL 不允许删除外键依赖的唯一索引，迁移先建立替代索引。遇到失败迁移应检查每条 SQL 的真实效果再修复，禁止通过删除业务数据来“重跑通过”。
+
+## 2026-10-29 公共读取与本地证据运维
+
+当前标准发布包含request-gate、来源信任校验、速率/并发限制、私有计数和凭据安全日志。备份恢复上游服务后必须等待API健康，再重建入口解析并验证代理路由；不通过恢复旧业务库来修复网关。既有显式来源封锁保持。
+
+公共排名/模型DTO默认5秒缓存，最多64项、8MiB数据预算，每项最多2MiB、最多两项同时计算；不缓存用户私有数据或整个HTTP响应。关闭开关`RANKING_READ_CACHE_ENABLED=false`。正常应用事务更新修订号，修订号与查询共享只读REPEATABLE READ快照；直接SQL维护评分/可见性时必须在同一事务执行`UPDATE ranking_read_revision SET revision=revision+1 WHERE id=1`，否则仅靠短TTL过期。
+
+分钟监控与采集通过`scripts/install_observability.py`安装，保留私有接入配置与备份计划；`monitor.json`记录公/内网、资源检查和通知实际状态，`traffic-latest.json`及有界历史记录CPU、网卡吞吐/PPS、连接跟踪与规范化HTTP摘要。状态位于私有`shared/operations-state/`，不向公网开放指标。监控及采集各128MiB、25% CPU、24任务预算；隔离恢复MySQL限制768MiB、0.75 CPU、128 PID且无网络。
+
+日志扫描有8MiB预算及来源数量上限；覆盖状态不完整时不能推断没有攻击，PUBLIC_PATH_FAILED也不能直接等同DDoS。无外部渠道时NOT_CONFIGURED为预期，服务器自身检查不能保障整机断网通知。详见 [OPERATIONS_INTEGRATIONS.md](OPERATIONS_INTEGRATIONS.md)及 [AUTONOMOUS_HARDENING_2026_10_29.md](AUTONOMOUS_HARDENING_2026_10_29.md)。
+
+## Agent 授权请求维护（2026-09-24 增补）
+
+本节功能已应用并通过真实 MySQL 验证，本机 API 已更新；部署范围与最后检查见 IMPLEMENTATION_STATUS.md。公网与 Linux 部署未执行。
+
+AgentAuthorizationMaintenance 每小时清理到期超过 7 天的 agent_device_authorizations，默认每次最多 500 条，首次在启动 1 小时后运行。配置前缀 app.agent-access，完整字段见 BACKEND_POLISH_REVIEW.md；保留期只接受 1–90 天，批量 1–5000。超过保留期的设备请求查询可能返回找不到/INVALID，此时用户发起新的登录即可。
+
+不清理 agent_grants、audit_events 或 api_write_receipts，不删除业务内容，不失效尚在有效期内的 Agent token。设备请求被清理不影响已经领取的有效授权；身份验证读取 agent_grants。关注过期请求积压和清理异常，再根据实际流量调整批次与间隔。
+
+429 响应新增 Retry-After 秒数。反向代理应保留该头；前端跨域已暴露此头。客户端应保留幂等回执，在等待后重试，不自动重发可能产生费用的模型调用。
 
 ## 上线前验证边界
+
+2026-09-24 增加独立的 `compose.production.yml`、前端静态镜像、Caddy 双域名入口、生产配置预检和工作区发布打包。完整步骤与本轮实际结果见 `DEPLOYMENT_READINESS.md`、`deployment-readiness-verification.json`。生产使用 `python3 scripts/maintenance.py --compose-file compose.production.yml --env-file .env.production backup` 选定正确栈；不要沿用默认开发 Compose 命令备份生产。
 
 已有自动化验证不等于公网验收。上线环境还需执行：沙箱验收、供应商实际小预算联通、TLS/预览域名、私有题库访问检查、备份恢复、按预期并发进行容量测试，以及前端真实浏览器端到端联调。当前没有宣称已通过这些外部条件。

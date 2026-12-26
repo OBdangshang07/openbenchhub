@@ -1,0 +1,132 @@
+{
+  "recordedAt": "2026-09-24T15:20:50.195021+00:00",
+  "status": "DELIVERED_LOCALLY",
+  "project": "G:/projects/openbenchhub",
+  "backend": {
+    "realMySqlS3ProtocolTests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "schemaMigrationRequired": false,
+    "finalPackage": "PASSED"
+  },
+  "cli": {
+    "version": "0.4.1",
+    "unitTests": 29,
+    "downloadedClientAndScopedGrantVerified": true
+  },
+  "frontend": {
+    "typecheckAndBuild": "PASSED",
+    "browser": {
+      "passed": true,
+      "synthetic": true,
+      "realModelCalls": 0,
+      "checks": [
+        "UI creates and requests review with only title/category/prompt; no slug, license, budget or grader entry",
+        "UI submits and publishes using model plus content; missing telemetry remains null and details display unknown",
+        "Choosing a catalog model fills its name and binds the canonical identity in one action",
+        "A lost create response is retried with the same key and returns the original auto-linked benchmark",
+        "Static HTML artifact uploads with only a model name and file",
+        "Downloaded CLI creates a minimal benchmark and artifact with real Agent grant; both retries reuse receipts"
+      ],
+      "layouts": [
+        {
+          "page": "new-benchmark",
+          "width": 1280,
+          "height": 960,
+          "overflow": false
+        },
+        {
+          "page": "new-benchmark",
+          "width": 1024,
+          "height": 768,
+          "overflow": false
+        },
+        {
+          "page": "new-benchmark",
+          "width": 390,
+          "height": 844,
+          "overflow": false
+        },
+        {
+          "page": "submit-artifact",
+          "width": 1280,
+          "height": 960,
+          "overflow": false
+        },
+        {
+          "page": "submit-artifact",
+          "width": 1024,
+          "height": 768,
+          "overflow": false
+        },
+        {
+          "page": "submit-artifact",
+          "width": 390,
+          "height": 844,
+          "overflow": false
+        },
+        {
+          "page": "minimal-artifact-detail",
+          "width": 1280,
+          "height": 960,
+          "overflow": false
+        },
+        {
+          "page": "minimal-artifact-detail",
+          "width": 1024,
+          "height": 768,
+          "overflow": false
+        },
+        {
+          "page": "minimal-artifact-detail",
+          "width": 390,
+          "height": 844,
+          "overflow": false
+        }
+      ],
+      "browserErrors": [],
+      "screenshots": "G:\\projects\\openbenchhub\\.runtime\\simple-forms-20260924\\previews"
+    },
+    "themeChanged": false
+  },
+  "contracts": {
+    "regeneratedFrom": "http://127.0.0.1:18082",
+    "minimalRunRequiredFields": [
+      "model"
+    ],
+    "createSpecUsesOptionalDraftInput": true
+  },
+  "kimi": {
+    "model": "kimi-code/k3",
+    "session": "02f0fcb6-cab8-4244-9629-f554f76d2d4f",
+    "frontendImplementationAndBuild": "COMPLETED",
+    "exit": "FIVE_HOUR_QUOTA_EXHAUSTED_BEFORE_FINAL_REPORT",
+    "integrationAndAcceptanceOwner": "Codex"
+  },
+  "business": {
+    "unchanged": true,
+    "counts": {
+      "user_accounts": 12,
+      "assets": 3,
+      "benchmarks": 9,
+      "benchmark_versions": 11,
+      "submissions": 9,
+      "evaluations": 5,
+      "benchmark_suites": 0,
+      "ranking_snapshots": 0
+    },
+    "backup": ".runtime/backups/20260924T145517Z-5ddd03",
+    "frontend": "http://localhost:5175",
+    "api": "http://localhost:18080",
+    "apiHealthy": true
+  },
+  "realModelCalls": 0,
+  "serverDeployed": false,
+  "boundaries": [
+    "Incomplete run declarations are displayable and reviewable but excluded from condition-comparable rankings and pair issuance",
+    "External/adapted sources and automatic graders retain their necessary validation",
+    "Published versions and sealed submissions stay immutable"
+  ],
+  "evidenceDirectory": ".runtime/simple-forms-20260924"
+}

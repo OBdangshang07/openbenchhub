@@ -1,0 +1,9 @@
+[Unit]
+Description=Isolated OpenBenchHub restore drill
+After=docker.service
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/bin/flock -n /opt/openbenchhub/shared/operations.lock /usr/bin/python3 /opt/openbenchhub/current/scripts/operations.py --config /opt/openbenchhub/shared/operations.json restore-drill
+TimeoutStartSec=1h

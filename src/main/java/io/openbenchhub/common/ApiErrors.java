@@ -12,6 +12,7 @@ import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
@@ -19,7 +20,16 @@ public class ApiErrors {
     private static final Logger log = LoggerFactory.getLogger(ApiErrors.class);
     public record ErrorBody(String code, String message, String requestId, Instant timestamp, Map<String, String> fields) {}
     @ExceptionHandler(ApiException.class)
-    ResponseEntity<ErrorBody> api(ApiException ex) { return response(ex.status.value(), ex.code, ex.getMessage(), Map.of()); }
+    ResponseEntity<ErrorBody> api(ApiException ex) {
+        var result=response(ex.status.value(), ex.code, ex.getMessage(), Map.of());
+        if(ex.retryAfterSeconds==null)return result;
+        return ResponseEntity.status(result.getStatusCode()).header("Retry-After",Long.toString(ex.retryAfterSeconds)).body(result.getBody());
+    }
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    ResponseEntity<ErrorBody> parameterValidation(HandlerMethodValidationException ex) {
+        if(ex.isForReturnValue())return unexpected(ex);
+        return response(400,"VALIDATION_ERROR","Request parameter validation failed",Map.of());
+    }
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<ErrorBody> validation(MethodArgumentNotValidException ex) {
         var fields = new java.util.TreeMap<String, String>();
@@ -33,7 +43,7 @@ public class ApiErrors {
     @ExceptionHandler({DataIntegrityViolationException.class, ObjectOptimisticLockingFailureException.class})
     ResponseEntity<ErrorBody> conflict(Exception ex) { return response(409, "CONFLICT", "Resource already exists or changed concurrently; reload before retrying", Map.of()); }
     @ExceptionHandler(MaxUploadSizeExceededException.class)
-    ResponseEntity<ErrorBody> tooLarge(Exception ex) { return response(413, "UPLOAD_TOO_LARGE", "Upload exceeds 20 MiB", Map.of()); }
+    ResponseEntity<ErrorBody> tooLarge(Exception ex) { return response(413, "UPLOAD_TOO_LARGE", "Upload exceeds 50 MiB", Map.of()); }
     @ExceptionHandler({org.springframework.web.servlet.resource.NoResourceFoundException.class,
         org.springframework.web.HttpRequestMethodNotSupportedException.class,
         org.springframework.web.HttpMediaTypeNotSupportedException.class,

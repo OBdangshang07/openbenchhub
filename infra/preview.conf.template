@@ -3,7 +3,10 @@ server {
     server_name _;
     client_max_body_size 1k;
     server_tokens off;
-    location ~ "^/(submissions|pairs)/[0-9a-f-]{36}/(site|left|right)/" {
+    location ~ "^/(?:(submissions|pairs)/[0-9a-f-]{36}/(site|left|right)|drafts/[0-9a-f]{64}/site)/" {
+        # Capability paths must not appear in access logs.
+        access_log off;
+        error_log /dev/null crit;
         limit_except GET { deny all; }
         rewrite ^/(.*)$ /internal/preview/$1 break;
         proxy_pass http://${API_UPSTREAM};

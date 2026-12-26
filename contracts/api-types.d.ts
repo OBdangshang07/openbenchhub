@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/versions/{id}/image-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["key_1"];
+        put: operations["key_2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/versions/{id}/grader": {
         parameters: {
             query?: never;
@@ -52,6 +68,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/suites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suite"];
+        put: operations["update_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail_1"];
+        put: operations["update_2"];
+        post?: never;
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/model-metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update_3"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/image-uploads/{id}/files/{file}/parts/{part}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["part"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagement/{type}/{id}/like": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["like"];
+        post?: never;
+        delete: operations["unlike"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/benchmarks/{slug}/bookmark": {
         parameters: {
             query?: never;
@@ -63,6 +159,102 @@ export interface paths {
         put: operations["bookmark"];
         post?: never;
         delete: operations["unbookmark"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["profile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/submissions/{id}/model-identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["correct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rankings/pool/{versionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["admit"];
+        post?: never;
+        delete: operations["remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rankings/live/exclusions/{benchmarkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["exclude"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/models/{id}/identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["catalog"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update_4"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -116,6 +308,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/versions/{id}/comparison-rounds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suites"];
+        put?: never;
+        post: operations["userCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suites/{id}/request-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestReview_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/submissions/{id}/seal": {
         parameters: {
             query?: never;
@@ -142,6 +382,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["assignedReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreOwn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/preview-session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["hideOwn"];
         delete?: never;
         options?: never;
         head?: never;
@@ -212,6 +500,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["readAll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/submissions/model-metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["batch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{id}/cancel": {
         parameters: {
             query?: never;
@@ -228,6 +564,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/image-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/image-uploads/{id}/files/{file}/parts/{part}/sign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["sign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/image-uploads/{id}/files/{file}/parts/{part}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/image-uploads/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evaluations/{id}/corrections": {
         parameters: {
             query?: never;
@@ -237,7 +637,23 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["correct"];
+        post: operations["correct_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagement/{type}/{id}/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["view"];
         delete?: never;
         options?: never;
         head?: never;
@@ -260,6 +676,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comparisons/quick-start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["quickStart"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comparison-rounds/{id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reveal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comparison-rounds/{id}/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["next"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/collections": {
         parameters: {
             query?: never;
@@ -269,7 +733,7 @@ export interface paths {
         };
         get: operations["collections"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -285,7 +749,7 @@ export interface paths {
         };
         get: operations["list_1"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -308,6 +772,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/benchmarks/{slug}/discussions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listBenchmarkDiscussions"];
+        put?: never;
+        post: operations["postBenchmarkDiscussion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -318,6 +798,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["request"];
         delete?: never;
         options?: never;
         head?: never;
@@ -372,6 +884,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/email/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/email/bind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["bind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/change-password": {
         parameters: {
             query?: never;
@@ -382,6 +926,102 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["password"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["register_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["logout_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["login_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/email-code/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestEmailCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/email-code/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["loginWithEmailCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/admin/step-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -404,6 +1044,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agent/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inspect"];
+        put?: never;
+        post: operations["start_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/device/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["poll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/device/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/workers": {
         parameters: {
             query?: never;
@@ -413,7 +1101,7 @@ export interface paths {
         };
         get: operations["workers"];
         put?: never;
-        post: operations["register_1"];
+        post: operations["register_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -452,6 +1140,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/users/{id}/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["role"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/users/{id}/disable": {
         parameters: {
             query?: never;
@@ -475,9 +1179,41 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        get: operations["reviewQueue"];
+        put?: never;
+        post: operations["create_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/suites/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
         get?: never;
         put?: never;
-        post: operations["create_4"];
+        post: operations["withdraw_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/suites/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["review_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -516,6 +1252,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/submissions/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/submissions/{id}/hide": {
         parameters: {
             query?: never;
@@ -541,7 +1293,23 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["create_5"];
+        post: operations["create_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/security/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["action"];
         delete?: never;
         options?: never;
         head?: never;
@@ -596,6 +1364,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/rankings/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publish_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/models": {
         parameters: {
             query?: never;
@@ -606,6 +1390,86 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["model"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_7"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/{id}/undo-merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["undo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/{id}/aliases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["aliases"];
+        put?: never;
+        post: operations["alias"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/backfill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["backfill"];
+        put?: never;
+        post: operations["backfill_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -653,7 +1517,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["withdraw_1"];
+        post: operations["withdraw_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -669,7 +1533,55 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["publish_1"];
+        post: operations["publish_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sitemap.xml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sitemap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/robots.txt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["robots"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public-page/**": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["page"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -699,7 +1611,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["page"];
+        get: operations["page_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -772,6 +1684,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/versions/{id}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["images"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/versions/{id}/grader/private": {
         parameters: {
             query?: never;
@@ -779,7 +1707,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["key_1"];
+        get: operations["key_3"];
         put?: never;
         post?: never;
         delete?: never;
@@ -788,14 +1716,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/suites": {
+    "/api/v1/versions/{id}/comparison-status": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["suites"];
+        get: operations["comparisonStatus"];
         put?: never;
         post?: never;
         delete?: never;
@@ -804,14 +1732,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/suites/{id}": {
+    "/api/v1/suites/{id}/versions": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["suite"];
+        get: operations["history_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -836,14 +1764,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/submissions/{id}": {
+    "/api/v1/submissions/{id}/model-metadata/history": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["detail_1"];
+        get: operations["history_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -884,6 +1812,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/releases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/releases/{version}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/versions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["version"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/versions/{id}/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["preferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/suites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suite_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["snapshots"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["board"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/global": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["global"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rankings/global/diagnostics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["diagnostics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pairs/{id}": {
         parameters: {
             query?: never;
@@ -892,6 +1964,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["pair"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["unread"];
         put?: never;
         post?: never;
         delete?: never;
@@ -916,6 +2020,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/model-identities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/model-identities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/model-identities/{id}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["results"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/model-identities/{id}/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["profile_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/model-identities/{id}/live-ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["model_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/model-identities/{id}/artifacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["artifacts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/model-identities/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["resolve_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/versions": {
         parameters: {
             query?: never;
@@ -932,6 +2148,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/suites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mySuites"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/submissions": {
         parameters: {
             query?: never;
@@ -940,6 +2172,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["mine_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/security-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["limits"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1044,6 +2292,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/agent-grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mine_4"];
+        put?: never;
+        post?: never;
+        delete: operations["revokeAll"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/agent-grants/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["page_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{id}": {
         parameters: {
             query?: never;
@@ -1052,6 +2332,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["job"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/image-uploads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["view_1"];
+        put?: never;
+        post?: never;
+        delete: operations["cancel_3"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/image-uploads/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["capabilities"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1076,6 +2388,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/engagement/{type}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/controlled-runs/{id}": {
         parameters: {
             query?: never;
@@ -1084,6 +2412,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["run_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comparison-rounds/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["round"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1115,7 +2459,39 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["catalog"];
+        get: operations["catalog_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/registration/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["registrationCapabilities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["capabilities_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1140,6 +2516,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["email"];
+        put?: never;
+        post?: never;
+        delete: operations["remove_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["session"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/browser/email-code/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["emailCapabilities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["manifest_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/images/{item}/{variant}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["image"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/assets/{id}/download": {
         parameters: {
             query?: never;
@@ -1156,6 +2612,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assets/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/assets/mine": {
         parameters: {
             query?: never;
@@ -1163,7 +2635,71 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["mine_4"];
+        get: operations["mine_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/manage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["manage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["session_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/client": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["info"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/workbench": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1180,6 +2716,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["users"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/security/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["accounts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1220,6 +2772,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/rankings/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["preview_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rankings/pool": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["pool"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rankings/live/pool": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["pool_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/{id}/merge-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["preview_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["versions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content/versions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["version_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["submissions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content/submissions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["submission"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/collections": {
         parameters: {
             query?: never;
@@ -1252,7 +2948,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/workers/{id}": {
+    "/agent/client.zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["download_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agent.md": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["instructions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/agent-grants/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1268,6 +2996,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/discussions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteBenchmarkDiscussion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/workers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revoke_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/model-identities/{id}/aliases/{aliasId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revoke_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1275,26 +3067,7 @@ export interface components {
         "io.openbenchhub.benchmark.BenchmarkService.UpdateInput": {
             /** Format: int64 */
             expectedRevision?: number;
-            spec: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec"];
-        };
-        "io.openbenchhub.benchmark.BenchmarkSpec": {
-            title: string;
-            summary: string;
-            /** @enum {string} */
-            category: "FRONTEND" | "BACKEND" | "MATH" | "ALGORITHM" | "WRITING" | "RESEARCH";
-            /** @enum {string} */
-            kind: "HOSTED" | "EXTERNAL_INDEX" | "ADAPTED";
-            prompt: string;
-            license: string;
-            attribution: string;
-            sourceUrl?: string | null;
-            sourceRevision?: string | null;
-            tags: string[];
-            resourceIds: string[];
-            output: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Output"];
-            permissions: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Permissions"];
-            limits: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Limits"];
-            evaluation: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.EvaluationRule"];
+            spec: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.DraftInput"];
         };
         "io.openbenchhub.benchmark.BenchmarkSpec.Criterion": {
             id: string;
@@ -1302,9 +3075,30 @@ export interface components {
             description: string;
             weight: number;
         };
+        /** @description Only title, category and a runnable task's prompt need user input. Omitted settings use published, editable defaults; no license is inferred. */
+        "io.openbenchhub.benchmark.BenchmarkSpec.DraftInput": {
+            title: string;
+            /** @enum {string} */
+            category: "FRONTEND" | "BACKEND" | "MATH" | "ALGORITHM" | "WRITING" | "RESEARCH" | "MULTIMODAL";
+            prompt?: string;
+            summary?: string;
+            /** @enum {string} */
+            kind?: "HOSTED" | "EXTERNAL_INDEX" | "ADAPTED";
+            license?: string;
+            attribution?: string;
+            sourceUrl?: string | null;
+            sourceRevision?: string | null;
+            tags?: string[];
+            resourceIds?: string[];
+            output?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Output"];
+            permissions?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Permissions"];
+            limits?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Limits"];
+            evaluation?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.EvaluationRule"];
+            vision?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Vision"];
+        };
         "io.openbenchhub.benchmark.BenchmarkSpec.EvaluationRule": {
             /** @enum {string} */
-            mode: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS";
+            mode: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS" | "IMAGE_ANSWERS";
             criteria: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Criterion"][];
             instructions: string;
         };
@@ -1318,7 +3112,7 @@ export interface components {
         };
         "io.openbenchhub.benchmark.BenchmarkSpec.Output": {
             /** @enum {string} */
-            kind: "TEXT" | "STATIC_SITE" | "FILES";
+            kind: "TEXT" | "STATIC_SITE" | "FILES" | "IMAGE_SET";
             requiredFiles: string[];
         };
         "io.openbenchhub.benchmark.BenchmarkSpec.Permissions": {
@@ -1326,6 +3120,12 @@ export interface components {
             browser?: boolean;
             shell?: boolean;
             networkAllowList: string[];
+        };
+        "io.openbenchhub.benchmark.BenchmarkSpec.Vision": {
+            /** @enum {string} */
+            task: "IMAGE_UNDERSTANDING" | "IMAGE_GENERATION" | "IMAGE_EDIT";
+            /** @enum {string} */
+            datasetMode: "GROUP" | "PER_IMAGE";
         };
         "io.openbenchhub.benchmark.BenchmarkService.VersionView": {
             id?: string;
@@ -1344,6 +3144,27 @@ export interface components {
             agentUrl?: string;
             reviewNote?: string | null;
             answerKeyConfigured?: boolean;
+            uploaderDisplayName?: string;
+        };
+        "io.openbenchhub.benchmark.BenchmarkSpec": {
+            title: string;
+            summary: string;
+            /** @enum {string} */
+            category: "FRONTEND" | "BACKEND" | "MATH" | "ALGORITHM" | "WRITING" | "RESEARCH" | "MULTIMODAL";
+            /** @enum {string} */
+            kind: "HOSTED" | "EXTERNAL_INDEX" | "ADAPTED";
+            prompt: string;
+            license: string;
+            attribution: string;
+            sourceUrl?: string | null;
+            sourceRevision?: string | null;
+            tags: string[];
+            resourceIds: string[];
+            output: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Output"];
+            permissions: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Permissions"];
+            limits: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Limits"];
+            evaluation: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.EvaluationRule"];
+            vision?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.Vision"];
         };
         "io.openbenchhub.benchmark.BenchmarkService.NumericKey": {
             /** Format: decimal */
@@ -1353,9 +3174,15 @@ export interface components {
             /** Format: decimal */
             relativeTolerance: string;
         };
+        "io.openbenchhub.benchmark.VisionService.Key": {
+            answers: {
+                [key: string]: string[];
+            };
+            caseSensitive?: boolean;
+        };
         "io.openbenchhub.execution.GraderService.Config": {
             /** @enum {string} */
-            kind: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS";
+            kind: "HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS" | "IMAGE_ANSWERS";
             /** @enum {string} */
             runtime?: "PYTHON_312_V1" | "NODE_22_V1";
             /** Format: int32 */
@@ -1411,26 +3238,111 @@ export interface components {
             /** Format: int32 */
             weight?: number;
         };
-        "io.openbenchhub.submission.RunConfig": {
-            model: string;
-            provider: string;
-            harness: string;
-            harnessVersion: string;
+        "io.openbenchhub.controlled.SuiteService.Member": {
+            versionId: string;
             /** Format: int32 */
-            attempts?: number;
-            humanEdited?: boolean;
-            networkUsed?: boolean;
-            /** Format: int64 */
-            durationSeconds?: number;
-            /** Format: int64 */
-            totalTokens?: number;
-            notes: string;
+            weight?: number;
         };
-        "io.openbenchhub.submission.SubmissionService.CreateInput": {
-            manifestHash: string;
+        "io.openbenchhub.controlled.SuiteService.SuiteInput": {
+            slug?: string | null;
+            /** @default 1.0.0 */
+            number: string;
+            title: string;
+            members: components["schemas"]["io.openbenchhub.controlled.SuiteService.Member"][];
+            /**
+             * Format: int32
+             * @default 3
+             */
+            minimumRuns: number;
+            description?: string;
+            /** @default true */
+            rankingEnabled: boolean;
+        };
+        "io.openbenchhub.controlled.SuiteService.SuiteUpdate": {
+            definition: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
+            /** Format: int64 */
+            revision?: number;
+        };
+        "io.openbenchhub.controlled.SuiteService.SuiteMemberView": {
+            versionId?: string;
+            benchmarkId?: string;
+            slug?: string;
+            number?: string;
+            title?: string;
+            category?: string;
+            kind?: string;
+            available?: boolean;
+            /** Format: int32 */
+            weight?: number;
+        };
+        "io.openbenchhub.controlled.SuiteService.SuiteView": {
+            id?: string;
+            slug?: string;
+            number?: string;
+            title?: string;
+            status?: string;
+            definition?: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
+            definitionHash?: string | null;
+            missingPolicy?: string;
+            /** Format: int64 */
+            revision?: number;
+            authoredByMe?: boolean;
+            reviewNote?: string | null;
+            members?: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteMemberView"][];
+        };
+        "io.openbenchhub.submission.RunConfig": {
+            /** @description Optional declared model. Unknown models can be completed by the uploader on the website. */
+            model?: string | null;
+            provider?: string | null;
+            harness?: string | null;
+            harnessVersion?: string | null;
+            /** Format: int32 */
+            attempts?: number | null;
+            humanEdited?: boolean | null;
+            networkUsed?: boolean | null;
+            /** Format: int64 */
+            durationSeconds?: number | null;
+            /** Format: int64 */
+            totalTokens?: number | null;
+            notes?: string | null;
+            /** @description Optional uploader-declared reasoning setting, e.g. low, medium, high, xhigh, max or a provider-specific value. Omission remains unknown. */
+            reasoningEffort?: string | null;
+        };
+        "io.openbenchhub.submission.SubmissionService.UpdateInput": {
+            /** Format: int64 */
+            revision?: number;
             run: components["schemas"]["io.openbenchhub.submission.RunConfig"];
             textContent?: string | null;
             assetId?: string | null;
+            previewEntrypoint?: string | null;
+            modelIdentityId?: string | null;
+            associateModel?: boolean | null;
+        };
+        SubmissionModelMetadata: {
+            /** Format: int64 */
+            revision?: number;
+            model?: string | null;
+            modelIdentityId?: string | null;
+            modelStatus?: string;
+            modelSource?: string;
+            reasoningEffort?: string | null;
+            reasoningStatus?: string;
+            reasoningSource?: string;
+            associateModel?: boolean;
+            pending?: boolean;
+            canEdit?: boolean;
+        };
+        "io.openbenchhub.model.ModelIdentityService.ModelIdentityView": {
+            id?: string;
+            displayName?: string;
+            manufacturer?: string;
+            revision?: string;
+            variant?: string;
+            description?: string;
+            sourceUrl?: string | null;
+            status?: string;
+            canonicalId?: string | null;
+            detailUrl?: string;
         };
         "io.openbenchhub.storage.AssetService.AssetView": {
             id?: string;
@@ -1441,6 +3353,22 @@ export interface components {
             sizeBytes?: number;
             purpose?: string;
             staticSite?: boolean;
+            preview?: components["schemas"]["io.openbenchhub.storage.StaticPreview.Info"];
+            imageSet?: components["schemas"]["io.openbenchhub.storage.ImageSets.Info"];
+        };
+        "io.openbenchhub.storage.ImageSets.Info": {
+            /** Format: int32 */
+            imageCount?: number;
+            /** Format: int64 */
+            originalBytes?: number;
+            manifestHash?: string;
+            previewPolicy?: string;
+        };
+        "io.openbenchhub.storage.StaticPreview.Info": {
+            status?: string;
+            entrypoint?: string | null;
+            message?: string;
+            candidates?: string[];
         };
         "io.openbenchhub.submission.SubmissionService.View": {
             id?: string;
@@ -1459,11 +3387,130 @@ export interface components {
             sealedAt?: string | null;
             previewUrl?: string | null;
             evaluationStatus?: string;
+            modelIdentity?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+            uploaderDisplayName?: string;
+            /** Format: int64 */
+            revision?: number;
+            previewEntrypoint?: string | null;
+            ownerHidden?: boolean;
+            modelAssociationEnabled?: boolean;
+            modelMetadata?: components["schemas"]["SubmissionModelMetadata"];
+            benchmarkTitle?: string;
+            benchmarkVersion?: string;
+        };
+        SubmissionMetadataChange: {
+            model?: string | null;
+            modelIdentityId?: string | null;
+            modelStatus?: string | null;
+            reasoningEffort?: string | null;
+            reasoningStatus?: string | null;
+            note?: string | null;
+            associateModel?: boolean | null;
+        };
+        SubmissionMetadataUpdate: {
+            /** Format: int64 */
+            revision?: number;
+            change: components["schemas"]["SubmissionMetadataChange"];
+        };
+        "io.openbenchhub.storage.ImageUploadService.FileInput": {
+            filename: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            sha256?: string;
+        };
+        "io.openbenchhub.storage.ImageUploadService.Part": {
+            /** Format: int32 */
+            fileIndex?: number;
+            /** Format: int32 */
+            partNumber?: number;
+            /** Format: int64 */
+            sizeBytes?: number;
+            sha256?: string;
+        };
+        "io.openbenchhub.storage.ImageUploadService.View": {
+            id?: string;
+            status?: string;
+            /** Format: int64 */
+            totalBytes?: number;
+            /** Format: int64 */
+            uploadedBytes?: number;
+            /** Format: int64 */
+            chunkBytes?: number;
+            files?: components["schemas"]["io.openbenchhub.storage.ImageUploadService.FileInput"][];
+            parts?: components["schemas"]["io.openbenchhub.storage.ImageUploadService.Part"][];
+            /** Format: date-time */
+            expiresAt?: string;
+            error?: string | null;
+            asset?: components["schemas"]["io.openbenchhub.storage.AssetService.AssetView"];
+        };
+        "io.openbenchhub.community.EngagementService.Stats": {
+            id?: string;
+            /** @enum {string} */
+            type?: "BENCHMARK" | "SUITE" | "SUBMISSION";
+            /** Format: int64 */
+            views?: number;
+            /** Format: int64 */
+            likes?: number;
+            /** Format: int64 */
+            bookmarks?: number;
+            likedByMe?: boolean;
+            /** Format: int64 */
+            popularityScore?: number;
+        };
+        "io.openbenchhub.auth.AccountController.ProfileInput": {
+            displayName: string;
+        };
+        "io.openbenchhub.auth.Actor": {
+            id?: string;
+            login?: string;
+            role?: string;
+            displayName?: string;
+        };
+        "io.openbenchhub.model.ModelIdentityService.AssignmentInput": {
+            modelIdentityId: string;
+            note: string;
+        };
+        "io.openbenchhub.ranking.RankingService.PoolInput": {
+            duplicateGroup: string;
+            note: string;
+        };
+        "io.openbenchhub.ranking.LiveRankingService.ExclusionInput": {
+            excluded: boolean;
+            reason: string;
+        };
+        "io.openbenchhub.model.ModelIdentityService.Input": {
+            displayName: string;
+            manufacturer: string;
+            revision: string;
+            variant: string;
+            description: string;
+            sourceUrl?: string;
+            status?: string;
+            note: string;
+        };
+        "io.openbenchhub.submission.SubmissionService.CreateInput": {
+            manifestHash: string;
+            run: components["schemas"]["io.openbenchhub.submission.RunConfig"];
+            textContent?: string | null;
+            assetId?: string | null;
+            modelIdentityId?: string | null;
+            /** @description False preserves the declared name without associating a model identity. Omission retains legacy automatic association. */
+            associateModel?: boolean | null;
         };
         "io.openbenchhub.review.ReviewService.BlindArtifact": {
             textContent?: string | null;
             previewUrl?: string | null;
             downloadableFileOnly?: boolean;
+            images?: components["schemas"]["io.openbenchhub.review.ReviewService.BlindImage"][] | null;
+        };
+        "io.openbenchhub.review.ReviewService.BlindImage": {
+            id?: string;
+            /** Format: int32 */
+            width?: number;
+            /** Format: int32 */
+            height?: number;
+            displayUrl?: string;
+            thumbUrl?: string;
         };
         "io.openbenchhub.review.ReviewService.PairView": {
             id?: string;
@@ -1473,6 +3520,55 @@ export interface components {
             left?: components["schemas"]["io.openbenchhub.review.ReviewService.BlindArtifact"];
             right?: components["schemas"]["io.openbenchhub.review.ReviewService.BlindArtifact"];
             provenanceNotice?: string;
+            rankingEligible?: boolean;
+        };
+        "io.openbenchhub.review.ReviewService.RoundInput": {
+            /** @enum {string} */
+            mode: "ANONYMOUS" | "COMMUNITY";
+        };
+        "io.openbenchhub.review.ReviewService.RevealedArtifact": {
+            available?: boolean;
+            submissionId?: string | null;
+            model?: string | null;
+            modelIdentityId?: string | null;
+            previewUrl?: string | null;
+            textContent?: string | null;
+            images?: components["schemas"]["io.openbenchhub.review.ReviewService.BlindImage"][] | null;
+        };
+        "io.openbenchhub.review.ReviewService.RevealedPair": {
+            pairId?: string;
+            /** @enum {string|null} */
+            choice?: "LEFT" | "RIGHT" | "TIE" | "ABSTAIN" | null;
+            /** Format: date-time */
+            votedAt?: string | null;
+            left?: components["schemas"]["io.openbenchhub.review.ReviewService.RevealedArtifact"];
+            right?: components["schemas"]["io.openbenchhub.review.ReviewService.RevealedArtifact"];
+        };
+        "io.openbenchhub.review.ReviewService.RoundView": {
+            id?: string;
+            versionId?: string;
+            /** @enum {string} */
+            mode?: "ANONYMOUS" | "COMMUNITY";
+            status?: string;
+            /** Format: int32 */
+            maxPairs?: number;
+            /** Format: int32 */
+            completedPairs?: number;
+            /** Format: int32 */
+            issuedPairs?: number;
+            canContinue?: boolean;
+            message?: string;
+            pair?: components["schemas"]["io.openbenchhub.review.ReviewService.PairView"];
+            vote?: components["schemas"]["io.openbenchhub.review.ReviewService.VoteView"];
+            results?: components["schemas"]["io.openbenchhub.review.ReviewService.RevealedPair"][];
+        };
+        "io.openbenchhub.review.ReviewService.VoteView": {
+            pairId?: string;
+            /** @enum {string} */
+            choice?: "LEFT" | "RIGHT" | "TIE" | "ABSTAIN";
+            /** Format: date-time */
+            votedAt?: string;
+            roundId?: string | null;
         };
         "io.openbenchhub.review.ReviewService.Rating": {
             score: number;
@@ -1498,6 +3594,16 @@ export interface components {
             createdAt?: string;
             supersedesId?: string | null;
             current?: boolean;
+            authoredByMe?: boolean;
+        };
+        "io.openbenchhub.submission.SubmissionService.PreviewInput": {
+            entrypoint?: string | null;
+        };
+        "io.openbenchhub.submission.SubmissionService.PreviewSession": {
+            previewUrl?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            entrypoint?: string;
         };
         "io.openbenchhub.review.ResearchController.Claim": {
             id: string;
@@ -1572,14 +3678,36 @@ export interface components {
             /** @enum {string} */
             choice: "LEFT" | "RIGHT" | "TIE" | "ABSTAIN";
         };
-        "io.openbenchhub.review.ReviewService.VoteView": {
-            pairId?: string;
-            /** @enum {string} */
-            choice?: "LEFT" | "RIGHT" | "TIE" | "ABSTAIN";
+        SubmissionMetadataBatch: {
+            targets: components["schemas"]["SubmissionMetadataTarget"][];
+            change: components["schemas"]["SubmissionMetadataChange"];
+        };
+        SubmissionMetadataTarget: {
+            id: string;
+            /** Format: int64 */
+            revision?: number;
+        };
+        "io.openbenchhub.storage.ImageUploadService.Input": {
+            purpose: string;
+            files: components["schemas"]["io.openbenchhub.storage.ImageUploadService.FileInput"][];
+        };
+        "io.openbenchhub.storage.S3Mirror.SignedPart": {
+            url?: string;
+            headers?: {
+                [key: string]: string;
+            };
             /** Format: date-time */
-            votedAt?: string;
-            leftSubmissionId?: string;
-            rightSubmissionId?: string;
+            expiresAt?: string;
+        };
+        "io.openbenchhub.review.ReviewService.QuickInput": {
+            avoidVersionId?: string | null;
+        };
+        "io.openbenchhub.review.ReviewService.QuickView": {
+            code?: string;
+            message?: string;
+            versionId?: string | null;
+            round?: components["schemas"]["io.openbenchhub.review.ReviewService.RoundView"];
+            communityVersionId?: string | null;
         };
         "io.openbenchhub.community.CommunityController.CollectionInput": {
             slug: string;
@@ -1594,24 +3722,47 @@ export interface components {
             description?: string;
             status?: string;
             versions?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"][];
+            suiteId?: string;
         };
         "io.openbenchhub.benchmark.BenchmarkService.CreateInput": {
-            slug: string;
+            /** @description Omit to generate a stable unique link on creation */
+            slug?: string | null;
+            /** @default 1.0.0 */
             number: string;
-            spec: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec"];
+            spec: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.DraftInput"];
         };
         "io.openbenchhub.benchmark.BenchmarkService.VersionInput": {
             number: string;
-            spec: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec"];
+            spec: components["schemas"]["io.openbenchhub.benchmark.BenchmarkSpec.DraftInput"];
         };
-        "io.openbenchhub.auth.AuthController.Credentials": {
+        "io.openbenchhub.community.DiscussionController.Input": {
+            body: string;
+            versionId?: string | null;
+            replyToId?: string | null;
+        };
+        "io.openbenchhub.community.DiscussionController.Comment": {
+            id?: string;
+            authorDisplayName?: string;
+            benchmarkUploader?: boolean;
+            body?: string | null;
+            status?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            versionNumber?: string | null;
+            reply?: components["schemas"]["io.openbenchhub.community.DiscussionController.Reply"];
+            canDelete?: boolean;
+        };
+        "io.openbenchhub.community.DiscussionController.Reply": {
+            id?: string;
+            authorDisplayName?: string;
+            body?: string | null;
+            deleted?: boolean;
+        };
+        "io.openbenchhub.auth.AuthController.Registration": {
             login: string;
             password: string;
-        };
-        "io.openbenchhub.auth.Actor": {
-            id?: string;
-            login?: string;
-            role?: string;
+            displayName?: string | null;
+            challengeToken?: string | null;
         };
         "io.openbenchhub.auth.AuthService.Session": {
             accessToken?: string;
@@ -1620,9 +3771,95 @@ export interface components {
             expiresAt?: string;
             user?: components["schemas"]["io.openbenchhub.auth.Actor"];
         };
+        "io.openbenchhub.auth.RecoveryController.ResetInput": {
+            token: string;
+            newPassword: string;
+        };
+        "io.openbenchhub.auth.RecoveryController.RequestInput": {
+            login: string;
+        };
+        "io.openbenchhub.auth.AuthController.Credentials": {
+            login: string;
+            password: string;
+        };
+        "io.openbenchhub.auth.RecoveryController.TokenInput": {
+            token: string;
+        };
+        "io.openbenchhub.auth.RecoveryController.BindInput": {
+            /** Format: email */
+            email: string;
+            currentPassword: string;
+        };
         "io.openbenchhub.auth.AccountController.PasswordChange": {
             currentPassword: string;
             newPassword: string;
+        };
+        "io.openbenchhub.auth.BrowserAuthController.BrowserSession": {
+            user?: components["schemas"]["io.openbenchhub.auth.Actor"];
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        "io.openbenchhub.auth.BrowserAuthController.EmailCodeRequest": {
+            /** Format: email */
+            email: string;
+        };
+        "io.openbenchhub.auth.EmailLoginService.Requested": {
+            /** Format: int32 */
+            resendAfterSeconds?: number;
+        };
+        "io.openbenchhub.auth.BrowserAuthController.EmailCodeInput": {
+            /** Format: email */
+            email: string;
+            code: string;
+        };
+        "io.openbenchhub.auth.SecurityAdministration.Confirmation": {
+            currentPassword: string;
+        };
+        "io.openbenchhub.auth.SecurityAdministration.Confirmed": {
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        "io.openbenchhub.auth.AgentAccessService.StartInput": {
+            clientName: string;
+            scopes: string[];
+            /** Format: int32 */
+            tokenHours?: number;
+        };
+        "io.openbenchhub.auth.AgentAccessService.StartResult": {
+            deviceCode?: string;
+            userCode?: string;
+            verificationUri?: string;
+            verificationUriComplete?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            /** Format: int32 */
+            intervalSeconds?: number;
+        };
+        "io.openbenchhub.auth.AgentAccessController.PollInput": {
+            deviceCode: string;
+        };
+        "io.openbenchhub.auth.AgentAccessService.PollResult": {
+            status?: string;
+            /** Format: int32 */
+            intervalSeconds?: number;
+            accessToken?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            scopes?: string[];
+        };
+        "io.openbenchhub.auth.AgentAccessService.DecideInput": {
+            userCode: string;
+            approve?: boolean;
+            scopes: string[];
+        };
+        "io.openbenchhub.auth.AgentAccessService.DeviceView": {
+            clientName?: string;
+            requestedScopes?: string[];
+            status?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            /** Format: int32 */
+            tokenHours?: number;
         };
         "io.openbenchhub.execution.ExecutionService.WorkerInput": {
             name: string;
@@ -1640,34 +3877,23 @@ export interface components {
         };
         "io.openbenchhub.benchmark.BenchmarkService.ReviewInput": {
             approve?: boolean;
+            /** @description Optional when approving; a non-blank reason is required when rejecting */
+            note?: string | null;
+        };
+        "io.openbenchhub.auth.AccountController.RoleInput": {
+            /** @enum {string} */
+            role: "USER" | "ADMIN";
+            /** @enum {string} */
+            expectedRole: "USER" | "ADMIN";
             note: string;
         };
         "io.openbenchhub.auth.AccountController.DisableInput": {
             disabled?: boolean;
             note: string;
         };
-        "io.openbenchhub.controlled.SuiteService.Member": {
-            versionId: string;
-            /** Format: int32 */
-            weight?: number;
-        };
-        "io.openbenchhub.controlled.SuiteService.SuiteInput": {
-            slug: string;
-            number: string;
-            title: string;
-            members: components["schemas"]["io.openbenchhub.controlled.SuiteService.Member"][];
-            /** Format: int32 */
-            minimumRuns?: number;
-        };
-        "io.openbenchhub.controlled.SuiteService.SuiteView": {
-            id?: string;
-            slug?: string;
-            number?: string;
-            title?: string;
-            status?: string;
-            definition?: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
-            definitionHash?: string | null;
-            missingPolicy?: string;
+        "io.openbenchhub.controlled.SuiteService.SuiteReview": {
+            approve?: boolean;
+            note?: string;
         };
         "io.openbenchhub.controlled.AuxiliaryJudge.Input": {
             modelId: string;
@@ -1682,6 +3908,17 @@ export interface components {
             /** Format: date-time */
             createdAt?: string;
             interpretation?: string;
+        };
+        "io.openbenchhub.auth.SecurityAdministration.ActionInput": {
+            accountIds: string[];
+            /** @enum {string} */
+            action: "SUSPEND" | "ENABLE" | "EXCLUDE_VOTES" | "RESTORE_VOTES" | "TRUST" | "RESTRICT" | "QUARANTINE";
+            note: string;
+        };
+        "io.openbenchhub.auth.SecurityAdministration.ActionResult": {
+            /** Format: int32 */
+            affected?: number;
+            action?: string;
         };
         "io.openbenchhub.review.ResearchController.AssignmentInput": {
             submissionId: string;
@@ -1702,6 +3939,20 @@ export interface components {
             status: "RESOLVED" | "DISMISSED";
             note: string;
         };
+        "io.openbenchhub.ranking.RankingService.PublishInput": {
+            title: string;
+            /** Format: int32 */
+            minimumSamples?: number;
+        };
+        "io.openbenchhub.ranking.RankingService.Snapshot": {
+            id?: string;
+            title?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            definitionHash?: string;
+            valid?: boolean;
+            reason?: string;
+        };
         "io.openbenchhub.controlled.SuiteService.ModelInput": {
             provider: string;
             modelKey: string;
@@ -1715,6 +3966,48 @@ export interface components {
             displayName?: string;
             revision?: string;
             enabled?: boolean;
+            modelIdentityId?: string | null;
+        };
+        "io.openbenchhub.model.ModelIdentityService.MergeInput": {
+            targetId: string;
+            /** Format: int64 */
+            revision?: number;
+            note: string;
+        };
+        "io.openbenchhub.model.ModelIdentityService.AliasInput": {
+            alias: string;
+            scope: string;
+            note: string;
+        };
+        "io.openbenchhub.model.ModelIdentityService.Alias": {
+            id?: string;
+            alias?: string;
+            scope?: string;
+            status?: string;
+        };
+        "io.openbenchhub.model.ModelIdentityService.BackfillInput": {
+            /** Format: int32 */
+            limit?: number;
+            note: string;
+        };
+        "io.openbenchhub.model.ModelIdentityService.BackfillItem": {
+            submissionId?: string;
+            declaredModel?: string;
+            provider?: string;
+            resolution?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.Resolution"];
+        };
+        "io.openbenchhub.model.ModelIdentityService.BackfillPreview": {
+            /** Format: int64 */
+            remainingSubmissions?: number;
+            /** Format: int64 */
+            remainingCatalog?: number;
+            items?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.BackfillItem"][];
+        };
+        "io.openbenchhub.model.ModelIdentityService.Resolution": {
+            status?: string;
+            normalizedKey?: string;
+            model?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+            candidates?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"][];
         };
         "io.openbenchhub.controlled.SuiteService.HarnessInput": {
             name: string;
@@ -1792,6 +4085,33 @@ export interface components {
             uniqueVoters?: number;
             artifacts?: components["schemas"]["io.openbenchhub.review.ReviewService.ArtifactCount"][];
         };
+        "io.openbenchhub.benchmark.VisionService.Case": {
+            id?: string;
+            prompt?: string;
+            images?: components["schemas"]["io.openbenchhub.benchmark.VisionService.ImageRef"][];
+        };
+        "io.openbenchhub.benchmark.VisionService.Definition": {
+            /** @enum {string} */
+            task?: "IMAGE_UNDERSTANDING" | "IMAGE_GENERATION" | "IMAGE_EDIT";
+            /** @enum {string} */
+            datasetMode?: "GROUP" | "PER_IMAGE";
+            cases?: components["schemas"]["io.openbenchhub.benchmark.VisionService.Case"][];
+            answerFormat?: string;
+        };
+        "io.openbenchhub.benchmark.VisionService.ImageRef": {
+            assetId?: string;
+            imageId?: string;
+            sha256?: string;
+            filename?: string;
+        };
+        "io.openbenchhub.review.ReviewService.ComparisonStatus": {
+            supported?: boolean;
+            canParticipate?: boolean;
+            code?: string;
+            message?: string;
+            /** Format: int32 */
+            availableSubmissions?: number;
+        };
         "io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView": {
             items?: components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"][];
             /** Format: int32 */
@@ -1827,6 +4147,422 @@ export interface components {
             coverage?: number;
             intervalMethod?: string;
         };
+        SubmissionMetadataHistory: {
+            /** Format: int64 */
+            revision?: number;
+            before?: components["schemas"]["SubmissionModelMetadata"];
+            after?: components["schemas"]["SubmissionModelMetadata"];
+            actorDisplayName?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            note?: string | null;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.ReleaseService.Release": {
+            items?: components["schemas"]["io.openbenchhub.community.ReleaseService.Release"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.community.ReleaseService.Release": {
+            version?: string;
+            title?: string;
+            summary?: string;
+            changes?: string[];
+            /** Format: date-time */
+            publishedAt?: string;
+        };
+        "io.openbenchhub.ranking.RankingService.Board": {
+            scope?: string;
+            id?: string;
+            /** @enum {string} */
+            track?: "COMMUNITY" | "PLATFORM";
+            policy?: string;
+            /** Format: int32 */
+            minimumSamples?: number;
+            sampleUnit?: string;
+            members?: components["schemas"]["io.openbenchhub.ranking.RankingService.Member"][];
+            entries?: components["schemas"]["io.openbenchhub.ranking.RankingService.Row"][];
+            valid?: boolean;
+            explanation?: string;
+        };
+        "io.openbenchhub.ranking.RankingService.Domain": {
+            category?: string;
+            /** Format: double */
+            score?: number | null;
+            /** Format: int32 */
+            covered?: number;
+            /** Format: int32 */
+            total?: number;
+        };
+        "io.openbenchhub.ranking.RankingService.Identity": {
+            key?: string;
+            provider?: string;
+            model?: string;
+            harness?: string;
+            harnessVersion?: string;
+            /** Format: int32 */
+            attempts?: number | null;
+            networkUsed?: boolean | null;
+            modelIdentityId?: string | null;
+            modelStatus?: string | null;
+            profileUrl?: string | null;
+            reasoningEffort?: string | null;
+        };
+        "io.openbenchhub.ranking.RankingService.Member": {
+            versionId?: string;
+            slug?: string;
+            number?: string;
+            title?: string;
+            category?: string;
+            /** Format: int32 */
+            weight?: number;
+            manifestHash?: string;
+            method?: string;
+        };
+        "io.openbenchhub.ranking.RankingService.Part": {
+            versionId?: string;
+            /** Format: double */
+            score?: number | null;
+            /** Format: int32 */
+            samples?: number;
+            /** Format: int32 */
+            artifacts?: number;
+            /** Format: int32 */
+            pending?: number;
+            status?: string;
+        };
+        "io.openbenchhub.ranking.RankingService.Row": {
+            identity?: components["schemas"]["io.openbenchhub.ranking.RankingService.Identity"];
+            /** Format: int32 */
+            rank?: number | null;
+            /** Format: double */
+            score?: number | null;
+            /** Format: double */
+            coverage?: number;
+            status?: string;
+            parts?: components["schemas"]["io.openbenchhub.ranking.RankingService.Part"][];
+            domains?: components["schemas"]["io.openbenchhub.ranking.RankingService.Domain"][];
+        };
+        "io.openbenchhub.ranking.PreferenceRankingService.PreferenceBoard": {
+            versionId?: string;
+            /** @enum {string} */
+            track?: "COMMUNITY" | "PLATFORM";
+            /** @enum {string} */
+            source?: "ALL" | "ANONYMOUS" | "COMMUNITY";
+            policy?: string;
+            supported?: boolean;
+            /** Format: int32 */
+            participants?: number;
+            /** Format: int32 */
+            comparisons?: number;
+            /** Format: int32 */
+            abstentions?: number;
+            /** Format: int32 */
+            anonymousParticipants?: number;
+            /** Format: int32 */
+            communityParticipants?: number;
+            /** Format: int32 */
+            anonymousComparisons?: number;
+            /** Format: int32 */
+            communityComparisons?: number;
+            /** Format: int32 */
+            comparableComparisons?: number;
+            /** Format: int32 */
+            evaluatedModels?: number;
+            /** Format: int32 */
+            totalModels?: number;
+            /** Format: int32 */
+            groups?: number;
+            entries?: components["schemas"]["io.openbenchhub.ranking.PreferenceRankingService.PreferenceRow"][];
+            explanation?: string;
+        };
+        "io.openbenchhub.ranking.PreferenceRankingService.PreferenceRow": {
+            key?: string;
+            modelIdentityId?: string | null;
+            model?: string;
+            modelStatus?: string;
+            profileUrl?: string | null;
+            /** Format: double */
+            score?: number | null;
+            /** Format: int32 */
+            rank?: number | null;
+            /** Format: int32 */
+            group?: number | null;
+            /** Format: int32 */
+            groupRank?: number | null;
+            /** Format: int32 */
+            participants?: number;
+            /** Format: int32 */
+            comparisons?: number;
+            /** Format: int32 */
+            anonymousParticipants?: number;
+            /** Format: int32 */
+            communityParticipants?: number;
+            /** Format: int32 */
+            artifacts?: number;
+            status?: string;
+            /** Format: int32 */
+            wins?: number;
+            /** Format: int32 */
+            ties?: number;
+            /** Format: int32 */
+            losses?: number;
+            /** Format: double */
+            winRate?: number | null;
+            /** Format: int32 */
+            opponents?: number;
+            /** Format: int32 */
+            effectiveComparisons?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.ranking.RankingService.Snapshot": {
+            items?: components["schemas"]["io.openbenchhub.ranking.RankingService.Snapshot"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.ranking.LiveRankingService.LiveBoard": {
+            /** @enum {string} */
+            scope?: "GLOBAL" | "SUITE";
+            scopeId?: string | null;
+            /** @enum {string} */
+            track?: "COMMUNITY" | "PLATFORM";
+            /** @enum {string} */
+            metric?: "PREFERENCE" | "RULE_SCORE";
+            /** @enum {string} */
+            source?: "ALL" | "ANONYMOUS" | "COMMUNITY";
+            policy?: string;
+            /** Format: date-time */
+            asOf?: string;
+            /** Format: int32 */
+            minimumSamples?: number;
+            sampleUnit?: string;
+            /** Format: int32 */
+            availableBenchmarks?: number;
+            /** Format: int32 */
+            qualifiedBenchmarks?: number;
+            /** Format: int32 */
+            excludedBenchmarks?: number;
+            members?: components["schemas"]["io.openbenchhub.ranking.RankingService.Member"][];
+            entries?: components["schemas"]["io.openbenchhub.ranking.LiveRankingService.LiveRow"][];
+            explanation?: string;
+        };
+        "io.openbenchhub.ranking.LiveRankingService.LivePart": {
+            versionId?: string;
+            /** Format: double */
+            score?: number | null;
+            /** Format: double */
+            rawScore?: number | null;
+            /** Format: int32 */
+            samples?: number;
+            sampleUnit?: string;
+            /** Format: int32 */
+            comparisons?: number;
+            /** Format: int32 */
+            artifacts?: number;
+            status?: string;
+        };
+        "io.openbenchhub.ranking.LiveRankingService.LiveRow": {
+            key?: string;
+            modelIdentityId?: string | null;
+            model?: string;
+            modelStatus?: string;
+            profileUrl?: string | null;
+            configuration?: components["schemas"]["io.openbenchhub.ranking.RankingService.Identity"];
+            /** Format: int32 */
+            rank?: number | null;
+            /** Format: double */
+            score?: number | null;
+            /** Format: double */
+            observedScore?: number | null;
+            scoreAdjustment?: components["schemas"]["io.openbenchhub.ranking.LiveRankingService.ScoreAdjustment"];
+            status?: string;
+            /** Format: int32 */
+            coveredBenchmarks?: number;
+            /** Format: int32 */
+            totalBenchmarks?: number;
+            /** Format: int32 */
+            coveredDomains?: number;
+            /** Format: int32 */
+            totalDomains?: number;
+            /** Format: int32 */
+            participants?: number;
+            /** Format: int32 */
+            startedAttempts?: number;
+            /** Format: int32 */
+            comparisons?: number;
+            parts?: components["schemas"]["io.openbenchhub.ranking.LiveRankingService.LivePart"][];
+            domains?: components["schemas"]["io.openbenchhub.ranking.RankingService.Domain"][];
+        };
+        "io.openbenchhub.ranking.LiveRankingService.ScoreAdjustment": {
+            applied?: boolean;
+            /** Format: int32 */
+            benchmarkFamilies?: number;
+            /** Format: int32 */
+            participants?: number;
+            /** Format: int32 */
+            startedAttempts?: number;
+            /** Format: int32 */
+            independentSamples?: number;
+            sampleUnit?: string;
+            /** Format: double */
+            benchmarkDeduction?: number | null;
+            /** Format: double */
+            sampleDeduction?: number | null;
+        };
+        "io.openbenchhub.ranking.RankingService.Global": {
+            snapshot?: components["schemas"]["io.openbenchhub.ranking.RankingService.Snapshot"];
+            board?: components["schemas"]["io.openbenchhub.ranking.RankingService.Board"];
+        };
+        "io.openbenchhub.ranking.RankingDiagnosticsService.Diagnostics": {
+            snapshotId?: string | null;
+            /** Format: date-time */
+            asOf?: string;
+            /** @enum {string} */
+            track?: "COMMUNITY" | "PLATFORM";
+            /** Format: int32 */
+            minimumSamples?: number;
+            /** Format: int32 */
+            publishedRankedModels?: number;
+            /** Format: int32 */
+            publishedCandidates?: number;
+            missingDomains?: string[];
+            /** Format: int32 */
+            artifacts?: number;
+            /** Format: int32 */
+            preferenceVotes?: number;
+            /** Format: int32 */
+            preferenceParticipants?: number;
+            members?: components["schemas"]["io.openbenchhub.ranking.RankingDiagnosticsService.MemberDiagnostic"][];
+            explanation?: string;
+        };
+        "io.openbenchhub.ranking.RankingDiagnosticsService.MemberDiagnostic": {
+            member?: components["schemas"]["io.openbenchhub.ranking.RankingService.Member"];
+            /** Format: int32 */
+            artifacts?: number;
+            /** Format: int32 */
+            completeDeclarations?: number;
+            /** Format: int32 */
+            incompleteDeclarations?: number;
+            /** Format: int32 */
+            outsideRules?: number;
+            /** Format: int32 */
+            unconfirmedArtifacts?: number;
+            /** Format: int32 */
+            comparableArtifacts?: number;
+            /** Format: int32 */
+            scoredArtifacts?: number;
+            /** Format: int32 */
+            preferenceVotes?: number;
+            /** Format: int32 */
+            preferenceParticipants?: number;
+            /** Format: int32 */
+            eligibleVotes?: number;
+            /** Format: int32 */
+            eligibleParticipants?: number;
+            issues?: string[];
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.NotificationController.Notice": {
+            items?: components["schemas"]["io.openbenchhub.community.NotificationController.Notice"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.community.NotificationController.Notice": {
+            id?: string;
+            title?: string;
+            message?: string;
+            href?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            readAt?: string | null;
+        };
+        "io.openbenchhub.community.NotificationController.Unread": {
+            /** Format: int64 */
+            count?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.model.ModelIdentityService.ModelIdentityView": {
+            items?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.model.ModelProfileService.ModelVersionResult": {
+            items?: components["schemas"]["io.openbenchhub.model.ModelProfileService.ModelVersionResult"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.model.ModelProfileService.ModelVersionResult": {
+            member?: components["schemas"]["io.openbenchhub.ranking.RankingService.Member"];
+            entries?: components["schemas"]["io.openbenchhub.ranking.RankingService.Row"][];
+            /** Format: int64 */
+            artifactCount?: number;
+            firstArtifactId?: string | null;
+        };
+        "io.openbenchhub.model.ModelProfileService.Profile": {
+            model?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+            aliases?: components["schemas"]["io.openbenchhub.model.ModelIdentityService.Alias"][];
+            configurations?: components["schemas"]["io.openbenchhub.ranking.RankingService.Identity"][];
+            selectedConfiguration?: string | null;
+            board?: components["schemas"]["io.openbenchhub.ranking.RankingService.Board"];
+            snapshot?: components["schemas"]["io.openbenchhub.ranking.RankingService.Snapshot"];
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.model.ModelProfileService.ModelArtifact": {
+            items?: components["schemas"]["io.openbenchhub.model.ModelProfileService.ModelArtifact"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.model.ModelProfileService.ModelArtifact": {
+            id?: string;
+            versionId?: string;
+            modelIdentityId?: string;
+            declaredModel?: string;
+            provider?: string | null;
+            harness?: string | null;
+            harnessVersion?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            benchmarkTitle?: string;
+            benchmarkSlug?: string;
+            benchmarkVersion?: string;
+            category?: string;
+            uploaderDisplayName?: string;
+            /** Format: date-time */
+            sealedAt?: string;
+            reasoningEffort?: string | null;
+        };
         "io.openbenchhub.common.PageResultIo.openbenchhub.benchmark.BenchmarkService.VersionView": {
             items?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"][];
             /** Format: int32 */
@@ -1837,6 +4573,18 @@ export interface components {
             totalElements?: number;
             /** Format: int32 */
             totalPages?: number;
+        };
+        "io.openbenchhub.auth.OperationPolicy.Budget": {
+            operation?: string;
+            /** Format: int64 */
+            used?: number;
+            /** Format: int64 */
+            limit?: number;
+        };
+        "io.openbenchhub.auth.OperationPolicy.Status": {
+            trustLevel?: string;
+            enabled?: boolean;
+            budgets?: components["schemas"]["io.openbenchhub.auth.OperationPolicy.Budget"][];
         };
         "io.openbenchhub.common.PageResultIo.openbenchhub.review.ResearchController.AssignmentView": {
             items?: components["schemas"]["io.openbenchhub.review.ResearchController.AssignmentView"][];
@@ -1921,15 +4669,48 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        "io.openbenchhub.auth.AgentAccessService.GrantView": {
+            id?: string;
+            clientName?: string;
+            scopes?: string[];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            status?: string;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.auth.AgentAccessService.GrantView": {
+            items?: components["schemas"]["io.openbenchhub.auth.AgentAccessService.GrantView"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.storage.ImageUploadService.Capabilities": {
+            enabled?: boolean;
+            /** Format: int64 */
+            maxSetBytes?: number;
+            /** Format: int64 */
+            maxImageBytes?: number;
+            /** Format: int32 */
+            maxImages?: number;
+            /** Format: int64 */
+            chunkBytes?: number;
+            storage?: string;
+        };
         "io.openbenchhub.benchmark.BenchmarkController.Capability": {
             enabled?: boolean;
             explanation?: string;
         };
         "io.openbenchhub.benchmark.BenchmarkController.Catalog": {
-            categories?: ("FRONTEND" | "BACKEND" | "MATH" | "ALGORITHM" | "WRITING" | "RESEARCH")[];
+            categories?: ("FRONTEND" | "BACKEND" | "MATH" | "ALGORITHM" | "WRITING" | "RESEARCH" | "MULTIMODAL")[];
             kinds?: ("HOSTED" | "EXTERNAL_INDEX" | "ADAPTED")[];
-            outputKinds?: ("TEXT" | "STATIC_SITE" | "FILES")[];
-            evaluationModes?: ("HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS")[];
+            outputKinds?: ("TEXT" | "STATIC_SITE" | "FILES" | "IMAGE_SET")[];
+            evaluationModes?: ("HUMAN_PAIRWISE" | "HUMAN_RUBRIC" | "NUMERIC_EXACT" | "MATH_STRUCTURED" | "HIDDEN_TESTS" | "HTTP_TESTS" | "IMAGE_ANSWERS")[];
             capabilities?: {
                 [key: string]: components["schemas"]["io.openbenchhub.benchmark.BenchmarkController.Capability"];
             };
@@ -1949,6 +4730,15 @@ export interface components {
             /** Format: date-time */
             publishedAt?: string;
             fixedUrl?: string;
+            uploaderDisplayName?: string;
+            /** Format: int64 */
+            viewCount?: number;
+            /** Format: int64 */
+            likeCount?: number;
+            /** Format: int64 */
+            bookmarkCount?: number;
+            /** Format: int64 */
+            popularityScore?: number;
         };
         "io.openbenchhub.common.PageResultIo.openbenchhub.benchmark.BenchmarkService.Card": {
             items?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.Card"][];
@@ -1961,6 +4751,68 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.DiscussionController.Comment": {
+            items?: components["schemas"]["io.openbenchhub.community.DiscussionController.Comment"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.auth.AuthController.RegistrationCapability": {
+            enabled?: boolean;
+            challenge?: components["schemas"]["io.openbenchhub.auth.RegistrationChallenge.Capability"];
+        };
+        "io.openbenchhub.auth.RegistrationChallenge.Capability": {
+            required?: boolean;
+            siteKey?: string;
+        };
+        "io.openbenchhub.auth.RecoveryController.Capabilities": {
+            enabled?: boolean;
+        };
+        "io.openbenchhub.auth.RecoveryController.EmailView": {
+            email?: string | null;
+        };
+        "io.openbenchhub.auth.EmailLoginService.Capability": {
+            enabled?: boolean;
+            /** Format: int32 */
+            expiresInSeconds?: number;
+            /** Format: int32 */
+            resendAfterSeconds?: number;
+        };
+        "io.openbenchhub.storage.ImageSets.Item": {
+            id?: string;
+            filename?: string;
+            sha256?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: int32 */
+            width?: number;
+            /** Format: int32 */
+            height?: number;
+            mediaType?: string;
+        };
+        "io.openbenchhub.storage.ImageSets.Manifest": {
+            schema?: string;
+            items?: components["schemas"]["io.openbenchhub.storage.ImageSets.Item"][];
+            skippedFiles?: string[];
+            /** Format: int64 */
+            originalBytes?: number;
+            previewPolicy?: string;
+        };
+        "io.openbenchhub.storage.AssetService.Usage": {
+            /** Format: int64 */
+            usedBytes?: number;
+            /** Format: int64 */
+            limitBytes?: number;
+            /** Format: int64 */
+            assetCount?: number;
+            /** Format: int64 */
+            limitCount?: number;
+        };
         "io.openbenchhub.common.PageResultIo.openbenchhub.storage.AssetService.AssetView": {
             items?: components["schemas"]["io.openbenchhub.storage.AssetService.AssetView"][];
             /** Format: int32 */
@@ -1972,6 +4824,40 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.storage.AssetService.ManagedAsset": {
+            items?: components["schemas"]["io.openbenchhub.storage.AssetService.ManagedAsset"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.storage.AssetService.ManagedAsset": {
+            id?: string;
+            filename?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: int64 */
+            storageBytes?: number;
+            purpose?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            referenced?: boolean;
+            deletable?: boolean;
+        };
+        "io.openbenchhub.auth.AgentClientController.ClientInfo": {
+            apiBaseUrl?: string;
+            frontendBaseUrl?: string;
+            cliVersion?: string;
+            downloadUrl?: string;
+            instructionsUrl?: string;
+            scopes?: string[];
+            /** Format: int32 */
+            maxTokenHours?: number;
+        };
         "io.openbenchhub.execution.ExecutionService.WorkerView": {
             id?: string;
             name?: string;
@@ -1980,11 +4866,31 @@ export interface components {
             /** Format: date-time */
             lastSeenAt?: string | null;
         };
+        "io.openbenchhub.community.AdminWorkbenchController.Item": {
+            id?: string;
+            kind?: string;
+            title?: string;
+            href?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        "io.openbenchhub.community.AdminWorkbenchController.Workbench": {
+            /** Format: int64 */
+            pendingVersions?: number;
+            /** Format: int64 */
+            pendingSuites?: number;
+            /** Format: int64 */
+            pendingModels?: number;
+            /** Format: int64 */
+            openReports?: number;
+            items?: components["schemas"]["io.openbenchhub.community.AdminWorkbenchController.Item"][];
+        };
         "io.openbenchhub.auth.AccountController.UserView": {
             id?: string;
             login?: string;
             role?: string;
             disabled?: boolean;
+            displayName?: string;
         };
         "io.openbenchhub.common.PageResultIo.openbenchhub.auth.AccountController.UserView": {
             items?: components["schemas"]["io.openbenchhub.auth.AccountController.UserView"][];
@@ -1997,6 +4903,169 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        "io.openbenchhub.auth.SecurityAdministration.Account": {
+            id?: string;
+            login?: string;
+            displayName?: string;
+            role?: string;
+            disabled?: boolean;
+            trustLevel?: string;
+            votesExcluded?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+            registrationIp?: string | null;
+            /** Format: int64 */
+            submissions?: number;
+            /** Format: int64 */
+            votes?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.auth.SecurityAdministration.Account": {
+            items?: components["schemas"]["io.openbenchhub.auth.SecurityAdministration.Account"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.ranking.RankingService.Preview": {
+            community?: components["schemas"]["io.openbenchhub.ranking.RankingService.Board"];
+            platform?: components["schemas"]["io.openbenchhub.ranking.RankingService.Board"];
+        };
+        "io.openbenchhub.ranking.RankingService.PoolMember": {
+            versionId?: string;
+            slug?: string;
+            number?: string;
+            title?: string;
+            category?: string;
+            status?: string;
+            duplicateGroup?: string;
+            note?: string;
+        };
+        "io.openbenchhub.ranking.LiveRankingService.PoolState": {
+            benchmarkId?: string;
+            versionId?: string | null;
+            slug?: string;
+            title?: string;
+            category?: string;
+            number?: string | null;
+            state?: string;
+            /** Format: int32 */
+            qualifiedModels?: number;
+            /** Format: int32 */
+            artifacts?: number;
+            /** Format: int32 */
+            participants?: number;
+            /** Format: int32 */
+            startedAttempts?: number;
+            /** Format: int32 */
+            comparisons?: number;
+            excluded?: boolean;
+            moderationReason?: string | null;
+            /** Format: date-time */
+            updatedAt?: string | null;
+        };
+        "io.openbenchhub.model.ModelIdentityService.MergePreview": {
+            sourceId?: string;
+            targetId?: string;
+            /** Format: int64 */
+            submissions?: number;
+            /** Format: int64 */
+            catalogEntries?: number;
+            /** Format: int64 */
+            snapshots?: number;
+            /** Format: int64 */
+            revision?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.AdminContentController.VersionItem": {
+            items?: components["schemas"]["io.openbenchhub.community.AdminContentController.VersionItem"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.community.AdminContentController.Owner": {
+            id?: string;
+            login?: string;
+            displayName?: string;
+        };
+        "io.openbenchhub.community.AdminContentController.VersionItem": {
+            id?: string;
+            slug?: string;
+            number?: string;
+            title?: string;
+            category?: string;
+            status?: string;
+            owner?: components["schemas"]["io.openbenchhub.community.AdminContentController.Owner"];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: int64 */
+            submissions?: number;
+            evaluationMode?: string;
+            graderStatus?: string;
+        };
+        "io.openbenchhub.community.AdminContentController.Event": {
+            action?: string;
+            note?: string;
+            actorName?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        "io.openbenchhub.community.AdminContentController.VersionDetail": {
+            version?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"];
+            owner?: components["schemas"]["io.openbenchhub.community.AdminContentController.Owner"];
+            graderStatus?: string;
+            history?: components["schemas"]["io.openbenchhub.community.AdminContentController.Event"][];
+        };
+        "io.openbenchhub.community.AdminContentController.Summary": {
+            /** Format: int64 */
+            pendingVersions?: number;
+            /** Format: int64 */
+            publishedVersions?: number;
+            /** Format: int64 */
+            publishedSubmissions?: number;
+            /** Format: int64 */
+            hiddenSubmissions?: number;
+            /** Format: int64 */
+            draftSubmissions?: number;
+        };
+        "io.openbenchhub.common.PageResultIo.openbenchhub.community.AdminContentController.SubmissionItem": {
+            items?: components["schemas"]["io.openbenchhub.community.AdminContentController.SubmissionItem"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        "io.openbenchhub.community.AdminContentController.SubmissionItem": {
+            id?: string;
+            versionId?: string;
+            versionTitle?: string;
+            versionNumber?: string;
+            versionStatus?: string;
+            model?: string;
+            status?: string;
+            owner?: components["schemas"]["io.openbenchhub.community.AdminContentController.Owner"];
+            /** Format: date-time */
+            createdAt?: string;
+            moderationNote?: string;
+        };
+        "io.openbenchhub.community.AdminContentController.SubmissionDetail": {
+            submission?: components["schemas"]["io.openbenchhub.submission.SubmissionService.View"];
+            version?: components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.VersionView"];
+            owner?: components["schemas"]["io.openbenchhub.community.AdminContentController.Owner"];
+            moderationNote?: string;
+            history?: components["schemas"]["io.openbenchhub.community.AdminContentController.Event"][];
+        };
         "io.openbenchhub.common.AuditEvent": {
             id?: string;
             /** Format: date-time */
@@ -2005,6 +5074,9 @@ export interface components {
             action?: string;
             subjectId?: string;
             note?: string;
+        };
+        "io.openbenchhub.auth.RecoveryController.PasswordInput": {
+            currentPassword: string;
         };
     };
     responses: never;
@@ -2111,6 +5183,52 @@ export interface operations {
             };
         };
     };
+    key_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.benchmark.VisionService.Key"];
+                };
+            };
+        };
+    };
+    key_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.benchmark.VisionService.Key"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     rule: {
         parameters: {
             query?: never;
@@ -2159,6 +5277,218 @@ export interface operations {
             };
         };
     };
+    suite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteUpdate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    detail_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.View"];
+                };
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.submission.SubmissionService.UpdateInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.View"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionMetadataUpdate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SubmissionModelMetadata"];
+                };
+            };
+        };
+    };
+    part: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                file: number;
+                part: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageUploadService.View"];
+                };
+            };
+        };
+    };
+    like: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: "BENCHMARK" | "SUITE" | "SUBMISSION";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.EngagementService.Stats"];
+                };
+            };
+        };
+    };
+    unlike: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: "BENCHMARK" | "SUITE" | "SUBMISSION";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.EngagementService.Stats"];
+                };
+            };
+        };
+    };
     bookmark: {
         parameters: {
             query?: never;
@@ -2196,6 +5526,176 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AccountController.ProfileInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.Actor"];
+                };
+            };
+        };
+    };
+    correct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.AssignmentInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    admit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                versionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.ranking.RankingService.PoolInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                versionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    exclude: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                benchmarkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.ranking.LiveRankingService.ExclusionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    catalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.AssignmentInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    update_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.Input"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
             };
         };
     };
@@ -2276,7 +5776,9 @@ export interface operations {
     };
     issue: {
         parameters: {
-            query?: never;
+            query?: {
+                mode?: "ANONYMOUS" | "COMMUNITY";
+            };
             header?: never;
             path: {
                 id: string;
@@ -2292,6 +5794,103 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.PairView"];
+                };
+            };
+        };
+    };
+    start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ReviewService.RoundInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.RoundView"];
+                };
+            };
+        };
+    };
+    suites: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    userCreate: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    requestReview_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
                 };
             };
         };
@@ -2340,6 +5939,76 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.EvaluationView"];
+                };
+            };
+        };
+    };
+    restoreOwn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.View"];
+                };
+            };
+        };
+    };
+    preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.submission.SubmissionService.PreviewInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.PreviewSession"];
+                };
+            };
+        };
+    };
+    hideOwn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.View"];
                 };
             };
         };
@@ -2468,6 +6137,68 @@ export interface operations {
             };
         };
     };
+    read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    readAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    batch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionMetadataBatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SubmissionModelMetadata"][];
+                };
+            };
+        };
+    };
     cancel: {
         parameters: {
             query?: never;
@@ -2488,7 +6219,103 @@ export interface operations {
             };
         };
     };
-    correct: {
+    create_2: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.storage.ImageUploadService.Input"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageUploadService.View"];
+                };
+            };
+        };
+    };
+    sign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                file: number;
+                part: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.S3Mirror.SignedPart"];
+                };
+            };
+        };
+    };
+    confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                file: number;
+                part: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageUploadService.View"];
+                };
+            };
+        };
+    };
+    complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageUploadService.View"];
+                };
+            };
+        };
+    };
+    correct_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2514,6 +6341,29 @@ export interface operations {
             };
         };
     };
+    view: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: "BENCHMARK" | "SUITE" | "SUBMISSION";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.EngagementService.Stats"];
+                };
+            };
+        };
+    };
     cancel_1: {
         parameters: {
             query?: never;
@@ -2531,6 +6381,74 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    quickStart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.review.ReviewService.QuickInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.QuickView"];
+                };
+            };
+        };
+    };
+    reveal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.RoundView"];
+                };
+            };
+        };
+    };
+    next: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.RoundView"];
+                };
             };
         };
     };
@@ -2557,7 +6475,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -2585,10 +6503,12 @@ export interface operations {
         parameters: {
             query?: {
                 category?: string;
+                kind?: string;
                 tag?: string;
                 q?: string;
                 page?: number;
                 size?: number;
+                sort?: string;
             };
             header?: never;
             path?: never;
@@ -2607,10 +6527,12 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_4: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2656,7 +6578,9 @@ export interface operations {
     add: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
             path: {
                 slug: string;
             };
@@ -2679,6 +6603,59 @@ export interface operations {
             };
         };
     };
+    listBenchmarkDiscussions: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.DiscussionController.Comment"];
+                };
+            };
+        };
+    };
+    postBenchmarkDiscussion: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.community.DiscussionController.Input"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.DiscussionController.Comment"];
+                };
+            };
+        };
+    };
     register: {
         parameters: {
             query?: never;
@@ -2688,7 +6665,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["io.openbenchhub.auth.AuthController.Credentials"];
+                "application/json": components["schemas"]["io.openbenchhub.auth.AuthController.Registration"];
             };
         };
         responses: {
@@ -2700,6 +6677,50 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.auth.AuthService.Session"];
                 };
+            };
+        };
+    };
+    reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.RecoveryController.ResetInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.RecoveryController.RequestInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -2765,6 +6786,50 @@ export interface operations {
             };
         };
     };
+    confirm_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.RecoveryController.TokenInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    bind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.RecoveryController.BindInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     password: {
         parameters: {
             query?: never;
@@ -2787,12 +6852,153 @@ export interface operations {
             };
         };
     };
+    register_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AuthController.Registration"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.BrowserAuthController.BrowserSession"];
+                };
+            };
+        };
+    };
+    logout_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    login_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AuthController.Credentials"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.BrowserAuthController.BrowserSession"];
+                };
+            };
+        };
+    };
+    requestEmailCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.BrowserAuthController.EmailCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.EmailLoginService.Requested"];
+                };
+            };
+        };
+    };
+    loginWithEmailCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.BrowserAuthController.EmailCodeInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.BrowserAuthController.BrowserSession"];
+                };
+            };
+        };
+    };
+    confirm_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.SecurityAdministration.Confirmation"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.SecurityAdministration.Confirmed"];
+                };
+            };
+        };
+    };
     upload: {
         parameters: {
             query: {
                 purpose: string;
+                entrypoint?: string;
             };
-            header?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2812,6 +7018,100 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.storage.AssetService.AssetView"];
+                };
+            };
+        };
+    };
+    inspect: {
+        parameters: {
+            query: {
+                code: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentAccessService.DeviceView"];
+                };
+            };
+        };
+    };
+    start_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AgentAccessService.StartInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentAccessService.StartResult"];
+                };
+            };
+        };
+    };
+    poll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AgentAccessController.PollInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentAccessService.PollResult"];
+                };
+            };
+        };
+    };
+    decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AgentAccessService.DecideInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentAccessService.DeviceView"];
                 };
             };
         };
@@ -2836,7 +7136,7 @@ export interface operations {
             };
         };
     };
-    register_1: {
+    register_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -2910,6 +7210,30 @@ export interface operations {
             };
         };
     };
+    role: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.AccountController.RoleInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     disable: {
         parameters: {
             query?: never;
@@ -2934,7 +7258,31 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    reviewQueue: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -2944,6 +7292,56 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    withdraw_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.Note"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    review_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteReview"];
             };
         };
         responses: {
@@ -3006,6 +7404,30 @@ export interface operations {
             };
         };
     };
+    restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.Note"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     hide: {
         parameters: {
             query?: never;
@@ -3030,7 +7452,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -3052,6 +7474,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.controlled.AuxiliaryJudge.View"];
+                };
+            };
+        };
+    };
+    action: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.SecurityAdministration.ActionInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.SecurityAdministration.ActionResult"];
                 };
             };
         };
@@ -3126,6 +7572,30 @@ export interface operations {
             };
         };
     };
+    publish_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.ranking.RankingService.PublishInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingService.Snapshot"];
+                };
+            };
+        };
+    };
     model: {
         parameters: {
             query?: never;
@@ -3146,6 +7616,174 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.ModelView"];
+                };
+            };
+        };
+    };
+    create_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.Input"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    undo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.benchmark.BenchmarkService.Note"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    merge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.MergeInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    aliases: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.Alias"][];
+                };
+            };
+        };
+    };
+    alias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.AliasInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.Alias"];
+                };
+            };
+        };
+    };
+    backfill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.BackfillPreview"];
+                };
+            };
+        };
+    };
+    backfill_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.model.ModelIdentityService.BackfillInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.BackfillPreview"];
                 };
             };
         };
@@ -3200,7 +7838,7 @@ export interface operations {
             };
         };
     };
-    withdraw_1: {
+    withdraw_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3224,7 +7862,7 @@ export interface operations {
             };
         };
     };
-    publish_1: {
+    publish_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3242,6 +7880,66 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.community.CommunityController.CollectionView"];
+                };
+            };
+        };
+    };
+    sitemap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/xml;charset=UTF-8": string;
+                };
+            };
+        };
+    };
+    robots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+        };
+    };
+    page: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html;charset=UTF-8": string;
                 };
             };
         };
@@ -3266,7 +7964,7 @@ export interface operations {
             };
         };
     };
-    page: {
+    page_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -3380,7 +8078,29 @@ export interface operations {
             };
         };
     };
-    key_1: {
+    images: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.benchmark.VisionService.Definition"];
+                };
+            };
+        };
+    };
+    key_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -3402,14 +8122,15 @@ export interface operations {
             };
         };
     };
-    suites: {
+    comparisonStatus: {
         parameters: {
             query?: {
-                page?: number;
-                size?: number;
+                mode?: "ANONYMOUS" | "COMMUNITY";
             };
             header?: never;
-            path?: never;
+            path: {
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -3420,12 +8141,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView"];
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.ComparisonStatus"];
                 };
             };
         };
     };
-    suite: {
+    history_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -3442,7 +8163,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"];
+                    "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.SuiteView"][];
                 };
             };
         };
@@ -3469,7 +8190,7 @@ export interface operations {
             };
         };
     };
-    detail_1: {
+    history_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3486,7 +8207,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["io.openbenchhub.submission.SubmissionService.View"];
+                    "*/*": components["schemas"]["SubmissionMetadataHistory"][];
                 };
             };
         };
@@ -3535,6 +8256,219 @@ export interface operations {
             };
         };
     };
+    list_3: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.ReleaseService.Release"];
+                };
+            };
+        };
+    };
+    detail_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.ReleaseService.Release"];
+                };
+            };
+        };
+    };
+    version: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingService.Board"];
+                };
+            };
+        };
+    };
+    preferences: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                source?: "ALL" | "ANONYMOUS" | "COMMUNITY";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.PreferenceRankingService.PreferenceBoard"];
+                };
+            };
+        };
+    };
+    suite_1: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingService.Board"];
+                };
+            };
+        };
+    };
+    snapshots: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.ranking.RankingService.Snapshot"];
+                };
+            };
+        };
+    };
+    board: {
+        parameters: {
+            query?: {
+                scope?: "GLOBAL" | "SUITE";
+                scopeId?: string;
+                track?: "COMMUNITY" | "PLATFORM";
+                metric?: "PREFERENCE" | "RULE_SCORE";
+                source?: "ALL" | "ANONYMOUS" | "COMMUNITY";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.LiveRankingService.LiveBoard"];
+                };
+            };
+        };
+    };
+    global: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                snapshotId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingService.Global"];
+                };
+            };
+        };
+    };
+    diagnostics: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                snapshotId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingDiagnosticsService.Diagnostics"];
+                };
+            };
+        };
+    };
     pair: {
         parameters: {
             query?: never;
@@ -3557,6 +8491,49 @@ export interface operations {
             };
         };
     };
+    list_4: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.NotificationController.Notice"];
+                };
+            };
+        };
+    };
+    unread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.NotificationController.Unread"];
+                };
+            };
+        };
+    };
     models: {
         parameters: {
             query?: never;
@@ -3573,6 +8550,189 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.ModelView"][];
+                };
+            };
+        };
+    };
+    list_5: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    detail_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.ModelIdentityView"];
+                };
+            };
+        };
+    };
+    results: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                configuration?: string;
+                category?: string;
+                versionId?: string;
+                suiteId?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.model.ModelProfileService.ModelVersionResult"];
+                };
+            };
+        };
+    };
+    profile_1: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                configuration?: string;
+                scope?: string;
+                contextId?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelProfileService.Profile"];
+                };
+            };
+        };
+    };
+    model_1: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                metric?: "PREFERENCE" | "RULE_SCORE";
+                source?: "ALL" | "ANONYMOUS" | "COMMUNITY";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.LiveRankingService.LiveBoard"];
+                };
+            };
+        };
+    };
+    artifacts: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                configuration?: string;
+                versionId?: string;
+                category?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.model.ModelProfileService.ModelArtifact"];
+                };
+            };
+        };
+    };
+    resolve_1: {
+        parameters: {
+            query: {
+                name: string;
+                provider?: string;
+                modelIdentityId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.Resolution"];
                 };
             };
         };
@@ -3600,7 +8760,7 @@ export interface operations {
             };
         };
     };
-    mine_1: {
+    mySuites: {
         parameters: {
             query?: {
                 page?: number;
@@ -3618,7 +8778,51 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.controlled.SuiteService.SuiteView"];
+                };
+            };
+        };
+    };
+    mine_1: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+                pendingMetadata?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.submission.SubmissionService.View"];
+                };
+            };
+        };
+    };
+    limits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.OperationPolicy.Status"];
                 };
             };
         };
@@ -3758,6 +8962,68 @@ export interface operations {
             };
         };
     };
+    mine_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentAccessService.GrantView"][];
+                };
+            };
+        };
+    };
+    revokeAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    page_2: {
+        parameters: {
+            query?: {
+                status?: "ALL" | "ACTIVE" | "EXPIRED" | "REVOKED";
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.auth.AgentAccessService.GrantView"];
+                };
+            };
+        };
+    };
     job: {
         parameters: {
             query?: never;
@@ -3780,6 +9046,68 @@ export interface operations {
             };
         };
     };
+    view_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageUploadService.View"];
+                };
+            };
+        };
+    };
+    cancel_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    capabilities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageUploadService.Capabilities"];
+                };
+            };
+        };
+    };
     harnesses: {
         parameters: {
             query?: never;
@@ -3796,6 +9124,29 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.controlled.SuiteService.HarnessView"][];
+                };
+            };
+        };
+    };
+    stats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: "BENCHMARK" | "SUITE" | "SUBMISSION";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.EngagementService.Stats"];
                 };
             };
         };
@@ -3822,6 +9173,28 @@ export interface operations {
             };
         };
     };
+    round: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.review.ReviewService.RoundView"];
+                };
+            };
+        };
+    };
     collection: {
         parameters: {
             query?: never;
@@ -3844,7 +9217,7 @@ export interface operations {
             };
         };
     };
-    catalog: {
+    catalog_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -3860,6 +9233,46 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.benchmark.BenchmarkController.Catalog"];
+                };
+            };
+        };
+    };
+    registrationCapabilities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AuthController.RegistrationCapability"];
+                };
+            };
+        };
+    };
+    capabilities_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.RecoveryController.Capabilities"];
                 };
             };
         };
@@ -3880,6 +9293,134 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.auth.Actor"];
+                };
+            };
+        };
+    };
+    email: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.RecoveryController.EmailView"];
+                };
+            };
+        };
+    };
+    remove_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["io.openbenchhub.auth.RecoveryController.PasswordInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.BrowserAuthController.BrowserSession"];
+                };
+            };
+        };
+    };
+    emailCapabilities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.EmailLoginService.Capability"];
+                };
+            };
+        };
+    };
+    manifest_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.ImageSets.Manifest"];
+                };
+            };
+        };
+    };
+    image: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                item: string;
+                variant: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };
@@ -3906,7 +9447,27 @@ export interface operations {
             };
         };
     };
-    mine_4: {
+    usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.storage.AssetService.Usage"];
+                };
+            };
+        };
+    };
+    mine_5: {
         parameters: {
             query?: {
                 page?: number;
@@ -3929,7 +9490,7 @@ export interface operations {
             };
         };
     };
-    users: {
+    manage: {
         parameters: {
             query?: {
                 page?: number;
@@ -3947,7 +9508,115 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.storage.AssetService.ManagedAsset"];
+                };
+            };
+        };
+    };
+    session_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentAccessService.GrantView"];
+                };
+            };
+        };
+    };
+    info: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.auth.AgentClientController.ClientInfo"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.AdminWorkbenchController.Workbench"];
+                };
+            };
+        };
+    };
+    users: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.auth.AccountController.UserView"];
+                };
+            };
+        };
+    };
+    accounts: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.auth.SecurityAdministration.Account"];
                 };
             };
         };
@@ -3991,6 +9660,211 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.CommunityController.ReportView"];
+                };
+            };
+        };
+    };
+    preview_1: {
+        parameters: {
+            query?: {
+                minimumSamples?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingService.Preview"];
+                };
+            };
+        };
+    };
+    pool: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.RankingService.PoolMember"][];
+                };
+            };
+        };
+    };
+    pool_1: {
+        parameters: {
+            query?: {
+                track?: "COMMUNITY" | "PLATFORM";
+                metric?: "PREFERENCE" | "RULE_SCORE";
+                source?: "ALL" | "ANONYMOUS" | "COMMUNITY";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.ranking.LiveRankingService.PoolState"][];
+                };
+            };
+        };
+    };
+    preview_2: {
+        parameters: {
+            query: {
+                targetId: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.model.ModelIdentityService.MergePreview"];
+                };
+            };
+        };
+    };
+    versions: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.AdminContentController.VersionItem"];
+                };
+            };
+        };
+    };
+    version_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.AdminContentController.VersionDetail"];
+                };
+            };
+        };
+    };
+    summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.AdminContentController.Summary"];
+                };
+            };
+        };
+    };
+    submissions: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: string;
+                versionId?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.common.PageResultIo.openbenchhub.community.AdminContentController.SubmissionItem"];
+                };
+            };
+        };
+    };
+    submission: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["io.openbenchhub.community.AdminContentController.SubmissionDetail"];
                 };
             };
         };
@@ -4040,7 +9914,107 @@ export interface operations {
             };
         };
     };
+    download_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+        };
+    };
+    instructions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/markdown;charset=UTF-8": string;
+                };
+            };
+        };
+    };
     revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteBenchmarkDiscussion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    revoke_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4053,6 +10027,29 @@ export interface operations {
         responses: {
             /** @description OK */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    revoke_2: {
+        parameters: {
+            query: {
+                note: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+                aliasId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };

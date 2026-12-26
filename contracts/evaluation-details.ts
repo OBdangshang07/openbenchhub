@@ -31,9 +31,17 @@ export type HumanRubricDetails = {
   note: string;
 };
 export type EvaluationDetailsByMethod = {
+  IMAGE_ANSWERS_V1: ImageAnswerDetails;
   NUMERIC_SCALAR_V1: NumericScalarDetails;
   MATH_STRUCTURED_V1: StructuredMathDetails;
   HUMAN_RUBRIC_V1: HumanRubricDetails;
   HIDDEN_TESTS_V1: ExecutionDetails;
   HTTP_TESTS_V1: ExecutionDetails;
+};
+export type ImageAnswerDetails = {
+  answered: number;
+  total: number;
+  coverage: number;
+  cases: Array<{id:string;status:"CORRECT"|"INCORRECT"|"MISSING";score?:number}>;
+  interpretation: string;
 };

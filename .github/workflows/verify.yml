@@ -1,0 +1,59 @@
+name: Verify OpenBenchHub
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Isolated credentials
+        run: |
+          python - <<'PY'
+          import secrets
+          from pathlib import Path
+          names=['DB_PASSWORD','MYSQL_ROOT_PASSWORD','TEST_DB_PASSWORD','TEST_DB_ROOT_PASSWORD','PREVIEW_KEY','BOOTSTRAP_ADMIN_PASSWORD']
+          Path('.env').write_text('\n'.join(name+'='+secrets.token_hex(32) for name in names)+'\nM2_CACHE_DIR=./.runtime/m2\n')
+          PY
+      - name: Real MySQL and S3 integration tests
+        run: docker compose --profile test run --rm verify
+      - name: Frontend contract and build
+        working-directory: frontend
+        run: npm ci && npm test && npm run build
+      - name: OpenAPI matches running backend
+        run: python scripts/ci_contract_check.py
+      - name: Maven advisory audit
+        run: |
+          docker compose --profile test run --rm verify mvn -B -ntp dependency:list -DoutputFile=target/dependencies.txt -DincludeScope=runtime
+          python scripts/dependency_audit.py --maven-list target/dependencies.txt --output .runtime/maven-audit.json
+      - name: Frontend dependency audit
+        working-directory: frontend
+        run: npm audit --audit-level=high
+      - name: Python Agent tools
+        working-directory: tools/obh-cli
+        run: python -m pip install . && python -m unittest discover -s tests
+      - name: Operations checks
+        run: python scripts/backup_capacity_check_test.py && python scripts/operations_check.py && python scripts/deploy_release_check.py
+      - name: Package source manifest
+        run: python scripts/package_release.py
+      - name: Validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: |
+            target/surefire-reports/
+            target/ranking-projection-measurement.json
+            .runtime/operations-check.json
+      - name: Stop isolated services
+        if: always()
+        run: docker compose --profile test stop test-db test-s3

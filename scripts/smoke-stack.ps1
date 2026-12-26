@@ -1,4 +1,4 @@
-param([switch]$Stop)
+param([switch]$Stop, [string]$FrontendBaseUrl = 'http://localhost:5173')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $projectRoot
@@ -29,10 +29,11 @@ try {
         "BOOTSTRAP_ADMIN_LOGIN=$($configuration['BOOTSTRAP_ADMIN_LOGIN'])",
         "BOOTSTRAP_ADMIN_PASSWORD=$($configuration['BOOTSTRAP_ADMIN_PASSWORD'])",
         'PUBLIC_BASE_URL=http://localhost:18082',
+        "FRONTEND_BASE_URL=$FrontendBaseUrl",
         'PREVIEW_BASE_URL=http://localhost:18083',
         'STORAGE_ROOT=/data',
         'API_UPSTREAM=openbenchhub-smoke-api:8080',
-        'PREVIEW_FRAME_ANCESTORS=http://localhost:18082'
+        'PREVIEW_FRAME_ANCESTORS=http://localhost:18082 http://localhost:5173'
     )
     [System.IO.File]::WriteAllLines($smokeEnv, $lines, (New-Object System.Text.UTF8Encoding $false))
     docker run -d --name openbenchhub-smoke-api --label io.openbenchhub.purpose=smoke --network openbenchhub_default --env-file $smokeEnv -p 127.0.0.1:18082:8080 -v openbenchhub-smoke-assets:/data openbenchhub-api

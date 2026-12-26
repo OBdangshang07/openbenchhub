@@ -20,6 +20,7 @@ $lines = @(
     'BOOTSTRAP_ADMIN_LOGIN=admin',
     "BOOTSTRAP_ADMIN_PASSWORD=$(New-ProjectSecret)",
     'PUBLIC_BASE_URL=http://localhost:18080',
+    'FRONTEND_BASE_URL=http://localhost:5173',
     'PREVIEW_BASE_URL=http://localhost:18081',
     'CORS_ORIGINS=http://localhost:3000,http://localhost:5173',
     'PREVIEW_FRAME_ANCESTORS=http://localhost:3000 http://localhost:5173 http://localhost:18080'

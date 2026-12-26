@@ -1,0 +1,1199 @@
+{
+  "date": "2026-09-15",
+  "scope": "Frontend layout, typography and plain Chinese UI terminology",
+  "passed": true,
+  "build": {
+    "command": "npm run build",
+    "typecheck": "passed",
+    "productionBuild": "passed"
+  },
+  "before": {
+    "viewport": 2560,
+    "content": 1160,
+    "left": 700,
+    "bodyFont": "14px",
+    "descriptionFont": "12.5px",
+    "navFont": "12px"
+  },
+  "after2560": {
+    "width": 2560,
+    "pageContent": {
+      "width": 2355.2,
+      "left": 102.4
+    },
+    "bodyFont": "18px",
+    "descriptionFont": "18px",
+    "navFont": "16px"
+  },
+  "layout": {
+    "visits": 180,
+    "distinctPaths": 36,
+    "viewports": [
+      "2560x1300",
+      "1920x1080",
+      "1280x960",
+      "1024x768",
+      "390x844"
+    ],
+    "pageHorizontalOverflows": 0,
+    "pageErrors": [],
+    "pages": [
+      {
+        "path": "/",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/b/example-structured-math",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/login",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/register",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/collections",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/models",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/harnesses",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/suites",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "public"
+      },
+      {
+        "path": "/",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/b/example-structured-math",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/login",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/register",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/collections",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/models",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/harnesses",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/suites",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "public"
+      },
+      {
+        "path": "/",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/b/example-structured-math",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/login",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/register",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/collections",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/models",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/harnesses",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/suites",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "public"
+      },
+      {
+        "path": "/",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/b/example-structured-math",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/login",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/register",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/collections",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/models",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/harnesses",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/suites",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "public"
+      },
+      {
+        "path": "/",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/b/example-structured-math",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/login",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/register",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/collections",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/models",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/harnesses",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/suites",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/submissions/:id",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "public"
+      },
+      {
+        "path": "/me/versions",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/submissions",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/bookmarks",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/jobs",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/controlled-runs",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/review-assignments",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reviews",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/collections",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reports",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/models",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/harnesses",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/workers",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/audit",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/new/benchmark",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/versions/:id/submit",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/collections",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/reports",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/users",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/suites",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/review-assignments",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/controlled-runs",
+        "width": 2560,
+        "scrollWidth": 2560,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/versions",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/submissions",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/bookmarks",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/jobs",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/controlled-runs",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/review-assignments",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reviews",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/collections",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reports",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/models",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/harnesses",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/workers",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/audit",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/new/benchmark",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/versions/:id/submit",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/collections",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/reports",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/users",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/suites",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/review-assignments",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/controlled-runs",
+        "width": 1920,
+        "scrollWidth": 1920,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/versions",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/submissions",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/bookmarks",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/jobs",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/controlled-runs",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/review-assignments",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reviews",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/collections",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reports",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/models",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/harnesses",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/workers",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/audit",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/new/benchmark",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/versions/:id/submit",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/collections",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/reports",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/users",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/suites",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/review-assignments",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/controlled-runs",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/versions",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/submissions",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/bookmarks",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/jobs",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/controlled-runs",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/review-assignments",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reviews",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/collections",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reports",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/models",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/harnesses",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/workers",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/audit",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/new/benchmark",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/versions/:id/submit",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/collections",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/reports",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/users",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/suites",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/review-assignments",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/controlled-runs",
+        "width": 1024,
+        "scrollWidth": 1024,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/versions",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/submissions",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/bookmarks",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/jobs",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/controlled-runs",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/review-assignments",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reviews",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/collections",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/reports",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/models",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/harnesses",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/workers",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/audit",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/new/benchmark",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/versions/:id/submit",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/collections",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/me/reports",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/users",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/suites",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/review-assignments",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      },
+      {
+        "path": "/admin/controlled-runs",
+        "width": 390,
+        "scrollWidth": 390,
+        "phase": "authenticated"
+      }
+    ]
+  },
+  "interactionChecks": {
+    "passed": true,
+    "checks": [
+      {
+        "viewport": "2560x1300",
+        "contentWidth": 2355.2,
+        "cardRowsAligned": true,
+        "keyboardSearchNavigation": true,
+        "copyFixedLink": true,
+        "readablePromptWidth": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      },
+      {
+        "viewport": "1920x1080",
+        "contentWidth": 1766.4,
+        "cardRowsAligned": true,
+        "keyboardSearchNavigation": true,
+        "copyFixedLink": true,
+        "readablePromptWidth": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      },
+      {
+        "viewport": "1280x960",
+        "contentWidth": 1177.6,
+        "cardRowsAligned": true,
+        "keyboardSearchNavigation": true,
+        "copyFixedLink": true,
+        "readablePromptWidth": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      },
+      {
+        "viewport": "1024x768",
+        "contentWidth": 942.1,
+        "cardRowsAligned": true,
+        "keyboardSearchNavigation": true,
+        "copyFixedLink": true,
+        "readablePromptWidth": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      },
+      {
+        "viewport": "390x844",
+        "contentWidth": 350,
+        "cardRowsAligned": true,
+        "keyboardSearchNavigation": true,
+        "copyFixedLink": true,
+        "readablePromptWidth": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": true
+      },
+      {
+        "viewport": "320x720",
+        "contentWidth": 280,
+        "cardRowsAligned": true,
+        "keyboardSearchNavigation": true,
+        "copyFixedLink": true,
+        "readablePromptWidth": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": true
+      }
+    ],
+    "pageErrors": [],
+    "paletteAndFontFamiliesPreserved": true,
+    "paperTextureAndBrandSealPreserved": true,
+    "businessMutations": 0
+  },
+  "businessContentWrites": 0,
+  "authentication": "Temporary browser login and logout for read-only private-page checks",
+  "limitations": [
+    "Existing submission data covers FRONTEND, MATH and RESEARCH; no new business fixtures were created.",
+    "No model calls, worker execution or admin publishing actions were performed.",
+    "Backend test results are from earlier work; no backend code changed in this pass."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2026-09-24",
+  "objective": "Complete backend polish and required capabilities; Kimi Code Kimi K3 polishes the entire frontend; integrate and verify locally",
+  "state": "LOCAL_DELIVERY_COMPLETE",
+  "targetProject": "G:/projects/openbenchhub",
+  "targetModified": true,
+  "runtimeUpdated": true,
+  "sshDeploymentPerformed": false,
+  "checks": {
+    "cliTests": {
+      "status": "PASSED",
+      "python": "3.14.6",
+      "command": "python -W error::ResourceWarning -m unittest discover -s tools/obh-cli/tests -v",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "scope": "Offline file/protocol fixtures, including suite recovery and Retry-After; not live service acceptance"
+    },
+    "javaMysqlTests": {
+      "status": "PASSED",
+      "newPolishTestsAuthored": 8,
+      "priorSuiteTestsAuthored": 3,
+      "requiredCommand": "docker compose --profile test run --rm verify",
+      "tests": 56,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "command": "docker compose --profile test run --rm verify",
+      "log": ".runtime/polish-20260924/java-verify.log"
+    },
+    "apiHealth": {
+      "status": "UP",
+      "url": "http://localhost:18082/actuator/health",
+      "isolatedDatabase": "openbenchhub_test"
+    },
+    "springValidationMethod": {
+      "status": "INSPECTED",
+      "observation": "javap on the existing Spring Web dependency confirms HandlerMethodValidationException.isForReturnValue()",
+      "scope": "Dependency API check only, not a compilation or integration result"
+    },
+    "contracts": {
+      "status": "GENERATED",
+      "source": "http://localhost:18082/v3/api-docs",
+      "generator": "openapi-typescript 7.13.0",
+      "generatedFilesHandEdited": false
+    },
+    "kimiFrontend": {
+      "status": "COMPLETED",
+      "command": "kimi --model kimi-code/k3 --session 8c93ca43-cb72-4989-837d-1d274c644c5e --print --output-format stream-json",
+      "requestedModel": "Kimi K3",
+      "actualModel": "kimi-code/k3",
+      "liveSession": "8c93ca43-cb72-4989-837d-1d274c644c5e",
+      "brief": "docs/KIMI_K3_FRONTEND_BRIEF.md",
+      "completed": true,
+      "cliVersion": "1.49.0",
+      "execSession": 50658,
+      "log": ".runtime/polish-20260924/kimi-utf8-stream.jsonl",
+      "mainExitCode": 0,
+      "followupExitCode": 0,
+      "followupLog": ".runtime/polish-20260924/kimi-final-stream.jsonl",
+      "review": "docs/FRONTEND_POLISH_REVIEW.md"
+    },
+    "frontendBuildAndBrowser": {
+      "status": "PASSED",
+      "buildCommand": "npm run build",
+      "routePageChecks": 228,
+      "routeErrors": 0,
+      "routeReport": "docs/polish-route-verification.json",
+      "formReport": "docs/polish-form-verification.json",
+      "interactionReport": "docs/polish-interaction-verification.json",
+      "extraReport": "docs/polish-frontend-extra-verification.json",
+      "agentCopyReport": "docs/polish-agent-copy-verification.json",
+      "finalBuildLog": ".runtime/polish-20260924/frontend-build-final.log",
+      "authorGuardGroups": 8,
+      "authorGuardReport": "docs/polish-author-guards-verification.json",
+      "scopeNote": "228 route/layout checks after logo integration; final two author-view refinements then verified with targeted real-browser guards and build"
+    },
+    "distributedSuiteCLI": {
+      "status": "PASSED",
+      "groups": 5,
+      "report": "docs/agent-suite-live-verification.json"
+    },
+    "distributedAgentCLI": {
+      "status": "PASSED",
+      "groups": 12,
+      "layouts": 6,
+      "report": "docs/polish-agent-workflow-verification.json"
+    },
+    "localRelease": {
+      "apiHealth": "UP",
+      "agentGrantPagingContract": true,
+      "agentRevokeAllContract": true,
+      "distributedSuiteCLI": true,
+      "publicAgentGuide": true,
+      "businessCountsUnchanged": true,
+      "counts": {
+        "assets": 3,
+        "benchmarks": 9,
+        "benchmark_versions": 11,
+        "submissions": 9,
+        "evaluations": 5,
+        "benchmark_suites": 0,
+        "ranking_pool": 0,
+        "ranking_snapshots": 0
+      },
+      "frontend": "http://localhost:5175",
+      "businessWritesPerformedByChecks": false,
+      "sshDeploymentPerformed": false,
+      "checkedAt": "2026-09-24T11:26:25.900770+00:00"
+    },
+    "brand": {
+      "status": "INTEGRATED",
+      "userChoice": "01 geometric open frame",
+      "svg": "frontend/public/brand/openbenchhub-mark.svg",
+      "favicon": "frontend/public/favicon.svg",
+      "mainSitePageChecks": 9,
+      "themeChanged": false
+    }
+  },
+  "remaining": [],
+  "updatedAt": "2026-09-24T11:26:25.900770+00:00",
+  "sourceBackup": ".runtime/agent-suite-backups/20260924T101600Z-e894d4e2bdda4b22a2f33b26173956c3",
+  "businessBackup": ".runtime/backups/20260924T102630Z-d4f7bf",
+  "deferredByScope": [
+    "Linux SSH deployment after user local review",
+    "Production runsc sandbox acceptance",
+    "Real provider model calls and production load verification"
+  ]
+}

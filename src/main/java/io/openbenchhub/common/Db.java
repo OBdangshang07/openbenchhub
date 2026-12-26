@@ -11,6 +11,19 @@ import org.springframework.stereotype.Component;
 public class Db {
     public final JdbcTemplate jdbc;
     public Db(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    /** Invalidate public ranking reads atomically; never touch sealed evidence. */
+    public void rankingsChanged() {
+        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
+            if (org.springframework.transaction.support.TransactionSynchronizationManager.getSynchronizations().stream().anyMatch(RankingChange.class::isInstance)) return;
+            touchRankingRevision();
+            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(new RankingChange());
+        } else touchRankingRevision();
+    }
+    private void touchRankingRevision(){
+        int shard=java.util.concurrent.ThreadLocalRandom.current().nextInt(1,65);
+        if(jdbc.update("update ranking_read_revision set revision=revision+1 where id=?",shard)!=1)throw new IllegalStateException("Ranking revision metadata missing");
+    }
+    private static class RankingChange implements org.springframework.transaction.support.TransactionSynchronization {}
     public Map<String,Object> one(String sql, Object... args) {
         var rows = jdbc.queryForList(sql, args);
         if (rows.isEmpty()) throw ApiException.missing();

@@ -1,5 +1,7 @@
 # 架构与协议
 
+多模态扩展见 [MULTIMODAL.md](MULTIMODAL.md)：V14/V15保存持久分片及容量锁；API流式收片，隔离media-worker解码/生成预览，原图和原包保留摘要。媒体服务仅内部网络、共享惰性资产卷，不运行上传程序。可选S3分片直传/私有对象镜像，本地仍有处理峰值和镜像占用。
+
 OpenBenchHub 采用 Spring Boot 模块化单体 API + MySQL 8.4 + 私有资产存储 + 独立预览代理 + 独立 Linux 执行 worker。网站前端是另一个工程，通过 OpenAPI 集成。
 
 ## 模块

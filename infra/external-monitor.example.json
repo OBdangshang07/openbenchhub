@@ -1,0 +1,11 @@
+{
+  "stateDirectory": "/var/lib/openbenchhub-external-monitor",
+  "healthUrls": {
+    "http": "https://openbenchhub.com/",
+    "catalog": "https://openbenchhub.com/api/v1/catalog"
+  },
+  "healthTimeoutSeconds": 5,
+  "failureThreshold": 2,
+  "recoveryThreshold": 2,
+  "webhookRetrySeconds": 120
+}

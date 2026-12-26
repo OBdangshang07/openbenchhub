@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-09-24T10:39:21.711798+00:00",
+  "fixtureOnly": true,
+  "api": "http://localhost:18082",
+  "ui": "http://localhost:5176",
+  "checks": [
+    "Downloaded CLI ZIP installs successfully and all subsequent commands use the distributed package",
+    "Authorization URL preserves code through real browser login; opening it never auto-approves",
+    "Browser can reduce permissions; CLI stores credentials with OS protection and introspects the approved scopes",
+    "Benchmark/resource upload recovers lost responses without duplicates; changed content cannot reuse its receipt",
+    "Numeric key stays private; fixed-version fetch verifies resources; upload-only permission cannot publish",
+    "Explicit publish and retry keep one submission/one numeric score; provenance remains self-reported",
+    "Agent uploads private hidden-test configuration and requests review without executing code",
+    "File output packs with correct ZIP root and uploads as a published community artifact",
+    "New-version authoring leaves the published manifest unchanged",
+    "Real browser copy buttons include fixed URL and correct commands; grant revocation immediately blocks CLI",
+    "Explicit browser denial returns a failed CLI login and no grant",
+    "No uncaught browser errors; guide, authorization, benchmark detail and grant list fit tested viewports"
+  ],
+  "layouts": [
+    {
+      "page": "authorize",
+      "viewport": [
+        1280,
+        960
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "page": "benchmark-detail",
+      "viewport": [
+        1280,
+        960
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "page": "guide",
+      "viewport": [
+        1280,
+        960
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "page": "guide",
+      "viewport": [
+        1024,
+        768
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "page": "guide",
+      "viewport": [
+        390,
+        844
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "page": "grants",
+      "viewport": [
+        1280,
+        960
+      ],
+      "horizontalOverflow": false
+    }
+  ],
+  "browserErrors": []
+}

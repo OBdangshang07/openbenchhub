@@ -1,0 +1,122 @@
+/* ============================================================
+   设计 Token 唯一定义层 —— 度量衡档案局
+   色彩 / 字体 / 字级 / 圆角 / 间距 / 阴影 / 动效曲线。
+   组件与布局样式只允许引用这里的变量，不再各自定义。
+   加载顺序：本文件必须先于 bureau.css / layout.css / readability.css。
+   ============================================================ */
+:root {
+  /* ---- 基础色板（沿用已批准样张，值不变） ---- */
+  --paper: #F3EFE3;
+  --paper-2: #ECE7D6;
+  --card: #F8F5EB;
+  --ink: #221D13;
+  --ink-2: #57503F;
+  --ink-3: #8D8470;
+  --hairline: #D5CEB9;
+  --hairline-dark: #B8AE94;
+  --seal: #AE3A20;            /* 朱砂 */
+  --seal-soft: rgba(174,58,32,.08);
+  --brass: #7A6234;           /* 黄铜注记 */
+  --olive: #4C5B3C;           /* 通过 · 墨绿 */
+  --amber: #8A6A1F;           /* 候中 · 赭 */
+
+  /* ---- 朱砂色阶（hover / pressed / 深印） ---- */
+  --seal-hover: #962F18;
+  --seal-pressed: #7E2814;
+  --seal-deep: #6B2311;
+  --seal-tint: rgba(174,58,32,.14);
+  --seal-on: #F6F1E4;         /* 朱砂底上的纸色文字 */
+
+  /* ---- 语义层 ---- */
+  --surface-page: var(--paper);
+  --surface-1: var(--card);
+  --surface-2: var(--paper-2);
+  --text-1: var(--ink);
+  --text-2: var(--ink-2);
+  --text-3: var(--ink-3);
+  --border-1: var(--hairline);
+  --border-2: var(--hairline-dark);
+  --color-primary: var(--seal);
+  --state-ok: var(--olive);
+  --state-pending: var(--amber);
+  --state-err: var(--seal);
+
+  /* ---- 字体族（webfont 自托管，见 main.ts 的 @fontsource 引入） ---- */
+  --serif: "Noto Serif SC", "Iowan Old Style", "Palatino", "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --sans: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* ---- 字级（原 readability.css 收拢至此） ---- */
+  --text-meta: 14px;
+  --text-small: 16px;
+  --text-body: 18px;
+  --text-emphasis: 20px;
+  --text-card-title: 24px;
+  --text-section-title: 28px;
+  /* 首页叙事专用展示字级 */
+  --text-display: clamp(44px, 7vw, 96px);
+  --text-act-title: clamp(32px, 4vw, 56px);
+
+  /* ---- 圆角尺度 ---- */
+  --radius-xs: 2px;           /* 金属件：印章、按钮、tab */
+  --radius-sm: 4px;
+  --radius-md: 8px;           /* 普通卡片、输入框 */
+  --radius-lg: 14px;          /* 浮层、装置盘面 */
+  --radius-pill: 999px;
+
+  /* ---- 间距尺度（4px 基栅） ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* ---- 阴影 ---- */
+  /* 签名硬戳影：仅用于证书、印章、检定类"纸面上盖章"元素 */
+  --shadow-stamp-sm: 2px 2px 0 rgba(34,29,19,.18);
+  --shadow-stamp-md: 3px 4px 0 rgba(34,29,19,.12);
+  --shadow-stamp-lg: 8px 10px 0 rgba(34,29,19,.16);
+  /* 柔和环境影：普通卡片与浮层的层次系统 */
+  --shadow-1: 0 1px 2px rgba(34,29,19,.07), 0 2px 8px rgba(34,29,19,.05);
+  --shadow-2: 0 2px 4px rgba(34,29,19,.08), 0 8px 24px rgba(34,29,19,.08);
+  --shadow-3: 0 4px 8px rgba(34,29,19,.10), 0 16px 48px rgba(34,29,19,.12);
+
+  /* ---- 动效 ---- */
+  --ease-out-emphasis: cubic-bezier(.2,.8,.2,1);
+  --ease-spring-soft: cubic-bezier(.34,1.56,.64,1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+
+  --dur-reveal: 420ms;
+  --ease-ink: cubic-bezier(.22,.9,.24,1);     /* 墨线滑动：起笔快、收笔稳 */
+  --ease-press: cubic-bezier(.3,1.5,.5,1);    /* 落印：轻微回弹 */
+
+  /* ---- 交互层（重构新增；不改变字级） ---- */
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--seal);
+  --hover-wash: rgba(174,58,32,.045);
+  --ink-wash: rgba(34,29,19,.055);
+  --page-gutter: clamp(20px, 4vw, 112px);
+  --page-max: 1680px;
+  --index-bar-h: 56px;
+  --text-page-title: clamp(26px, 2.1vw, 34px);
+
+  /* ---- 层级 ---- */
+  --z-grain: 100;
+  --z-crop: 99;
+  --z-sticky: 90;
+  --z-menu: 130;
+  --z-dialog: 150;
+  --z-palette: 160;
+  --z-toast: 200;
+}
+
+@media (max-width: 560px) {
+  :root { --text-body: 17px; --text-card-title: 22px; }
+}

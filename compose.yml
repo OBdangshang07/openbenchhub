@@ -28,9 +28,11 @@ services:
       BOOTSTRAP_ADMIN_LOGIN: ${BOOTSTRAP_ADMIN_LOGIN:-admin}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD}
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:18080}
+      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:5173}
       PREVIEW_BASE_URL: ${PREVIEW_BASE_URL:-http://localhost:18081}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
       STORAGE_ROOT: /data
+      MEDIA_PROCESSOR_URL: http://media-worker:8090
       PROVIDER_ENABLED: ${PROVIDER_ENABLED:-false}
       PROVIDER_NAME: ${PROVIDER_NAME:-openai}
       PROVIDER_BASE_URL: ${PROVIDER_BASE_URL:-https://api.openai.com/v1}
@@ -61,6 +63,24 @@ services:
       - "127.0.0.1:18081:8081"
     depends_on:
       - api
+    restart: unless-stopped
+  media-worker:
+    build:
+      context: .
+      dockerfile: infra/media-worker/Dockerfile
+    environment:
+      MEDIA_ROOT: /data
+      IMAGE_SET_MAX_BYTES: ${IMAGE_SET_MAX_BYTES:-536870912}
+      IMAGE_MAX_BYTES: ${IMAGE_MAX_BYTES:-26214400}
+      IMAGE_MAX_COUNT: ${IMAGE_MAX_COUNT:-500}
+    volumes: [asset-data:/data]
+    read_only: true
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m']
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
     restart: unless-stopped
   test-db:
     profiles: [test]
@@ -96,6 +116,7 @@ services:
       TEST_DB_PASSWORD: ${TEST_DB_PASSWORD}
       TEST_S3_URL: http://test-s3:9000
       TEST_S3_SECRET: ${TEST_DB_PASSWORD}
+      MEDIA_PROCESSOR_URL: http://test-media:8090
     volumes:
       - .:/workspace
       - ${M2_CACHE_DIR:-./.runtime/m2}:/root/.m2
@@ -105,6 +126,23 @@ services:
         condition: service_healthy
       test-s3:
         condition: service_started
+      test-media:
+        condition: service_started
+  test-media:
+    profiles: [test]
+    user: '0:0'
+    build:
+      context: .
+      dockerfile: infra/media-worker/Dockerfile
+    environment:
+      MEDIA_ROOT: /workspace/target/test-storage
+    volumes: [.:/workspace]
+    read_only: true
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m']
+    mem_limit: 768m
+    cpus: 1.0
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
 volumes:
   mysql-data:
   asset-data:

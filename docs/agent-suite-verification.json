@@ -1,0 +1,58 @@
+{
+  "date": "2026-09-24",
+  "feature": "agent-suite-authoring",
+  "state": "STAGED_PENDING_APPLICATION_AND_INTEGRATION",
+  "targetProject": "G:/projects/openbenchhub",
+  "targetModified": false,
+  "runtimeUpdated": false,
+  "remoteDeploymentPerformed": false,
+  "checks": {
+    "pythonUnitTests": {
+      "status": "PASSED",
+      "pythonVersion": "3.14.6",
+      "total": 20,
+      "newSuiteTests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "method": "python -m unittest discover -s tools/obh-cli/tests -v",
+      "scope": "Offline CLI/file/authorization tests and synthetic protocol fixture; not a live MySQL or HTTP acceptance test"
+    },
+    "cliDiscovery": {
+      "status": "PASSED",
+      "commands": [
+        "suite --help",
+        "suite submit --help",
+        "login --help"
+      ],
+      "scopeCount": 4
+    },
+    "frontendTypecheck": {
+      "status": "PASSED",
+      "method": "vue-tsc --noEmit -p frontend/tsconfig.json"
+    },
+    "frontendProgrammaticBuild": {
+      "status": "PASSED",
+      "method": "Vite build(configFile:false), existing Vue plugin and @ alias, staging-only cache/output",
+      "notes": "Normal Vite config loading failed on a denied ancestor directory. This is not a successful npm run build result."
+    },
+    "javaMysqlIntegration": {
+      "status": "NOT_RUN",
+      "newTestsAuthored": 3,
+      "reason": "Docker is not accessible in this session; only local Java 17 found, project requires Java 21 and real MySQL."
+    },
+    "openApiAndTypesRegenerated": {
+      "status": "PENDING",
+      "reason": "Requires running the updated service; generated files have not been hand-edited."
+    },
+    "browserAndDistributedCliAcceptance": {
+      "status": "PENDING",
+      "checklist": "docs/AGENT_SUITE_WORKFLOW.md"
+    }
+  },
+  "historical": true,
+  "supersededBy": [
+    "docs/agent-suite-live-verification.json",
+    "docs/polish-verification.json"
+  ]
+}

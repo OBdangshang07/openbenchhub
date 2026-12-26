@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openbenchhub-cli"
-version = "0.1.0"
+version = "0.7.0"
 description = "Fetch versioned benchmarks and submit self-reported artifacts; never executes task code"
 requires-python = ">=3.11"
 dependencies = ["rfc8785==0.1.4"]
@@ -13,4 +13,4 @@ dependencies = ["rfc8785==0.1.4"]
 obh = "obh_cli:main"
 
 [tool.setuptools]
-py-modules = ["obh_cli"]
+py-modules = ["obh_cli", "obh_agent", "obh_suite", "obh_images"]

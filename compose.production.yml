@@ -1,0 +1,204 @@
+# Standalone production stack. Do not combine with compose.yml.
+# docker compose --env-file .env.production -f compose.production.yml up -d --build
+name: openbenchhub
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+services:
+  mysql:
+    image: mysql:8.4@sha256:85b9bf2e29cf836ecb8c2a15a935d4ba0c606631dff1dd79531a11983c638f2a
+    environment:
+      MYSQL_DATABASE: openbenchhub
+      MYSQL_USER: openbenchhub
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set a production database password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set a production root password}
+    volumes: [mysql-data:/var/lib/mysql]
+    command: ["--innodb-buffer-pool-size=268435456", "--max-connections=60", "--performance-schema=OFF"]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 128
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u$$MYSQL_USER -N -e "SELECT 1" $$MYSQL_DATABASE']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    logging: *logging
+  api:
+    image: openbenchhub-api:${RELEASE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/openbenchhub?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      DB_USER: openbenchhub
+      DB_PASSWORD: ${DB_PASSWORD}
+      BOOTSTRAP_ADMIN_LOGIN: ${BOOTSTRAP_ADMIN_LOGIN:-admin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Set an initial administrator password}
+      PUBLIC_BASE_URL: https://${SITE_HOST:?Set the site hostname without a scheme or path}
+      FRONTEND_BASE_URL: https://${SITE_HOST}
+      PREVIEW_BASE_URL: https://${PREVIEW_HOST:?Set a different preview hostname}
+      CORS_ORIGINS: https://${SITE_HOST}
+      PREVIEW_KEY: ${PREVIEW_KEY:?Set a random preview key of at least 32 characters}
+      STORAGE_ROOT: /data
+      STORAGE_MIN_FREE_BYTES: ${STORAGE_MIN_FREE_BYTES:-1073741824}
+      REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-false}
+      REGISTRATION_GLOBAL_PER_HOUR: ${REGISTRATION_GLOBAL_PER_HOUR:-30}
+      REGISTRATION_IP_PER_DAY: ${REGISTRATION_IP_PER_DAY:-5}
+      MEDIA_PROCESSOR_URL: http://media-worker:8090
+      RELEASE_ANNOUNCEMENTS_ENABLED: ${RELEASE_ANNOUNCEMENTS_ENABLED:-true}
+      IMAGE_SET_MAX_BYTES: ${IMAGE_SET_MAX_BYTES:-536870912}
+      IMAGE_MAX_BYTES: ${IMAGE_MAX_BYTES:-26214400}
+      IMAGE_MAX_COUNT: ${IMAGE_MAX_COUNT:-500}
+      IMAGE_MIN_FREE_BYTES: ${IMAGE_MIN_FREE_BYTES:-1073741824}
+      # No direct API port. Only fixed Caddy/gate addresses are trusted ingress.
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES: ${EDGE_TRUSTED_PROXY_REGEX:-172\.30\.91\.[23]}
+      SERVER_TOMCAT_REMOTEIP_REMOTE_IP_HEADER: X-Forwarded-For
+      SERVER_TOMCAT_REMOTEIP_PROTOCOL_HEADER: X-Forwarded-Proto
+      PROVIDER_ENABLED: 'false'
+      S3_ENABLED: ${S3_ENABLED:-false}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_BUCKET: ${S3_BUCKET:-openbenchhub}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+      MAX_USER_STORAGE_BYTES: ${MAX_USER_STORAGE_BYTES:-5368709120}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      MAIL_LOGIN_ENABLED: ${MAIL_LOGIN_ENABLED:-false}
+      MAIL_LOGIN_CODE_KEY: ${MAIL_LOGIN_CODE_KEY:-}
+      MAIL_MAX_PER_DAY: ${MAIL_MAX_PER_DAY:-100}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
+      MAIL_SSL: ${MAIL_SSL:-false}
+      MAIL_OUTBOX_KEY: ${MAIL_OUTBOX_KEY:-}
+      JAVA_TOOL_OPTIONS: '-XX:MaxRAMPercentage=60 -XX:+ExitOnOutOfMemoryError'
+      ACCOUNT_QUOTAS_ENABLED: ${ACCOUNT_QUOTAS_ENABLED:-true}
+      RANKING_READ_CACHE_ENABLED: ${RANKING_READ_CACHE_ENABLED:-true}
+      ADMIN_STEP_UP_REQUIRED: ${ADMIN_STEP_UP_REQUIRED:-true}
+      AUTH_GLOBAL_PER_QUARTER_HOUR: ${AUTH_GLOBAL_PER_QUARTER_HOUR:-600}
+      CONCURRENT_UPLOADS: ${CONCURRENT_UPLOADS:-2}
+      TURNSTILE_ENABLED: ${TURNSTILE_ENABLED:-false}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+    volumes: [asset-data:/data]
+    networks: [ingress, database, media]
+    # Multipart requests must not exhaust the system disk while waiting for upload admission.
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=128m,mode=1777']
+    depends_on:
+      mysql: {condition: service_healthy}
+      media-worker: {condition: service_healthy}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1024m
+    cpus: 1.5
+    pids_limit: 160
+    logging: *logging
+  media-worker:
+    image: openbenchhub-media:${RELEASE_TAG:-local}
+    build:
+      context: .
+      dockerfile: infra/media-worker/Dockerfile
+    environment:
+      MEDIA_ROOT: /data
+      IMAGE_SET_MAX_BYTES: ${IMAGE_SET_MAX_BYTES:-536870912}
+      IMAGE_MAX_BYTES: ${IMAGE_MAX_BYTES:-26214400}
+      IMAGE_MAX_COUNT: ${IMAGE_MAX_COUNT:-500}
+    volumes: [asset-data:/data]
+    networks: [media]
+    read_only: true
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m']
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    logging: *logging
+  frontend:
+    image: openbenchhub-frontend:${RELEASE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    networks: [ingress]
+    restart: unless-stopped
+    logging: *logging
+  preview:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    environment:
+      API_UPSTREAM: api:8080
+      PREVIEW_KEY: ${PREVIEW_KEY}
+      PREVIEW_FRAME_ANCESTORS: https://${SITE_HOST}
+    volumes:
+      - ./infra/preview.conf.template:/etc/nginx/templates/default.conf.template:ro
+    networks: [ingress]
+    depends_on: [api]
+    restart: unless-stopped
+    logging: *logging
+  request-gate:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    environment:
+      EDGE_IP: ${EDGE_IP:-172.30.91.2}
+      NGINX_ENVSUBST_FILTER: '^EDGE_IP$$'
+    volumes:
+      - ./infra/request-gate.conf.template:/etc/nginx/templates/default.conf.template:ro
+    networks:
+      ingress:
+        ipv4_address: ${REQUEST_GATE_IP:-172.30.91.3}
+    depends_on: [api, frontend, preview]
+    mem_limit: 96m
+    cpus: 0.5
+    pids_limit: 32
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://127.0.0.1:8083/healthz']
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    logging: *logging
+  edge:
+    image: caddy:2.11-alpine@sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b
+    environment:
+      SITE_HOST: ${SITE_HOST}
+      PREVIEW_HOST: ${PREVIEW_HOST}
+      TLS_EMAIL: ${TLS_EMAIL:-}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      ingress:
+        ipv4_address: ${EDGE_IP:-172.30.91.2}
+    depends_on:
+      request-gate: {condition: service_healthy}
+    restart: unless-stopped
+    logging: *logging
+networks:
+  media:
+    internal: true
+  ingress:
+    ipam:
+      config:
+        - subnet: ${INGRESS_SUBNET:-172.30.91.0/24}
+          ip_range: ${INGRESS_DYNAMIC_RANGE:-172.30.91.128/25}
+  database:
+    internal: true
+volumes:
+  mysql-data:
+  asset-data:
+  caddy-data:
+  caddy-config:

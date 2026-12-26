@@ -1,0 +1,18 @@
+{
+  "backupRoot": "/opt/openbenchhub/shared/runtime/backups",
+  "backupCommand": ["/usr/local/sbin/openbenchhub-backup"],
+  "restoreCommand": ["python3", "/opt/openbenchhub/current/scripts/maintenance.py", "restore"],
+  "stateDirectory": "/opt/openbenchhub/shared/operations-state",
+  "localKeep": 7,
+  "backupTag": "openbenchhub-production",
+  "backupHost": "openbenchhub-primary",
+  "healthUrl": "https://openbenchhub.com/api/v1/catalog?size=1",
+  "internalHealthCommand": ["docker", "exec", "openbenchhub-edge-1", "wget", "-qO-", "http://api:8080/actuator/health"],
+  "failureThreshold": 2,
+  "recoveryThreshold": 2,
+  "webhookRetrySeconds": 120,
+  "telemetryInterfaces": ["eth0"],
+  "diskPath": "/opt/openbenchhub",
+  "backupMaxAgeHours": 30,
+  "diskWarningRatio": 0.85
+}

@@ -56,7 +56,7 @@ public class ExecutionService {
     }
     @Transactional public Claim claim(String token) {
         var w=worker(token);String workerId=str(w,"id"); db.jdbc.update("update workers set last_seen_at=? where id=?",now(),workerId);
-        var rows=db.jdbc.queryForList("select j.* from execution_jobs j join submissions s on s.id=j.submission_id join benchmark_versions v on v.id=j.version_id where j.status='QUEUED' and j.profile=? and s.status='SEALED' and v.status='PUBLISHED' order by j.created_at,j.id limit 1 for update skip locked",str(w,"profile"));
+        var rows=db.jdbc.queryForList("select j.* from execution_jobs j join submissions s on s.id=j.submission_id join benchmark_versions v on v.id=j.version_id join benchmarks b on b.id=v.benchmark_id where j.status='QUEUED' and j.profile=? and s.status='SEALED' and v.status='PUBLISHED' and b.active=true order by j.created_at,j.id limit 1 for update skip locked",str(w,"profile"));
         if(rows.isEmpty()) return new Claim(null,5);
         var j=rows.getFirst();String jobId=str(j,"id"),lease=secret();Instant until=Instant.now().plusSeconds(60);int attempt=((Number)j.get("attempt")).intValue()+1;
         db.jdbc.update("update execution_jobs set status='RUNNING',attempt=?,worker_id=?,lease_hash=?,lease_until=?,failure_code=null,result_hash=null where id=?",attempt,workerId,Json.hash(lease),Timestamp.from(until),jobId);
@@ -73,18 +73,25 @@ public class ExecutionService {
     @Transactional public Instant heartbeat(String workerToken,String id,String lease) {
         var j=leased(workerToken,id,lease,true);var started=db.one("select started_at from execution_attempts where job_id=? and number=?",id,j.get("attempt"));
         if(instant(started,"started_at").plusSeconds(3600).isBefore(Instant.now())) throw ApiException.conflict("Job exceeded its maximum wall-clock budget");
-        var s=submissions.findById(str(j,"submission_id")).orElseThrow();var v=versions.findById(s.versionId).orElseThrow();
-        if(!s.status.equals("SEALED") || !v.status.equals("PUBLISHED")) throw ApiException.conflict("Artifact is no longer public");
+        requirePublicArtifact(j);
         Instant until=Instant.now().plusSeconds(60);db.jdbc.update("update execution_jobs set lease_until=? where id=?",Timestamp.from(until),id);
         db.jdbc.update("update workers set last_seen_at=? where id=?",now(),str(j,"worker_id"));return until;
     }
-    @Transactional public String asset(String workerToken,String id,String lease) { var j=leased(workerToken,id,lease,true);return submissions.findById(str(j,"submission_id")).orElseThrow().assetId; }
+    private void requirePublicArtifact(Map<String,Object> job) {
+        int count=db.jdbc.queryForObject("select count(*) from submissions s join benchmark_versions v on v.id=s.version_id join benchmarks b on b.id=v.benchmark_id where s.id=? and s.status='SEALED' and v.status='PUBLISHED' and b.active=true",Integer.class,job.get("submission_id"));
+        if(count==0)throw ApiException.conflict("Artifact is no longer public");
+    }
+    @Transactional public String asset(String workerToken,String id,String lease) {
+        var j=leased(workerToken,id,lease,true);
+        requirePublicArtifact(j);
+        return submissions.findById(str(j,"submission_id")).orElseThrow().assetId;
+    }
     @Transactional public JobView complete(String workerToken,String id,String lease,Completion input) {
         var j=leased(workerToken,id,lease,false);String hash=Json.hash(json.canonical(input));
         if(str(j,"result_hash")!=null && str(j,"result_hash").equals(hash)) return view(j);
         if(!str(j,"status").equals("RUNNING") || instant(j,"lease_until").isBefore(Instant.now())) throw ApiException.conflict("Late or conflicting result");
+        requirePublicArtifact(j);
         var s=submissions.findById(str(j,"submission_id")).orElseThrow();var v=versions.findById(s.versionId).orElseThrow();
-        if(!s.status.equals("SEALED") || !v.status.equals("PUBLISHED")) throw ApiException.conflict("Artifact is no longer public");
         var c=graders.config(v.id);
         if(input.outcome==Outcome.INFRA_ERROR) {
             if(!input.cases.isEmpty()) throw ApiException.bad("Infrastructure failures cannot carry scores");
@@ -97,6 +104,7 @@ public class ExecutionService {
             var e=new Evaluation();e.submissionId=s.id;e.versionId=v.id;e.evaluatorId="system:execution";e.method=c.kind().name()+"_V1";e.rubricHash=graders.publicConfig(v.id).commitment();e.status="COMPLETED";
             e.score=BigDecimal.valueOf(passed*100).divide(BigDecimal.valueOf(c.cases().size()),4,RoundingMode.HALF_UP);
             e.detailsJson=json.write(Map.of("cases",input.cases,"passed",passed,"total",c.cases().size(),"environment",Map.of("image",input.image,"isolation",input.isolation,"profile",str(j,"profile")),"scope","Artifact correctness; wall time includes process startup and is not a cross-host performance ranking"));evaluations.saveAndFlush(e);
+            db.rankingsChanged();
             db.jdbc.update("update execution_attempts set finished_at=?,outcome='COMPLETED' where job_id=? and number=?",now(),id,j.get("attempt"));
             db.jdbc.update("update execution_jobs set status='SUCCEEDED',result_hash=?,finished_at=?,failure_code=null where id=?",hash,now(),id);
         }
@@ -116,8 +124,8 @@ public class ExecutionService {
             db.jdbc.update("update execution_attempts set finished_at=?,outcome='LEASE_EXPIRED' where job_id=? and number=?",now(),id,j.get("attempt"));
             db.jdbc.update("update execution_jobs set status=?,failure_code='LEASE_EXPIRED',lease_hash=null,result_hash=null,finished_at=? where id=?",terminal?"FAILED":"QUEUED",terminal?now():null,id);
         }
-        db.jdbc.update("update execution_attempts a join execution_jobs j on j.id=a.job_id join submissions s on s.id=j.submission_id join benchmark_versions v on v.id=j.version_id set a.finished_at=UTC_TIMESTAMP(6),a.outcome='WITHDRAWN' where a.finished_at is null and (s.status<>'SEALED' or v.status<>'PUBLISHED')");
-        db.jdbc.update("update execution_jobs j join submissions s on s.id=j.submission_id join benchmark_versions v on v.id=j.version_id set j.status='CANCELLED',j.finished_at=UTC_TIMESTAMP(6),j.failure_code='WITHDRAWN' where j.status in ('QUEUED','RUNNING') and (s.status<>'SEALED' or v.status<>'PUBLISHED')");
+        db.jdbc.update("update execution_attempts a join execution_jobs j on j.id=a.job_id join submissions s on s.id=j.submission_id join benchmark_versions v on v.id=j.version_id join benchmarks b on b.id=v.benchmark_id set a.finished_at=UTC_TIMESTAMP(6),a.outcome='WITHDRAWN' where a.finished_at is null and (s.status<>'SEALED' or v.status<>'PUBLISHED' or b.active=false)");
+        db.jdbc.update("update execution_jobs j join submissions s on s.id=j.submission_id join benchmark_versions v on v.id=j.version_id join benchmarks b on b.id=v.benchmark_id set j.status='CANCELLED',j.finished_at=UTC_TIMESTAMP(6),j.failure_code='WITHDRAWN' where j.status in ('QUEUED','RUNNING') and (s.status<>'SEALED' or v.status<>'PUBLISHED' or b.active=false)");
     }
     public JobView detail(Actor actor,String id) {var j=db.one("select * from execution_jobs where id=?",id);actor.requireOwner(str(j,"owner_id"));return view(j);}
     public PageResult<JobView> mine(Actor actor,int page,int size) {

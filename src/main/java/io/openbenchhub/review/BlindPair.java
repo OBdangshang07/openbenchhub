@@ -13,5 +13,8 @@ public class BlindPair extends BaseEntity {
     @Column(nullable = false) public java.time.Instant expiresAt;
     @Column(length = 24) public String choice;
     public java.time.Instant votedAt;
+    @Column(nullable = false) public boolean rankingEligible = true;
+    @Column(length = 36) public String roundId;
+    public Integer roundPosition;
     @Version @Column(nullable = false) public long revision;
 }

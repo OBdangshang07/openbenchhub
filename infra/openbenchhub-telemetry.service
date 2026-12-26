@@ -1,0 +1,14 @@
+[Unit]
+Description=Bounded OpenBenchHub traffic and host evidence
+After=docker.service
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/bin/flock -n /opt/openbenchhub/shared/telemetry.lock /usr/bin/python3 /opt/openbenchhub/current/scripts/traffic_telemetry.py --config /opt/openbenchhub/shared/operations.json
+TimeoutStartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryMax=128M
+CPUQuota=25%
+TasksMax=24

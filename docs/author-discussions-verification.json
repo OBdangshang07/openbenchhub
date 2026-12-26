@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-05",
+  "backend": {
+    "java": 21,
+    "database": "isolated MySQL 8.4",
+    "tests": 133,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "discussionTests": 6,
+    "build": "PASS"
+  },
+  "frontend": {
+    "tests": 117,
+    "addedTests": 10,
+    "typecheck": "PASS",
+    "productionBuild": "PASS"
+  },
+  "openapi": {
+    "source": "freshly built running Java 21 service on isolated MySQL",
+    "generator": "openapi-typescript 7.13.0",
+    "independentCheck": "PASS"
+  },
+  "browser": {
+    "checks": [
+      "visitor attribution, discussion deep link and history",
+      "cookie login, real post/reply, text escaping and preserved input",
+      "delete confirmation, tombstone, removed quote and current display name",
+      "submission attribution on desktop/mobile without overflow",
+      "anonymous comparison hides artifact uploader identity"
+    ],
+    "screenshots": 6,
+    "pageErrors": [],
+    "immutableHashesPreserved": true,
+    "database": "isolated test MySQL",
+    "productionWrites": 0
+  },
+  "tabs": {
+    "checks": [
+      {
+        "width": 1280,
+        "activeTabVisible": true,
+        "pageOverflow": false
+      },
+      {
+        "width": 390,
+        "activeTabVisible": true,
+        "pageOverflow": false
+      },
+      {
+        "width": 320,
+        "activeTabVisible": true,
+        "pageOverflow": false
+      }
+    ],
+    "pageErrors": [],
+    "productionWrites": 0
+  },
+  "productionDeployment": {
+    "release": "20261005T105509Z",
+    "health": "UP",
+    "schemaVersion": 16,
+    "archiveSha256": "32e77eb32a9228d6ce5663311f3c636c6e812a02efd1360eb36d0eb1e20a4d9c",
+    "verifiedFiles": 533,
+    "backup": "/opt/openbenchhub/shared/runtime/backups/20261005T110258Z-b6c25c",
+    "existingSealedVotesPreserved": 322,
+    "immutableRecordsPreserved": 162,
+    "benchmarksWithDisplayNames": 18,
+    "artifactsWithDisplayNames": 63,
+    "liveBrowserChecks": 5,
+    "publicBrowserChecks": 18,
+    "discussionCache": "no-store",
+    "guestSessionProtected": true,
+    "pageErrors": [],
+    "serverErrors": [],
+    "productionTestWrites": 0,
+    "receiptDocumentation": "SERVER_DEPLOYMENT.md"
+  }
+}

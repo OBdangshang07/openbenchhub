@@ -1,0 +1,17 @@
+{
+  "testedAt": "2026-09-24T11:05:24.510311+00:00",
+  "checks": [
+    "429 shows Retry-After seconds (42s) and never auto-retries the write",
+    "Suite draft save validates required fields before any request",
+    "Unsaved-change dialog blocks, continues and abandons correctly",
+    "Offline retry of suite creation reuses the same Idempotency-Key",
+    "Navigation right after a successful save is not blocked by the guard",
+    "Same-component route change edit->create resets title/number/revision state",
+    "pickLatest matches backend tie-break: equal publishedAt picks lexicographically larger id"
+  ],
+  "pageErrors": [],
+  "api": "http://127.0.0.1:18082",
+  "ui": "http://localhost:5176",
+  "businessDatabaseModified": false,
+  "modelCalls": 0
+}

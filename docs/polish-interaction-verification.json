@@ -1,0 +1,12 @@
+{
+  "testedAt": "2026-09-24T11:02:03.847925+00:00",
+  "checks": [
+    "105 grants: reach oldest page, filter expired/revoked/active, revoke one/all; browser and other owner preserved",
+    "An older successful or failed catalog request cannot overwrite a newer real filter response",
+    "Suite guide copies correct independent scopes for existing versus new tests"
+  ],
+  "pageErrors": [],
+  "api": "http://127.0.0.1:18082",
+  "ui": "http://localhost:5176",
+  "businessDatabaseModified": false
+}

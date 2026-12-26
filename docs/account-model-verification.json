@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-09-24T13:25:09.141941+00:00",
+  "status": "DELIVERED_LOCALLY",
+  "project": "G:/projects/openbenchhub",
+  "scope": "Account ID/display name, six-character passwords, canonical model identity, three-level leaderboard profile links, model radar/results, admin review and CLI 0.4.0",
+  "backend": {
+    "fullMySqlTests": 69,
+    "finalTargetedMySqlRegressionTests": 24,
+    "failures": 0,
+    "skipped": 0,
+    "evidence": [
+      ".runtime/model-profile-20260924/java-delivery.log",
+      ".runtime/model-profile-20260924/java-alias-search.log"
+    ]
+  },
+  "cli": {
+    "unitTests": 25,
+    "live": {
+      "checks": [
+        "Public search",
+        "Exact normalized resolution",
+        "Agent grant lookup scope",
+        "Explicit canonical ID submission",
+        "Idempotent retry",
+        "Mismatched ID conflict"
+      ],
+      "passed": true,
+      "synthetic": true,
+      "modelCalls": 0
+    }
+  },
+  "frontend": {
+    "build": "PASSED",
+    "typecheck": "vue-tsc",
+    "browser": {
+      "accounts": {
+        "phase": "accounts",
+        "checks": [
+          "Five-character password rejected; six Unicode characters + Chinese display name registered through UI",
+          "Rename and six-character password change succeed; old session ends and uppercase account ID logs in"
+        ],
+        "layouts": [],
+        "consoleErrors": [],
+        "passed": true,
+        "synthetic": true,
+        "screenshots": "G:\\projects\\openbenchhub\\.runtime\\model-profile-20260924\\previews"
+      },
+      "admin": {
+        "passed": true,
+        "synthetic": true,
+        "checks": [
+          "Admin creates confirmed identities with optional empty description",
+          "Alias addition and audited revocation work through the UI",
+          "Merge requires impact preview and can be reversed without deleting the source identity",
+          "Historical backfill preview is read-only and does not execute automatically",
+          "Anonymous navigation is redirected to login without administrative controls"
+        ],
+        "consoleErrors": []
+      },
+      "pages": {
+        "phase": "pages",
+        "checks": [
+          "Seven model/ranking routes render at 1280×960, 1024×768 and 390×844 without document overflow",
+          "All three leaderboard levels open the model profile preserving configuration, source and fixed context"
+        ],
+        "layouts": [
+          {
+            "page": "global-ranking",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "global-ranking",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "global-ranking",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "suite-ranking",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "suite-ranking",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "suite-ranking",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "benchmark-ranking",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "benchmark-ranking",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "benchmark-ranking",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "model-detail",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "model-detail",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "model-detail",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "partial-model",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "partial-model",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "partial-model",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "empty-model",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "empty-model",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "empty-model",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "model-directory",
+            "width": 1280,
+            "height": 960,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "model-directory",
+            "width": 1024,
+            "height": 768,
+            "horizontalOverflow": false
+          },
+          {
+            "page": "model-directory",
+            "width": 390,
+            "height": 844,
+            "horizontalOverflow": false
+          }
+        ],
+        "consoleErrors": [],
+        "passed": true,
+        "synthetic": true,
+        "screenshots": "G:\\projects\\openbenchhub\\.runtime\\model-profile-20260924\\previews"
+      },
+      "upload": {
+        "passed": true,
+        "synthetic": true,
+        "checks": [
+          "An old real search response is discarded immediately after changing the keyword",
+          "Directory suggestions paginate via keyboard without exceeding the API page-size limit",
+          "Directory selection sends the canonical ID while preserving the original declared name",
+          "Changing benchmark prompts for unsaved edits and resets the selected identity and declarations",
+          "Unknown free-text declarations remain supported when the directory has no match"
+        ],
+        "consoleErrors": []
+      },
+      "edge": {
+        "passed": true,
+        "synthetic": true,
+        "modelCalls": 0,
+        "checks": [
+          "Partial coverage has three observed radar dots, no filled polygon and no composite score",
+          "Switching source clears community scores and displays the actual empty platform state",
+          "Multiple configurations require explicit selection and results are filtered to the selected configuration",
+          "Changing the merge target discards an in-flight real preview response",
+          "While a real write is in flight, fields and in-app navigation are blocked until completion"
+        ],
+        "consoleErrors": []
+      }
+    },
+    "kimiModel": "kimi-code/k3",
+    "kimiSessions": [
+      "a3edb2a6-7831-44e4-a0b8-bc2e648634ff",
+      "e61290ac-e519-4ba2-90df-24540495425a"
+    ],
+    "codexIntegration": "Router integration, fixed-page picker pagination, separate read/write preview state, actual browser validation"
+  },
+  "migration": {
+    "flyway": "V8",
+    "businessFingerprintsUnchanged": true,
+    "counts": {
+      "user_accounts": 11,
+      "assets": 3,
+      "benchmarks": 9,
+      "benchmark_versions": 11,
+      "submissions": 9,
+      "evaluations": 5,
+      "benchmark_suites": 0,
+      "ranking_snapshots": 0
+    },
+    "submissionBackfill": 9,
+    "backup": ".runtime/backups/20260924T120018Z-812226"
+  },
+  "services": {
+    "18080": "UP",
+    "18082": "UP"
+  },
+  "screenshots": [
+    {
+      "path": ".runtime/model-profile-20260924/previews/model-detail-overview-1280.png",
+      "bytes": 202463,
+      "sha256": "4fc66785ea38b7eed4275626520db438289189908f2c7aa8f340655d7e4af053"
+    },
+    {
+      "path": ".runtime/model-profile-20260924/previews/model-benchmark-results-1280.png",
+      "bytes": 38584,
+      "sha256": "83be050db2ac0a34688db39d6e61ed979d0062a906a2732c3b2ab12d539c707c"
+    },
+    {
+      "path": ".runtime/model-profile-20260924/previews/global-ranking-1280.png",
+      "bytes": 254697,
+      "sha256": "08808e8db70c993fa33b4d8d8b41d66735c60df8de9414073b44f32d4f3ff5e7"
+    },
+    {
+      "path": ".runtime/model-profile-20260924/previews/suite-ranking-1280.png",
+      "bytes": 268262,
+      "sha256": "36bf02f18ecf79adef2d319ca69f25a6da4a97e5445cf17368f3e5df073c099e"
+    },
+    {
+      "path": ".runtime/model-profile-20260924/previews/benchmark-ranking-1280.png",
+      "bytes": 326345,
+      "sha256": "4d789ea8365bbc73e55b955d98046f7469822693e5ec1ead74ff523c19189149"
+    },
+    {
+      "path": ".runtime/model-profile-20260924/previews/admin-model-identities-1280.png",
+      "bytes": 282508,
+      "sha256": "7a3aaf7d75231fc77ce83b6c79c53af331dc63306ec91cdad7298c3ab2a8f135"
+    },
+    {
+      "path": ".runtime/model-profile-20260924/previews/partial-model-panel-1280.png",
+      "bytes": 114777,
+      "sha256": "4073286cb0c09821689fe09948236c69f20b36a2a611b2f346ed215d08df6eba"
+    }
+  ],
+  "syntheticDemo": true,
+  "realModelCalls": 0,
+  "businessDatabaseContainsDemoScores": false,
+  "deployment": "Local only; Linux/SSH deferred by user",
+  "limits": [
+    "Browser platform profile validated with empty state; controlled scored runs covered in backend tests, no external provider call was made.",
+    "Name confirmation groups declarations and does not verify model execution.",
+    "Real leaderboards need confirmed model identities, adequate samples and an administrator-published snapshot."
+  ]
+}

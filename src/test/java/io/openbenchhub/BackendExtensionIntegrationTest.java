@@ -107,7 +107,7 @@ class BackendExtensionIntegrationTest {
     }
 
 
-    @AfterEach void stopFixtureWorkers() { db.jdbc.update("update workers set enabled=false");db.jdbc.update("update execution_jobs set status='CANCELLED' where status in ('QUEUED','RUNNING')"); }
+    @BeforeEach @AfterEach void stopFixtureWorkers() { db.jdbc.update("update workers set enabled=false");db.jdbc.update("update execution_jobs set status='CANCELLED' where status in ('QUEUED','RUNNING')"); }
     @Test void collectionsTagsPaginationAndReportsRespectVisibility() throws Exception {
         var owner=user(false);var admin=user(true);var other=user(false);
         var published=publish(owner,admin,createVersion(owner,spec("WRITING","HUMAN_PAIRWISE","TEXT")));
@@ -136,6 +136,52 @@ class BackendExtensionIntegrationTest {
         assertThat(call(post("/api/v1/admin/users/"+owner.id+"/disable"),admin,Map.of("disabled",true,"note","Fixture disabled")).status).isEqualTo(200);
         assertThat(call(post("/api/v1/auth/login"),null,Map.of("login",owner.login,"password","new-test-password-12345")).status).isEqualTo(401);
         assertThat(call(post("/api/v1/admin/users/"+admin.id+"/disable"),admin,Map.of("disabled",true,"note","Cannot disable admin")).status).isEqualTo(400);
+    }
+    @Test void registryKindFilterCountsAndPaginatesTheFilteredCatalog() throws Exception {
+        var owner=user(false);var admin=user(true);String tag="filter-"+suffix();
+        for (String kind:List.of("HOSTED","EXTERNAL_INDEX","ADAPTED")) {
+            var definition=spec("WRITING","HUMAN_PAIRWISE","TEXT");
+            definition.put("kind",kind);definition.put("sourceUrl","https://example.org/fixture");definition.put("sourceRevision","fixture-v1");
+            definition.putArray("tags").add(tag);
+            publish(owner,admin,createVersion(owner,definition));
+        }
+        var all=call(get("/api/v1/benchmarks").param("tag",tag).param("size","1"),null,null);
+        assertThat(all.json.path("totalElements").asInt()).isEqualTo(3);
+        for (String kind:List.of("HOSTED","EXTERNAL_INDEX","ADAPTED")) {
+            var filtered=call(get("/api/v1/benchmarks").param("tag",tag).param("kind",kind).param("size","1"),null,null);
+            assertThat(filtered.status).as(filtered.response.text).isEqualTo(200);
+            assertThat(filtered.json.path("totalElements").asInt()).isEqualTo(1);
+            assertThat(filtered.json.at("/items/0/kind").asText()).isEqualTo(kind);
+            assertThat(call(get("/api/v1/benchmarks").param("tag",tag).param("kind",kind).param("size","1").param("page","1"),null,null).json.path("items").size()).isZero();
+        }
+        assertThat(call(get("/api/v1/benchmarks").param("kind","UNKNOWN"),null,null).status).isEqualTo(400);
+    }
+    @Test void tiedTimestampsHaveOneLatestVersionAndStableSubmissionPages() throws Exception {
+        var owner=user(false);var admin=user(true);var participant=user(false);
+        String tag="tie-"+suffix();var definition=spec("WRITING","HUMAN_PAIRWISE","TEXT");
+        definition.putArray("tags").add(tag);
+        var first=publish(owner,admin,createVersion(owner,definition));
+        var secondDraft=call(post("/api/v1/benchmarks/"+first.path("slug").asText()+"/versions"),owner,Map.of("number","2.0.0","spec",definition));
+        assertThat(secondDraft.status).isEqualTo(201);
+        var second=publish(owner,admin,secondDraft.json);
+        var timestamp=java.sql.Timestamp.from(Instant.parse("2026-01-01T00:00:00Z"));
+        db.jdbc.update("update benchmark_versions set published_at=?,created_at=? where benchmark_id=?",timestamp,timestamp,first.path("benchmarkId").asText());
+        var expected=first.path("id").asText().compareTo(second.path("id").asText())>0?first:second;
+        var catalog=call(get("/api/v1/benchmarks").param("tag",tag),null,null);
+        assertThat(catalog.json.path("totalElements").asInt()).isEqualTo(1);
+        assertThat(catalog.json.at("/items/0/versionId")).isEqualTo(expected.path("id"));
+        var latest=call(get("/b/"+first.path("slug").asText()),null,null);
+        assertThat(latest.status).isEqualTo(302);
+        assertThat(latest.response.headers.get("location")).isEqualTo(expected.path("fixedUrl").asText());
+        assertThat(call(get("/api/v1/me/versions").param("size","1"),owner,null).json.at("/items/0/id")).isEqualTo(expected.path("id"));
+        var one=submit(participant,expected,"Synthetic first answer",null);
+        var two=submit(participant,expected,"Synthetic second answer",null);
+        db.jdbc.update("update submissions set sealed_at=?,created_at=? where version_id=?",timestamp,timestamp,expected.path("id").asText());
+        var ids=new ArrayList<>(List.of(one.path("id").asText(),two.path("id").asText()));ids.sort(Comparator.reverseOrder());
+        String path="/api/v1/versions/"+expected.path("id").asText()+"/submissions";
+        assertThat(call(get(path).param("size","1"),null,null).json.at("/items/0/id").asText()).isEqualTo(ids.get(0));
+        assertThat(call(get(path).param("size","1").param("page","1"),null,null).json.at("/items/0/id").asText()).isEqualTo(ids.get(1));
+        assertThat(call(get(path).param("page","10001"),null,null).status).isEqualTo(400);
     }
     @Test void structuredMathChecksUnitsFractionsAndKeepsKeysPrivate() throws Exception {
         var author=user(false);var admin=user(true);var participant=user(false);
@@ -191,6 +237,46 @@ class BackendExtensionIntegrationTest {
         assertThat(call(post("/api/v1/jobs/"+job+"/cancel"),participant,null).status).isEqualTo(200);
         assertThat(call(post("/internal/worker/jobs/"+job+"/complete").header("X-Worker-Key",token).header("X-Lease-Token",second.path("leaseToken").asText()),null,result).status).isEqualTo(409);
     }
+    @Test void leasedJobsRejectDownloadsHeartbeatsAndResultsAfterModeration() throws Exception {
+        var author=user(false);var admin=user(true);var participant=user(false);
+        var registered=call(post("/api/v1/admin/workers"),admin,Map.of("name","visibility-fixture-"+suffix(),"profile","PYTHON_312_V1"));
+        String token=registered.json.path("token").asText();
+        for(String change:List.of("HIDDEN","WITHDRAWN","DISABLED")) {
+            var version=codeVersion(author,admin,false);var artifact=codeSubmission(participant,version);
+            var claim=call(post("/internal/worker/claim").header("X-Worker-Key",token),null,Map.of()).json.path("job");
+            String job=claim.path("jobId").asText(),lease=claim.path("leaseToken").asText();
+            assertThat(job).isNotBlank();
+            assertThat(call(get("/internal/worker/jobs/"+job+"/asset").header("X-Worker-Key",token).header("X-Lease-Token",lease),null,null).status).isEqualTo(200);
+            if(change.equals("HIDDEN"))
+                assertThat(call(post("/api/v1/admin/submissions/"+artifact.path("id").asText()+"/hide"),admin,Map.of("note","Synthetic moderation fixture")).status).isEqualTo(204);
+            else if(change.equals("WITHDRAWN"))
+                assertThat(call(post("/api/v1/admin/versions/"+version.path("id").asText()+"/withdraw"),admin,Map.of("note","Synthetic withdrawal fixture")).status).isEqualTo(204);
+            else db.jdbc.update("update benchmarks set active=false where id=?",version.path("benchmarkId").asText());
+            assertThat(call(get("/internal/worker/jobs/"+job+"/asset").header("X-Worker-Key",token).header("X-Lease-Token",lease),null,null).status).isEqualTo(409);
+            assertThat(call(post("/internal/worker/jobs/"+job+"/heartbeat").header("X-Worker-Key",token).header("X-Lease-Token",lease),null,Map.of()).status).isEqualTo(409);
+            var result=Map.of("outcome","COMPLETED","cases",List.of(Map.of("status","PASSED","wallMilliseconds",1)),"image","python@sha256:"+"a".repeat(64),"isolation","runsc");
+            assertThat(call(post("/internal/worker/jobs/"+job+"/complete").header("X-Worker-Key",token).header("X-Lease-Token",lease),null,result).status).isEqualTo(409);
+            execution.recover();
+            var state=call(get("/api/v1/jobs/"+job),participant,null).json;
+            assertThat(state.path("status").asText()).isEqualTo("CANCELLED");
+            assertThat(state.path("failureCode").asText()).isEqualTo("WITHDRAWN");
+            assertThat(state.at("/attempts/0/outcome").asText()).isEqualTo("WITHDRAWN");
+            assertThat(db.jdbc.queryForObject("select count(*) from evaluations where submission_id=?",Integer.class,artifact.path("id").asText())).isZero();
+        }
+    }
+    @Test void disabledBenchmarkCannotBeClaimedAndQueuedJobIsCancelled() throws Exception {
+        var author=user(false);var admin=user(true);var participant=user(false);
+        var version=codeVersion(author,admin,false);var artifact=codeSubmission(participant,version);
+        db.jdbc.update("update benchmarks set active=false where id=?",version.path("benchmarkId").asText());
+        var registered=call(post("/api/v1/admin/workers"),admin,Map.of("name","disabled-fixture-"+suffix(),"profile","PYTHON_312_V1"));
+        var claim=call(post("/internal/worker/claim").header("X-Worker-Key",registered.json.path("token").asText()),null,Map.of());
+        assertThat(claim.json.path("job").isNull()).isTrue();
+        execution.recover();
+        var row=db.one("select status,attempt,failure_code from execution_jobs where submission_id=?",artifact.path("id").asText());
+        assertThat(row.get("status")).isEqualTo("CANCELLED");
+        assertThat(((Number)row.get("attempt")).intValue()).isZero();
+        assertThat(row.get("failure_code")).isEqualTo("WITHDRAWN");
+    }
     @Test void researchEvidenceCitationChecksAndReviewCorrectionsAreAppendOnly() throws Exception {
         var author=user(false);var admin=user(true);var participant=user(false);var reviewer=user(false);
         var s=spec("RESEARCH","HUMAN_RUBRIC","TEXT");((ObjectNode)s.path("permissions")).put("network",true);
@@ -203,6 +289,11 @@ class BackendExtensionIntegrationTest {
         assertThat(call(post("/api/v1/submissions/"+id+"/reviews"),reviewer,review).status).isEqualTo(403);
         assertThat(call(post("/api/v1/admin/review-assignments"),admin,Map.of("submissionId",id,"reviewerId",reviewer.id,"dueAt",Instant.now().plusSeconds(86400).toString())).status).isEqualTo(200);
         var first=call(post("/api/v1/submissions/"+id+"/reviews"),reviewer,review);assertThat(first.status).as(first.response.text).isEqualTo(200);
+        assertThat(first.json.path("authoredByMe").asBoolean()).isTrue();
+        assertThat(call(get("/api/v1/submissions/"+id+"/evaluations"),reviewer,null).json.at("/0/authoredByMe").asBoolean()).isTrue();
+        assertThat(call(get("/api/v1/submissions/"+id+"/evaluations"),null,null).json.at("/0/authoredByMe").asBoolean()).isFalse();
+        assertThat(call(get("/api/v1/submissions/"+id+"/evaluations"),admin,null).json.at("/0/authoredByMe").asBoolean()).isFalse();
+        assertThat(call(post("/api/v1/evaluations/"+first.json.path("id").asText()+"/corrections"),admin,review).status).isEqualTo(403);
         assertThat(call(post("/api/v1/evaluations/"+first.json.path("id").asText()+"/corrections"),reviewer,Map.of("status","UNVERIFIABLE","ratings",Map.of(),"note","Evidence insufficient after correction")).status).isEqualTo(200);
         var history=call(get("/api/v1/submissions/"+id+"/evaluations"),null,null);assertThat(history.json.size()).isEqualTo(2);assertThat(history.json.at("/0/current").asBoolean()).isFalse();assertThat(history.json.at("/1/score").isNull()).isTrue();
         var check=call(post("/api/v1/submissions/"+id+"/citation-checks"),reviewer,Map.of("sourceId","source1","verdict","UNVERIFIABLE","evidence","Fixture; no network fetch performed"));assertThat(check.status).as(check.response.text).isEqualTo(200);

@@ -11,9 +11,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController @RequestMapping("/api/v1")
 public class BenchmarkController {
+    @org.springframework.beans.factory.annotation.Autowired private io.openbenchhub.storage.ImageUploadService images;
     private final io.openbenchhub.execution.ExecutionService execution; private final io.openbenchhub.controlled.ProviderClient provider;
-    private final BenchmarkService service; private final RequestLimits limits; private final EntityManager em;
-    public BenchmarkController(BenchmarkService service, RequestLimits limits, EntityManager em, io.openbenchhub.execution.ExecutionService execution, io.openbenchhub.controlled.ProviderClient provider) { this.execution=execution;this.provider=provider;this.service = service; this.limits = limits; this.em = em; }
+    private final BenchmarkService service; private final RequestLimits limits; private final EntityManager em; private final WriteReceipts receipts;
+    public BenchmarkController(BenchmarkService service, RequestLimits limits, EntityManager em, io.openbenchhub.execution.ExecutionService execution, io.openbenchhub.controlled.ProviderClient provider, WriteReceipts receipts) { this.execution=execution;this.provider=provider;this.service = service; this.limits = limits; this.em = em; this.receipts=receipts; }
     public record Capability(boolean enabled, String explanation) {}
     public record Catalog(List<BenchmarkSpec.Category> categories, List<BenchmarkSpec.Kind> kinds,
         List<BenchmarkSpec.OutputKind> outputKinds, List<BenchmarkSpec.EvaluationMode> evaluationModes,
@@ -25,6 +26,8 @@ public class BenchmarkController {
     }
     private Map<String,Capability> capabilities() {
         return Map.ofEntries(
+            Map.entry("imageSets",new Capability(images.capabilities().enabled(),"Resumable image sets; originals preserved; bounded isolated image processor")),
+            Map.entry("multimodalProvider",new Capability(false,"Use your own Agent; platform vision and image-generation providers are not configured")),
             Map.entry("staticPreview",new Capability(true,"Separate origin; sandboxed static HTML and ZIP")),
             Map.entry("humanPairwise",new Capability(true,"Same-version community artifact votes")),
             Map.entry("humanRubric",new Capability(true,"Assigned reviewer or admin; append-only corrections")),
@@ -37,15 +40,24 @@ public class BenchmarkController {
             Map.entry("officialLeaderboards",new Capability(true,"Fixed suites, controlled runs, minimum samples and uncertainty; may return no entries")));
     }
     @GetMapping("/benchmarks") public PageResult<BenchmarkService.Card> list(
-        @RequestParam(required = false) String category, @RequestParam(required = false) String tag, @RequestParam(defaultValue = "") String q,
-        @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) { return service.catalog(category, q, tag, page, size); }
+        @RequestParam(required = false) String category, @RequestParam(required = false) String kind, @RequestParam(required = false) String tag, @RequestParam(defaultValue = "") String q,
+        @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size,
+        @RequestParam(defaultValue = "LATEST") String sort) { return service.catalog(category, kind, q, tag, page, size,sort); }
     @PostMapping("/benchmarks") @ResponseStatus(HttpStatus.CREATED)
-    public BenchmarkService.VersionView create(@AuthenticationPrincipal Actor actor, @Valid @RequestBody BenchmarkService.CreateInput input) {
-        limits.check("create-benchmark:" + actor.id(), 20); return service.create(actor, input);
+    @org.springframework.transaction.annotation.Transactional
+    public BenchmarkService.VersionView create(@AuthenticationPrincipal Actor actor, @Valid @RequestBody BenchmarkService.CreateInput input, @RequestHeader(value="Idempotency-Key",required=false) String key) {
+        limits.check("create-benchmark:" + actor.id(), 20);
+        String previous=receipts.reserve(actor,"benchmark",key,input);
+        if(previous!=null) return service.detail(previous,actor);
+        var result=service.create(actor,input);receipts.complete(actor,"benchmark",key,result.id());return result;
     }
     @PostMapping("/benchmarks/{slug}/versions") @ResponseStatus(HttpStatus.CREATED)
-    public BenchmarkService.VersionView add(@AuthenticationPrincipal Actor actor, @PathVariable String slug, @Valid @RequestBody BenchmarkService.VersionInput input) {
-        limits.check("create-version:" + actor.id(), 30); return service.add(actor, slug, input);
+    @org.springframework.transaction.annotation.Transactional
+    public BenchmarkService.VersionView add(@AuthenticationPrincipal Actor actor, @PathVariable String slug, @Valid @RequestBody BenchmarkService.VersionInput input, @RequestHeader(value="Idempotency-Key",required=false) String key) {
+        limits.check("create-version:" + actor.id(), 30);
+        String operation="version:"+slug,previous=receipts.reserve(actor,operation,key,input);
+        if(previous!=null) return service.detail(previous,actor);
+        var result=service.add(actor,slug,input);receipts.complete(actor,operation,key,result.id());return result;
     }
     @GetMapping("/benchmarks/{slug}/versions") public List<BenchmarkService.VersionView> history(@PathVariable String slug, @AuthenticationPrincipal Actor actor) { return service.history(slug, actor); }
     @GetMapping("/versions/{id}") public BenchmarkService.VersionView detail(@PathVariable String id, @AuthenticationPrincipal Actor actor) { return service.detail(id, actor); }

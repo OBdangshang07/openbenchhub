@@ -11,6 +11,7 @@ public interface Submissions extends JpaRepository<Submission, String> {
     Page<Submission> findByVersionIdAndStatus(String versionId, String status, Pageable page);
     List<Submission> findByVersionIdAndStatusOrderByCreatedAtAsc(String versionId, String status);
     org.springframework.data.domain.Page<Submission> findByOwnerId(String ownerId, org.springframework.data.domain.Pageable page);
+    Page<Submission> findByOwnerIdAndStatusNot(String ownerId, String status, Pageable page);
     List<Submission> findByOwnerIdOrderByCreatedAtDesc(String ownerId);
     List<Submission> findByAssetIdAndStatus(String assetId, String status);
     @Lock(LockModeType.PESSIMISTIC_WRITE) @Query("select s from Submission s where s.id = :id")

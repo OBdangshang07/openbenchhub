@@ -1,0 +1,143 @@
+# Only the fixed Caddy ingress may reach these listeners. Caddy overwrites this
+# header; never use a browser-supplied forwarding chain as a rate-limit key.
+limit_req_zone $http_x_obh_client_ip zone=obh_client:10m rate=10r/s;
+limit_req_zone $server_addr zone=obh_global:1m rate=80r/s;
+map "$request_method:$uri" $obh_expensive_client {
+    default "";
+    "~^(GET|HEAD):/(public-page|api/v1/(rankings|model-identities))(/|$)" $http_x_obh_client_ip;
+}
+map $obh_expensive_client $obh_expensive_global {
+    "" "";
+    default "public-read";
+}
+limit_req_zone $obh_expensive_client zone=obh_expensive_client:10m rate=2r/s;
+limit_req_zone $obh_expensive_global zone=obh_expensive_global:1m rate=6r/s;
+limit_conn_zone $http_x_obh_client_ip zone=obh_connections:10m;
+limit_conn_zone $server_addr zone=obh_total_connections:1m;
+
+# Do not log URI/query/header values: preview and authorization paths can carry
+# capabilities. Path-only access evidence is recorded by Caddy for the main site.
+log_format obh_gate escape=json '{"time":"$time_iso8601","client":"$http_x_obh_client_ip","port":$server_port,"status":$status,"bytes":$body_bytes_sent,"request_time":$request_time,"limit":"$limit_req_status","connections":"$limit_conn_status"}';
+error_log /dev/null crit;
+server_tokens off;
+
+server {
+    listen 8080;
+    access_log /dev/stdout obh_gate;
+    server_name _;
+    allow ${EDGE_IP};
+    deny all;
+    if ($http_x_obh_client_ip = "") { return 400; }
+    client_max_body_size 51m;
+    client_body_timeout 120s;
+    client_header_timeout 10s;
+    keepalive_timeout 30s;
+    limit_req_status 429;
+    limit_conn_status 429;
+    limit_req zone=obh_client burst=100 nodelay;
+    limit_req zone=obh_global burst=120 nodelay;
+    limit_req zone=obh_expensive_client burst=8 nodelay;
+    limit_req zone=obh_expensive_global burst=12 nodelay;
+    limit_conn obh_connections 16;
+    limit_conn obh_total_connections 48;
+    error_page 429 = @limited;
+    location @limited {
+        default_type application/json;
+        add_header Cache-Control no-store always;
+        add_header Retry-After 2 always;
+        return 429 '{"code":"INGRESS_RATE_LIMITED","message":"访问过于频繁，请稍后重试","fields":{}}';
+    }
+    location / {
+        proxy_pass http://api:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $http_x_obh_client_ip;
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+        proxy_set_header Forwarded "";
+        proxy_set_header X-OBH-Client-IP "";
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_next_upstream off;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+    }
+}
+
+server {
+    listen 8081;
+    access_log /dev/stdout obh_gate;
+    server_name _;
+    allow ${EDGE_IP};
+    deny all;
+    if ($http_x_obh_client_ip = "") { return 400; }
+    client_max_body_size 1k;
+    limit_req_status 429;
+    limit_conn_status 429;
+    limit_req zone=obh_client burst=100 nodelay;
+    limit_req zone=obh_global burst=120 nodelay;
+    limit_conn obh_connections 48;
+    limit_conn obh_total_connections 128;
+    error_page 429 = @limited;
+    location @limited {
+        add_header Cache-Control no-store always;
+        add_header Retry-After 2 always;
+        return 429;
+    }
+    location / {
+        proxy_pass http://preview:8081;
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_set_header Host $http_host;
+        proxy_set_header Authorization "";
+        proxy_set_header Cookie "";
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Forwarded-For $http_x_obh_client_ip;
+        proxy_set_header X-OBH-Client-IP "";
+        proxy_hide_header Set-Cookie;
+        proxy_next_upstream off;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 120s;
+    }
+}
+
+server {
+    listen 8082;
+    access_log /dev/stdout obh_gate;
+    server_name _;
+    allow ${EDGE_IP};
+    deny all;
+    if ($http_x_obh_client_ip = "") { return 400; }
+    client_max_body_size 1m;
+    limit_req_status 429;
+    limit_conn_status 429;
+    limit_req zone=obh_client burst=100 nodelay;
+    limit_req zone=obh_global burst=120 nodelay;
+    limit_conn obh_connections 48;
+    limit_conn obh_total_connections 128;
+    error_page 429 = @limited;
+    location @limited {
+        add_header Cache-Control no-store always;
+        add_header Retry-After 2 always;
+        return 429;
+    }
+    location / {
+        proxy_pass http://frontend:8080;
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_set_header Host $http_host;
+        proxy_set_header Forwarded "";
+        proxy_set_header X-OBH-Client-IP "";
+        proxy_next_upstream off;
+        proxy_connect_timeout 3s;
+    }
+}
+
+server {
+    listen 127.0.0.1:8083;
+    access_log off;
+    location = /healthz { return 204; }
+    location = /status { stub_status; }
+    location / { return 404; }
+}

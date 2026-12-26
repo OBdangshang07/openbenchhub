@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-09-23T15:42:50.079703+00:00",
+  "database": "openbenchhub_test",
+  "modelCalls": 0,
+  "checks": [
+    "Six real API benchmark workflows and 19 synthetic artifacts/reviews in openbenchhub_test; no model calls",
+    "User creates two-member collection by benchmark name and submits for review; draft remains private",
+    "Admin approves through UI, freezes collection, and private review note is absent from anonymous response",
+    "Collection board renders formal and candidate rows, fixed member details, and empty platform track without mixing community scores",
+    "Single benchmark version includes a working model leaderboard tab",
+    "Owner can derive a new collection version; unpublished version excluded from public history",
+    "Admin chooses fixed pool version, previews both tracks and publishes an immutable six-domain snapshot; full score 65, partial candidate has no total",
+    "New artifact leaves frozen global results unchanged; correcting a referenced review suppresses historical scores in API and UI",
+    "Published replacement batch restores current board while history selector preserves invalidated old batch"
+  ],
+  "layouts": [
+    {
+      "page": "collection-editor",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-editor",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-editor",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-review",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-review",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-leaderboard",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-leaderboard",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "collection-leaderboard",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "benchmark-leaderboard",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "benchmark-leaderboard",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "benchmark-leaderboard",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "global-admin",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "global-admin",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "global-leaderboard",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "global-leaderboard",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "global-leaderboard",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "page": "global-leaderboard",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": [],
+  "evidenceDirectory": "G:\\projects\\openbenchhub\\.runtime\\ranking-review\\browser-18af3e591"
+}

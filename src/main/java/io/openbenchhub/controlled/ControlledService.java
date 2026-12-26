@@ -13,12 +13,14 @@ import java.time.Instant;
 import java.util.*;
 import java.util.zip.*;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import static io.openbenchhub.common.Db.*;
 
 @Service
 public class ControlledService {
+    @Autowired private io.openbenchhub.model.ModelIdentityService identities;
     private final Db db;private final Json json;private final SuiteService suites;private final ProviderClient provider;private final BenchmarkService benchmarks;
     private final SubmissionService submissionService;private final Submissions submissions;private final AssetService assets;private final LocalStorage storage;private final Audit audit;
     public ControlledService(Db db,Json json,SuiteService suites,ProviderClient provider,BenchmarkService benchmarks,SubmissionService submissionService,Submissions submissions,AssetService assets,LocalStorage storage,Audit audit){this.db=db;this.json=json;this.suites=suites;this.provider=provider;this.benchmarks=benchmarks;this.submissionService=submissionService;this.submissions=submissions;this.assets=assets;this.storage=storage;this.audit=audit;}
@@ -33,9 +35,10 @@ public class ControlledService {
         String hash=Json.hash(json.canonical(input));var old=db.jdbc.queryForList("select * from controlled_runs where owner_id=? and idempotency_key=?",actor.id(),key);
         if(!old.isEmpty()){if(!str(old.getFirst(),"request_hash").equals(hash))throw ApiException.conflict("Idempotency key reused");return detail(actor,str(old.getFirst(),"id"));}
         var model=suites.model(input.modelId);if(!model.enabled() || !provider.supports(model.provider()))throw ApiException.conflict("Provider is not configured for this model");
-        var harness=suites.harness(input.harnessId);var suite=suites.detail(input.suiteId,null);
+        var harness=suites.harness(input.harnessId);var suite=suites.rankingSuite(input.suiteId);
         for(var m:suite.definition().members()){
             var v=benchmarks.published(m.versionId());var spec=benchmarks.spec(v);
+            if(spec.category()==BenchmarkSpec.Category.MULTIMODAL)throw ApiException.conflict("当前平台调用尚未支持视觉或生图模型，请使用自己的 Agent 完成多模态测试。");
             if(spec.permissions().network())throw ApiException.bad("This harness is a single response without browser or network tools; use an offline benchmark track");
             if(spec.limits().maxSeconds()<60)throw ApiException.bad("Controlled Responses harness requires a time limit of at least 60 seconds");
             if(spec.output().kind()==BenchmarkSpec.OutputKind.FILES && spec.output().requiredFiles().isEmpty())throw ApiException.bad("File outputs must name their required files");
@@ -50,10 +53,11 @@ public class ControlledService {
         if(rows.isEmpty())return null;var r=rows.getFirst();String runId=str(r,"id");
         var item=db.one("select * from controlled_run_items where run_id=? and status='QUEUED' order by id limit 1 for update",runId);
         db.jdbc.update("update controlled_runs set status='RUNNING' where id=?",runId);db.jdbc.update("update controlled_run_items set status='RUNNING',started_at=? where id=?",now(),str(item,"id"));
-        return new Work(str(item,"id"),runId,str(r,"owner_id"),str(item,"version_id"),suites.model(str(r,"model_id")),suites.harness(str(r,"harness_id")));
+        db.rankingsChanged();return new Work(str(item,"id"),runId,str(r,"owner_id"),str(item,"version_id"),suites.model(str(r,"model_id")),suites.harness(str(r,"harness_id")));
     }
     public String prompt(Work w) throws IOException {
         var v=benchmarks.published(w.versionId);var s=benchmarks.spec(v);StringBuilder text=new StringBuilder();
+        if(s.category()==BenchmarkSpec.Category.MULTIMODAL)throw new ProviderClient.Failure("UNSUPPORTED_MULTIMODAL_PROVIDER");
         text.append("Complete the following fixed benchmark. Return only the requested output.\n").append(s.prompt()).append("\nOutput specification: ").append(json.write(s.output()));
         if(s.output().kind()==BenchmarkSpec.OutputKind.FILES)text.append("\nReturn a JSON object whose keys are exactly the required relative file paths and whose values are UTF-8 source file contents. No Markdown fences.");
         if(s.output().kind()==BenchmarkSpec.OutputKind.STATIC_SITE)text.append("\nReturn a single HTML document with inline CSS and JavaScript. No Markdown fences.");
@@ -89,6 +93,7 @@ public class ControlledService {
         }
         var run=new RunConfig(w.model.modelKey(),w.model.provider(),w.harness.name(),w.harness.revision(),1,false,false,seconds,output.inputTokens()+output.outputTokens(),"Platform controlled single response; no tool use. Provider request: "+output.requestId());
         var created=submissionService.create(actor,w.versionId,"controlled-"+w.itemId,new SubmissionService.CreateInput(v.manifestHash,run,text,asset));
+        if(w.model.modelIdentityId()!=null)identities.correct(actor,created.id(),new io.openbenchhub.model.ModelIdentityService.AssignmentInput(w.model.modelIdentityId(),"Bound to the administrator selected controlled execution catalog"));
         var entity=submissions.findById(created.id()).orElseThrow();entity.provenance="PLATFORM_CONTROLLED";entity.leaderboardEligibility="SUITE_CANDIDATE";submissions.saveAndFlush(entity);
         submissionService.seal(actor,created.id());
         db.jdbc.update("update controlled_run_items set status='COMPLETED',submission_id=?,input_tokens=?,output_tokens=?,provider_request_id=?,finished_at=? where id=?",created.id(),output.inputTokens(),output.outputTokens(),output.requestId(),now(),w.itemId);finishRun(w.runId);
@@ -105,13 +110,14 @@ public class ControlledService {
         db.jdbc.update("update controlled_run_items set status='FAILED',error_code=?,finished_at=? where id=? and status='RUNNING'",code,now(),w.itemId);
         // A timed-out provider request may still be billable. Never automatically retry or release its reservation.
         db.jdbc.update("update controlled_run_items set status='CANCELLED',error_code='RUN_STOPPED',finished_at=? where run_id=? and status='QUEUED'",now(),w.runId);
-        db.jdbc.update("update controlled_runs set status='FAILED',finished_at=? where id=?",now(),w.runId);
+        db.jdbc.update("update controlled_runs set status='FAILED',finished_at=? where id=?",now(),w.runId);db.rankingsChanged();
     }
     private void finishRun(String id){if(db.jdbc.queryForObject("select count(*) from controlled_run_items where run_id=? and status in ('QUEUED','RUNNING')",Integer.class,id)==0)db.jdbc.update("update controlled_runs set status='COMPLETED',finished_at=? where id=?",now(),id);}
     @Transactional public void cancel(Actor actor,String id){var r=db.one("select * from controlled_runs where id=? for update",id);actor.requireOwner(str(r,"owner_id"));if(!Set.of("QUEUED","RUNNING").contains(str(r,"status")))throw ApiException.conflict("Run already stopped");db.jdbc.update("update controlled_runs set status='CANCELLED',finished_at=? where id=?",now(),id);db.jdbc.update("update controlled_run_items set status='CANCELLED',error_code='USER_CANCELLED',finished_at=? where run_id=? and status in ('QUEUED','RUNNING')",now(),id);audit.record(actor.id(),"CONTROLLED_RUN_CANCELLED",id,"In-flight provider charges may remain uncertain");}
     @Transactional public void recover(){
         var rows=db.jdbc.queryForList("select * from controlled_run_items where status='RUNNING' and started_at < UTC_TIMESTAMP(6)-interval 5 minute for update skip locked");
         for(var r:rows){db.jdbc.update("update controlled_run_items set status='FAILED',error_code='INTERRUPTED_UNCERTAIN',finished_at=? where id=?",now(),str(r,"id"));db.jdbc.update("update controlled_run_items set status='CANCELLED',error_code='RUN_STOPPED',finished_at=? where run_id=? and status='QUEUED'",now(),str(r,"run_id"));db.jdbc.update("update controlled_runs set status='FAILED',finished_at=? where id=?",now(),str(r,"run_id"));}
+        if(!rows.isEmpty())db.rankingsChanged();
     }
     public RunView detail(Actor actor,String id){var r=db.one("select * from controlled_runs where id=?",id);actor.requireOwner(str(r,"owner_id"));return view(r);}
     public PageResult<RunView> mine(Actor actor,int page,int size){int start=offset(page,size);long count=db.jdbc.queryForObject("select count(*) from controlled_runs where owner_id=?",Long.class,actor.id());return new PageResult<>(db.jdbc.queryForList("select * from controlled_runs where owner_id=? order by created_at desc,id limit ? offset ?",actor.id(),size,start).stream().map(this::view).toList(),page,size,count,(int)((count+size-1)/size));}

@@ -1,0 +1,13 @@
+{
+  "testedAt": "2026-09-24T11:07:36.405826+00:00",
+  "checks": [
+    "Benchmark detail copies task instruction with fixed version URL and submissions:write scope",
+    "Author instruction carries benchmarks:write only and forbids calling review \"published\"",
+    "Agent guide \"选择基准\" links to /explore",
+    "Run instruction placeholder copy keeps fixed-url placeholder and submissions:write"
+  ],
+  "pageErrors": [],
+  "ui": "http://localhost:5176",
+  "businessDatabaseModified": false,
+  "modelCalls": 0
+}

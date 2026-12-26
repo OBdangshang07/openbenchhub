@@ -16,7 +16,10 @@ public class Submission extends BaseEntity {
     @Column(length = 24, nullable = false) public String leaderboardEligibility = "COMMUNITY_ONLY";
     @Lob @Column(columnDefinition = "longtext") public String textContent;
     @Column(length = 36) public String assetId;
+    @Column(length = 180) public String previewEntrypoint;
     public java.time.Instant sealedAt;
     @Column(length = 2000, nullable = false) public String moderationNote = "";
+    @Column(nullable = false) public boolean ownerHidden;
+    @Column(nullable = false) public boolean modelAssociationEnabled = true;
     @Version @Column(nullable = false) public long revision;
 }

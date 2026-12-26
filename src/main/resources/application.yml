@@ -19,8 +19,8 @@ spring:
     enabled: true
   servlet:
     multipart:
-      max-file-size: 20MB
-      max-request-size: 21MB
+      max-file-size: 52428800B
+      max-request-size: 53477376B
   jackson:
     deserialization:
       fail-on-unknown-properties: true
@@ -30,7 +30,14 @@ server:
     include-message: never
     include-stacktrace: never
   tomcat:
-    max-swallow-size: 21MB
+    max-swallow-size: 53477376B
+    threads:
+      max: ${HTTP_MAX_THREADS:48}
+      min-spare: 4
+    accept-count: 50
+    max-connections: 200
+    connection-timeout: 20000
+  max-http-request-header-size: 16KB
 management:
   endpoints:
     web:
@@ -44,15 +51,59 @@ springdoc:
   swagger-ui:
     path: /docs
 app:
+  ranking-read-cache-enabled: ${RANKING_READ_CACHE_ENABLED:true}
+  security:
+    auth-global-per-quarter-hour: ${AUTH_GLOBAL_PER_QUARTER_HOUR:600}
+    concurrent-uploads: ${CONCURRENT_UPLOADS:2}
+    admin-step-up-required: ${ADMIN_STEP_UP_REQUIRED:false}
+    quotas:
+      enabled: ${ACCOUNT_QUOTAS_ENABLED:true}
+    turnstile:
+      enabled: ${TURNSTILE_ENABLED:false}
+      site-key: ${TURNSTILE_SITE_KEY:}
+      secret-key: ${TURNSTILE_SECRET_KEY:}
+  registration:
+    enabled: ${REGISTRATION_ENABLED:true}
+    global-per-hour: ${REGISTRATION_GLOBAL_PER_HOUR:30}
+    ip-per-day: ${REGISTRATION_IP_PER_DAY:5}
+  releases:
+    enabled: ${RELEASE_ANNOUNCEMENTS_ENABLED:true}
   public-base-url: ${PUBLIC_BASE_URL:http://localhost:18080}
+  frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:5173}
   preview-base-url: ${PREVIEW_BASE_URL:http://localhost:18081}
   preview-key: ${PREVIEW_KEY}
   storage-root: ${STORAGE_ROOT:./.runtime/storage}
+  storage-min-free-bytes: ${STORAGE_MIN_FREE_BYTES:1073741824}
   cors-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:5173}
   bootstrap-admin-login: ${BOOTSTRAP_ADMIN_LOGIN:}
   bootstrap-admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
   token-hours: 12
   max-user-assets: 200
+  max-user-storage-bytes: ${MAX_USER_STORAGE_BYTES:5368709120}
+  images:
+    processor-url: ${MEDIA_PROCESSOR_URL:}
+    max-set-bytes: ${IMAGE_SET_MAX_BYTES:536870912}
+    max-image-bytes: ${IMAGE_MAX_BYTES:26214400}
+    max-count: ${IMAGE_MAX_COUNT:500}
+    min-free-bytes: ${IMAGE_MIN_FREE_BYTES:1073741824}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    login-enabled: ${MAIL_LOGIN_ENABLED:false}
+    login-code-key: ${MAIL_LOGIN_CODE_KEY:}
+    max-per-day: ${MAIL_MAX_PER_DAY:100}
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    from: ${MAIL_FROM:}
+    starttls: ${MAIL_STARTTLS:true}
+    ssl: ${MAIL_SSL:false}
+    outbox-key: ${MAIL_OUTBOX_KEY:}
+  agent-access:
+    device-retention-days: 7
+    cleanup-batch-size: 500
+    cleanup-delay-ms: 3600000
+    cleanup-initial-delay-ms: 3600000
   provider:
     enabled: ${PROVIDER_ENABLED:false}
     name: ${PROVIDER_NAME:openai}

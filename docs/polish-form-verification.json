@@ -1,0 +1,12 @@
+{
+  "testedAt": "2026-09-24T11:06:06.806778+00:00",
+  "checks": [
+    "Draft validates required fields; lost committed response retries identical body/key and creates one suite; successful navigation has no leave warning",
+    "In-flight save blocks navigation and repeated submit events until its response is handled",
+    "Real optimistic-concurrency conflict keeps local form content and reports 409 clearly",
+    "Same-component route changes protect dirty form; cancel retains edits and explicit discard loads the next suite"
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "businessDatabaseModified": false
+}

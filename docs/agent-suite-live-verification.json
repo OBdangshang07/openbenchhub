@@ -1,0 +1,15 @@
+{
+  "testedAt": "2026-09-24T10:31:36.441476+00:00",
+  "api": "http://localhost:18082",
+  "checks": [
+    "HTTP-distributed CLI 0.3 installs and supplies suite commands",
+    "Suites-only authorization cannot upload new member benchmarks or create partial receipts",
+    "New tests wait individually; rejection blocks resubmission; reviewed correction resumes; status never creates",
+    "Lost suite receipt recovers one ID; drafts remain private; rejected suite needs independent author action and review",
+    "Existing version ID/fixed URL suite needs only suites:write; revocation and same-account renewal preserve receipts/browser"
+  ],
+  "passed": 5,
+  "modelCalls": 0,
+  "businessDatabaseModified": false,
+  "workDirectory": "G:\\projects\\openbenchhub\\.runtime\\polish-20260924\\suite-smoke-9138a041cd"
+}

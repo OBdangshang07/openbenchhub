@@ -1,0 +1,20 @@
+[Unit]
+Description=Restore missing gateways on existing OpenBenchHub Docker bridges
+Wants=network-online.target
+Requires=docker.service
+After=network-online.target docker.service cloud-final.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/openbenchhub/shared/bridge-recovery/restore_docker_bridges.py --apply
+TimeoutStartSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryMax=64M
+CPUQuota=25%
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target docker.service

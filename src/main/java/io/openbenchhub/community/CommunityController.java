@@ -4,6 +4,7 @@ import io.openbenchhub.auth.*;
 import io.openbenchhub.benchmark.*;
 import io.openbenchhub.common.*;
 import io.openbenchhub.submission.SubmissionService;
+import io.openbenchhub.controlled.SuiteService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.time.Instant;
@@ -16,14 +17,14 @@ import static io.openbenchhub.common.Db.*;
 @RestController @RequestMapping("/api/v1")
 public class CommunityController {
     private final Db db; private final BenchmarkService benchmarks; private final SubmissionService submissions;
-    private final Audit audit; private final RequestLimits limits;
-    public CommunityController(Db db, BenchmarkService benchmarks, SubmissionService submissions, Audit audit, RequestLimits limits) {
-        this.db=db; this.benchmarks=benchmarks; this.submissions=submissions; this.audit=audit; this.limits=limits;
+    private final Audit audit; private final RequestLimits limits; private final SuiteService suites;
+    public CommunityController(Db db, BenchmarkService benchmarks, SubmissionService submissions, Audit audit, RequestLimits limits,SuiteService suites) {
+        this.db=db; this.benchmarks=benchmarks; this.submissions=submissions; this.audit=audit; this.limits=limits;this.suites=suites;
     }
     public record CollectionInput(@NotBlank @Pattern(regexp="[a-z0-9]+(?:-[a-z0-9]+)*") @Size(max=80) String slug,
         @NotBlank @Size(max=160) String title, @NotBlank @Size(max=4000) String description,
         @NotEmpty @Size(max=100) List<@NotBlank String> versionIds) {}
-    public record CollectionView(String id, String slug, String title, String description, String status, List<BenchmarkService.VersionView> versions) {}
+    public record CollectionView(String id, String slug, String title, String description, String status, List<BenchmarkService.VersionView> versions,String suiteId) {}
     public enum Target { VERSION, SUBMISSION }
     public record ReportInput(@NotNull Target targetType, @NotBlank @Size(max=36) String targetId, @NotBlank @Size(max=2000) String reason) {}
     public enum Resolution { RESOLVED, DISMISSED }
@@ -35,31 +36,25 @@ public class CommunityController {
     public CollectionView create(@AuthenticationPrincipal Actor actor, @Valid @RequestBody CollectionInput input) {
         limits.check("collection:"+actor.id(),20);
         if (new HashSet<>(input.versionIds).size()!=input.versionIds.size()) throw ApiException.bad("Duplicate versions");
-        input.versionIds.forEach(benchmarks::published);
-        String id=id(); db.jdbc.update("insert into collections values (?,?,?,?,?,'DRAFT',?)",id,actor.id(),input.slug,input.title,input.description,now());
-        for(int i=0;i<input.versionIds.size();i++) db.jdbc.update("insert into collection_items values (?,?,?)",id,input.versionIds.get(i),i);
-        audit.record(actor.id(),"COLLECTION_CREATED",id,""); return collection(id,actor);
+        var definition=new SuiteService.SuiteInput(input.slug,"1.0.0",input.title,
+            input.versionIds.stream().map(versionId->new SuiteService.Member(versionId,1)).toList(),3,input.description,false);
+        var suite=suites.create(actor,definition);
+        suites.requestReview(actor,suite.id());
+        return collection(suite.id(),actor);
     }
     @PostMapping("/admin/collections/{id}/publish") @Transactional
     public CollectionView publish(@AuthenticationPrincipal Actor actor, @PathVariable String id) {
-        actor.requireAdmin(); var row=db.one("select * from collections where id=? for update",id);
-        if (!str(row,"status").equals("DRAFT")) throw ApiException.conflict("Only draft collections may be published");
-        versionIds(id).forEach(benchmarks::published);
-        db.jdbc.update("update collections set status='PUBLISHED' where id=?",id); audit.record(actor.id(),"COLLECTION_PUBLISHED",id,""); return collection(id,actor);
+        suites.publish(actor,suites.resolveCollectionId(id));return collection(id,actor);
     }
     @PostMapping("/admin/collections/{id}/withdraw") @Transactional
     public void withdraw(@AuthenticationPrincipal Actor actor, @PathVariable String id, @Valid @RequestBody BenchmarkService.Note input) {
-        actor.requireAdmin(); db.one("select id from collections where id=? for update",id);
-        db.jdbc.update("update collections set status='WITHDRAWN' where id=?",id); audit.record(actor.id(),"COLLECTION_WITHDRAWN",id,input.note());
+        suites.withdraw(actor,suites.resolveCollectionId(id),input);
     }
     @GetMapping("/collections/{id}") public CollectionView collection(@PathVariable String id, @AuthenticationPrincipal Actor actor) {
-        var row=db.one("select * from collections where id=?",id);
-        boolean owner=actor!=null && (actor.admin() || actor.id().equals(str(row,"owner_id")));
-        if (!owner && !str(row,"status").equals("PUBLISHED")) throw ApiException.missing();
-        // Withdrawn member versions disappear from public collections immediately.
+        var suite=suites.detail(suites.resolveCollectionId(id),actor);
         var views=new ArrayList<BenchmarkService.VersionView>();
-        for(String v:versionIds(id)) try { views.add(benchmarks.detail(v,owner?actor:null)); } catch(ApiException ex) { if(ex.status.value()!=404) throw ex; }
-        return new CollectionView(id,str(row,"slug"),str(row,"title"),str(row,"description"),str(row,"status"),views);
+        for(var member:suite.members())if(member.available())try { views.add(benchmarks.detail(member.versionId(),actor)); } catch(ApiException ex) { if(ex.status.value()!=404) throw ex; }
+        return new CollectionView(id,suite.slug(),suite.title(),suite.definition().description(),suite.status(),views,suite.id());
     }
     @GetMapping("/collections") public PageResult<CollectionView> collections(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size) {
         return collectionPage(null,page,size,false);
@@ -69,14 +64,9 @@ public class CommunityController {
     }
     @GetMapping("/admin/collections") public PageResult<CollectionView> adminCollections(@AuthenticationPrincipal Actor actor,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size) {actor.requireAdmin();return collectionPage(actor,page,size,true);}
     private PageResult<CollectionView> collectionPage(Actor actor,int page,int size,boolean all) {
-        int start=offset(page,size); String where=all?"1=1":actor==null?"status='PUBLISHED'":"owner_id=?";
-        Object[] filter=all || actor==null?new Object[]{}:new Object[]{actor.id()};
-        long count=db.jdbc.queryForObject("select count(*) from collections where "+where,Long.class,filter);
-        var args=new ArrayList<>(Arrays.asList(filter)); args.add(size); args.add(start);
-        var items=db.jdbc.queryForList("select id from collections where "+where+" order by created_at desc,id limit ? offset ?",args.toArray()).stream().map(r->collection(str(r,"id"),actor)).toList();
-        return new PageResult<>(items,page,size,count,(int)((count+size-1)/size));
+        var result=all?suites.reviewQueue(actor,"ALL",page,size):actor==null?suites.list(page,size):suites.mine(actor,page,size);
+        return new PageResult<>(result.items().stream().map(suite->collection(suite.id(),actor)).toList(),result.page(),result.size(),result.totalElements(),result.totalPages());
     }
-    private List<String> versionIds(String id) { return db.jdbc.queryForList("select version_id from collection_items where collection_id=? order by position",String.class,id); }
     @PostMapping("/reports") @Transactional
     public ReportView report(@AuthenticationPrincipal Actor actor,@Valid @RequestBody ReportInput input) {
         limits.check("report:"+actor.id(),20);

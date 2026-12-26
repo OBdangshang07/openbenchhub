@@ -103,7 +103,7 @@ public class GraderService {
         var evaluation=new Evaluation(); evaluation.submissionId=s.id;evaluation.versionId=v.id;evaluation.evaluatorId="system:structured-math";
         evaluation.method="MATH_STRUCTURED_V1";evaluation.rubricHash=publicConfig(v.id).commitment; evaluation.status="COMPLETED";
         evaluation.score=BigDecimal.valueOf(earned).multiply(BigDecimal.valueOf(100)).divide(BigDecimal.valueOf(total),4,RoundingMode.HALF_UP);
-        evaluation.detailsJson=json.write(Map.of("questions",results,"scope","Final answers only; proof and model identity are not verified")); evaluations.saveAndFlush(evaluation);
+        evaluation.detailsJson=json.write(Map.of("questions",results,"scope","Final answers only; proof and model identity are not verified")); evaluations.saveAndFlush(evaluation);db.rankingsChanged();
     }
     private static BigDecimal decimal(String v) {
         if(v==null || !v.matches("[+-]?(?:0|[1-9][0-9]{0,29})(?:\\.[0-9]{1,20})?")) throw ApiException.bad("Expected a bounded plain decimal"); return new BigDecimal(v);

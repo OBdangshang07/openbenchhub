@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenBenchHub · 衡 — 设计样张（SPECIMEN）</title>
+<style>
+  /* ============================================================
+     概念：度量衡档案局 — THE BUREAU OF MEASURES
+     封存即归档，评分即计量。纸面、墨色、朱砂印、刻度尺。
+     ============================================================ */
+  :root {
+    --paper: #F3EFE3;
+    --paper-2: #ECE7D6;
+    --card: #F8F5EB;
+    --ink: #221D13;
+    --ink-2: #57503F;
+    --ink-3: #8D8470;
+    --hairline: #D5CEB9;
+    --hairline-dark: #B8AE94;
+    --seal: #AE3A20;            /* 朱砂 */
+    --seal-soft: rgba(174,58,32,.08);
+    --brass: #7A6234;           /* 黄铜注记 */
+    --olive: #4C5B3C;           /* 通过 · 墨绿 */
+    --amber: #8A6A1F;           /* 候中 · 赭 */
+    --serif: "Iowan Old Style", "Palatino", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  /* 纸面颗粒 */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+    opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  code, .mono { font-family: var(--mono); font-size: .92em; }
+  .serif { font-family: var(--serif); }
+
+  /* 套准角标 —— 印刷十字规线 */
+  .crop { position: fixed; width: 18px; height: 18px; z-index: 99; pointer-events: none; opacity: .55; }
+  .crop::before, .crop::after { content: ""; position: absolute; background: var(--ink-3); }
+  .crop::before { width: 18px; height: 1px; }
+  .crop::after { width: 1px; height: 18px; }
+  .crop.tl { top: 12px; left: 12px; }   .crop.tl::before { top: 0; }   .crop.tl::after { left: 0; }
+  .crop.tr { top: 12px; right: 12px; }  .crop.tr::before { top: 0; }   .crop.tr::after { right: 0; }
+  .crop.bl { bottom: 12px; left: 12px; }   .crop.bl::before { bottom: 0; } .crop.bl::after { left: 0; }
+  .crop.br { bottom: 12px; right: 12px; }  .crop.br::before { bottom: 0; } .crop.br::after { right: 0; }
+
+  /* ============ 刊头 ============ */
+  .masthead { border-bottom: 3px double var(--ink); background: var(--paper); }
+  .masthead-inner { max-width: 1180px; margin: 0 auto; padding: 22px 28px 16px; }
+  .masthead-top { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+  .brand-seal {
+    width: 44px; height: 44px; background: var(--seal); color: #F3EDE0;
+    display: grid; place-items: center; font-family: var(--serif);
+    font-size: 24px; font-weight: 700; border-radius: 4px;
+    box-shadow: inset 0 0 0 2px rgba(243,237,224,.35);
+    transform: rotate(-2deg);
+  }
+  .brand-name { font-family: var(--serif); font-size: 26px; font-weight: 700; letter-spacing: .02em; }
+  .brand-sub { font-family: var(--mono); font-size: 10px; letter-spacing: .28em; color: var(--ink-3); text-transform: uppercase; margin-top: 2px; }
+  .masthead-meta { margin-left: auto; text-align: right; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: .08em; line-height: 1.8; }
+  .masthead-meta b { color: var(--seal); font-weight: 600; }
+
+  .index-strip {
+    max-width: 1180px; margin: 0 auto; padding: 0 28px;
+    display: flex; align-items: center; gap: 2px; height: 44px;
+  }
+  .index-strip button {
+    border: 0; background: none; cursor: pointer; font-family: var(--mono);
+    font-size: 12px; letter-spacing: .06em; color: var(--ink-2);
+    padding: 10px 16px; border-bottom: 2px solid transparent; margin-bottom: -1.5px;
+    display: flex; gap: 8px; align-items: baseline;
+  }
+  .index-strip button .no { font-size: 10px; color: var(--ink-3); }
+  .index-strip button:hover { color: var(--seal); }
+  .index-strip button.active { color: var(--seal); border-bottom-color: var(--seal); font-weight: 600; }
+  .index-strip .grow { flex: 1; }
+  .index-strip .search {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-3);
+    border: 1px solid var(--hairline); background: var(--card);
+    padding: 5px 12px; border-radius: 2px; display: flex; gap: 8px; align-items: center;
+  }
+  .index-strip .search input { border: 0; outline: 0; background: none; font-family: var(--mono); font-size: 12px; width: 150px; color: var(--ink); }
+  .btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .04em; cursor: pointer;
+    border: 1px solid var(--ink); background: none; color: var(--ink);
+    padding: 7px 16px; border-radius: 2px;
+    box-shadow: 2px 2px 0 rgba(34,29,19,.18);
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 rgba(34,29,19,.22); }
+  .btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(34,29,19,.18); }
+  .btn.seal { background: var(--seal); border-color: var(--seal); color: #F6F1E4; }
+
+  /* 样张水印条 */
+  .specimen {
+    background: var(--ink); color: var(--paper); text-align: center;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .3em;
+    padding: 5px 12px; text-transform: uppercase;
+  }
+  .specimen b { color: #E0A58F; font-weight: 600; }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 40px 28px 80px; }
+  .view { display: none; }
+  .view.active { display: block; animation: rise .3s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
+
+  /* ============ 印章 ============ */
+  .stamp {
+    display: inline-grid; place-items: center;
+    border: 1.5px solid currentColor; border-radius: 3px;
+    font-family: var(--serif); font-weight: 700; font-size: 11px;
+    letter-spacing: .12em; padding: 3px 8px 2px;
+    transform: rotate(-3deg); white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .stamp.sealed   { color: var(--seal);  background: var(--seal-soft); }
+  .stamp.pending  { color: var(--amber); background: rgba(138,106,31,.07); transform: rotate(2deg); }
+  .stamp.draft    { color: var(--ink-3); border-style: dashed; transform: rotate(-1deg); }
+  .stamp.ok       { color: var(--olive); background: rgba(76,91,60,.07); }
+
+  .domain-mark {
+    font-family: var(--mono); font-size: 10px; font-weight: 600;
+    letter-spacing: .18em; color: var(--brass);
+    border-bottom: 1px solid var(--hairline-dark); padding-bottom: 2px;
+  }
+
+  /* ============ 探索页 ============ */
+  .frontispiece { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; padding: 28px 0 40px; border-bottom: 1px solid var(--hairline); }
+  @media (max-width: 900px) { .frontispiece { grid-template-columns: 1fr; } }
+  .frontispiece h1 { font-family: var(--serif); font-size: 42px; line-height: 1.25; letter-spacing: .01em; font-weight: 700; }
+  .frontispiece h1 em { font-style: normal; color: var(--seal); }
+  .frontispiece .lede { margin-top: 16px; color: var(--ink-2); font-size: 14.5px; max-width: 480px; }
+  .plate {
+    border: 1px solid var(--hairline-dark); background: var(--card);
+    padding: 18px 20px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+    position: relative;
+  }
+  .plate::after { content: "PLATE I — 馆藏统计"; position: absolute; bottom: -9px; left: 14px; background: var(--card); padding: 0 8px; font-size: 9.5px; letter-spacing: .2em; color: var(--ink-3); }
+  .plate .row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--hairline); }
+  .plate .row:last-child { border-bottom: 0; }
+  .plate .num { font-size: 16px; color: var(--ink); font-weight: 600; }
+  .plate .num.warn { color: var(--amber); font-size: 12px; }
+
+  .catalogue-rule { display: flex; align-items: center; gap: 14px; margin: 32px 0 20px; }
+  .catalogue-rule .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .3em; color: var(--ink-3); text-transform: uppercase; white-space: nowrap; }
+  .catalogue-rule .line { flex: 1; height: 1px; background: var(--hairline-dark); }
+  .drawer-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tab-chip {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em; cursor: pointer;
+    border: 1px solid var(--hairline-dark); border-bottom-width: 2px;
+    background: var(--paper-2); color: var(--ink-2); padding: 5px 12px; border-radius: 2px 2px 0 0;
+  }
+  .tab-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* 目录卡片 —— 卡片目录柜 */
+  .drawer { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 18px; }
+  .cat-card {
+    background: var(--card); border: 1px solid var(--hairline-dark);
+    padding: 18px 20px 14px; cursor: pointer; position: relative;
+    box-shadow: 0 1px 0 var(--hairline), 3px 4px 0 rgba(34,29,19,.06);
+    transition: transform .12s, box-shadow .12s;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .cat-card:hover { transform: translateY(-3px) rotate(-.3deg); box-shadow: 0 1px 0 var(--hairline), 5px 8px 0 rgba(34,29,19,.1); }
+  .cat-card::before { /* 卡片打孔 */ content: ""; position: absolute; top: 10px; left: 50%; margin-left: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); box-shadow: inset 1px 1px 2px rgba(34,29,19,.35); }
+  .cat-card .head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 8px; gap: 10px; }
+  .cat-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.35; }
+  .cat-card .callno { font-family: var(--mono); font-size: 10px; color: var(--ink-3); letter-spacing: .06em; }
+  .cat-card .desc { color: var(--ink-2); font-size: 12.5px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 8px 0; }
+  .cat-card .foot { display: flex; gap: 14px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: .04em; align-items: center; }
+  .cat-card .foot b { color: var(--ink); font-weight: 600; }
+
+  /* ============ 详情页：检定证书 ============ */
+  .crumb { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: .06em; margin-bottom: 20px; }
+  .crumb a { color: var(--seal); text-decoration: none; cursor: pointer; border-bottom: 1px dotted var(--seal); }
+
+  .certificate {
+    border: 1px solid var(--hairline-dark); background: var(--card);
+    padding: 2px; box-shadow: 4px 5px 0 rgba(34,29,19,.07);
+  }
+  .certificate-inner { border: 1px solid var(--hairline-dark); padding: 28px 32px; position: relative; }
+  .cert-seal { /* 大红章 */
+    position: absolute; top: 24px; right: 32px;
+    width: 92px; height: 92px; border: 2.5px solid var(--seal); border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    color: var(--seal); transform: rotate(8deg);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; line-height: 1.3;
+    background: radial-gradient(circle, var(--seal-soft) 0%, transparent 75%);
+    box-shadow: inset 0 0 0 1px rgba(174,58,32,.3);
+    opacity: .92; pointer-events: none;
+  }
+  .cert-seal small { font-family: var(--mono); font-size: 7.5px; letter-spacing: .25em; font-weight: 400; }
+  .cert-head { border-bottom: 3px double var(--ink); padding-bottom: 16px; margin-bottom: 20px; max-width: 75%; }
+  .cert-head .domain-mark { display: inline-block; margin-bottom: 10px; }
+  .cert-head h2 { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.3; }
+  .cert-head .sub { color: var(--ink-2); font-size: 13.5px; margin-top: 10px; max-width: 560px; }
+
+  .ledger {
+    display: flex; align-items: center; gap: 12px; margin: 18px 0 24px;
+    border: 1px solid var(--hairline-dark); background: var(--paper-2);
+    padding: 10px 16px; font-family: var(--mono); font-size: 12px;
+  }
+  .ledger .lbl { font-size: 10px; letter-spacing: .22em; color: var(--ink-3); }
+  .ledger code { color: var(--seal); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .ledger .note { font-size: 10px; color: var(--ink-3); }
+
+  .cert-body { display: grid; grid-template-columns: 1fr 280px; gap: 32px; }
+  @media (max-width: 900px) { .cert-body { grid-template-columns: 1fr; } .cert-seal { width: 72px; height: 72px; font-size: 12px; top: 16px; right: 16px; } }
+
+  .folio-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--ink); margin-bottom: 20px; }
+  .folio-tabs button {
+    border: 1px solid var(--hairline-dark); border-bottom: 0; background: var(--paper-2);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--ink-2);
+    padding: 8px 18px; cursor: pointer; margin-right: 4px; border-radius: 3px 3px 0 0;
+  }
+  .folio-tabs button.active { background: var(--card); color: var(--seal); font-weight: 700; border-color: var(--ink); position: relative; }
+  .folio-tabs button.active::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; background: var(--card); }
+
+  /* 记录表 —— 计量账簿 */
+  .ledger-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ledger-table th {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; text-align: left;
+    padding: 8px 10px; border-bottom: 1px solid var(--ink);
+  }
+  .ledger-table td { padding: 11px 10px; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
+  .ledger-table tr:hover td { background: rgba(174,58,32,.03); }
+  .reading { font-family: var(--mono); font-weight: 700; font-size: 15px; }
+  .reading.none { color: var(--ink-3); font-weight: 400; font-size: 11.5px; letter-spacing: .05em; }
+  .prov { font-family: var(--mono); font-size: 10px; color: var(--ink-3); letter-spacing: .04em; }
+
+  .aside-block { border: 1px solid var(--hairline-dark); background: var(--paper-2); padding: 16px 18px; margin-bottom: 16px; }
+  .aside-block h4 { font-family: var(--mono); font-size: 9.5px; letter-spacing: .25em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--hairline-dark); padding-bottom: 8px; margin-bottom: 4px; }
+  .aside-block .kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 12px; border-bottom: 1px dashed var(--hairline); }
+  .aside-block .kv:last-child { border-bottom: 0; }
+  .aside-block .kv .k { color: var(--ink-3); font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; }
+  .aside-block .kv .v { text-align: right; font-family: var(--mono); font-size: 11.5px; }
+
+  .empty-plate {
+    border: 1px dashed var(--hairline-dark); padding: 40px; text-align: center;
+    color: var(--ink-3); font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+    background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(34,29,19,.02) 10px 20px);
+  }
+  .empty-plate .t { font-family: var(--serif); font-size: 16px; color: var(--ink-2); letter-spacing: .1em; margin-bottom: 6px; }
+
+  /* ============ 榜单页：计量刻度 ============ */
+  .gauge-note {
+    border-left: 3px solid var(--brass); background: var(--paper-2);
+    padding: 12px 18px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 24px; max-width: 820px;
+  }
+  .gauge-note b { color: var(--seal); }
+
+  .scale-cell { display: flex; align-items: center; gap: 12px; }
+  .scale { /* 刻度尺 */
+    position: relative; width: 150px; height: 22px;
+    background:
+      repeating-linear-gradient(to right, var(--hairline-dark) 0 1px, transparent 1px 10px) bottom/100% 6px no-repeat,
+      repeating-linear-gradient(to right, var(--ink-3) 0 1px, transparent 1px 50px) bottom/100% 11px no-repeat;
+    border-bottom: 1px solid var(--ink-2);
+  }
+  .scale .band { position: absolute; bottom: 1px; height: 5px; background: rgba(174,58,32,.28); border-left: 1px solid var(--seal); border-right: 1px solid var(--seal); }
+  .scale .needle { position: absolute; bottom: 0; width: 2px; height: 16px; background: var(--seal); }
+
+  .overlap-flag { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: .04em; }
+
+  .colophon {
+    border-top: 3px double var(--ink); background: var(--paper-2);
+    padding: 26px 28px; text-align: center;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em; color: var(--ink-3); text-transform: uppercase;
+  }
+  .colophon b { color: var(--seal); }
+</style>
+</head>
+<body>
+
+<div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+
+<div class="specimen">SPECIMEN · 设计样张 — <b>全部为静态演示数据</b> · 不代表真实评测结果</div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <div class="brand" onclick="showView('explore')">
+        <div class="brand-seal">衡</div>
+        <div>
+          <div class="brand-name">OpenBenchHub</div>
+          <div class="brand-sub">The Bureau of Measures · 度量衡档案局</div>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        档案编号 <b>No. 0025-OBH</b><br>
+        检定规程 API v1 · 端口 <b>18080</b>
+      </div>
+    </div>
+  </div>
+  <nav class="index-strip">
+    <button class="active" id="nav-explore" onclick="showView('explore')"><span class="no">01</span>馆藏目录</button>
+    <button id="nav-suites" onclick="showView('leaderboard')"><span class="no">02</span>受控测试集 · 衡器榜</button>
+    <button><span class="no">03</span>专题合集</button>
+    <button><span class="no">04</span>器型目录</button>
+    <div class="grow"></div>
+    <div class="search">检索 <input placeholder="基准 / 标签 / 档号"></div>
+    <button class="btn">登录</button>
+    <button class="btn seal">立卷 · 新建基准</button>
+  </nav>
+</header>
+
+<!-- ==================== 01 馆藏目录 ==================== -->
+<main class="page view active" id="view-explore">
+  <section class="frontispiece">
+    <div>
+      <h1>凡所测量，<br>皆<em>封存</em>于案。</h1>
+      <p class="lede">固定版本、封存成果、来源分级。每一枚分数都注明它的评测方法与核实状态——未核实者不充数，无分者不填零。</p>
+    </div>
+    <div class="plate">
+      <div class="row"><span>已发布基准</span><span class="num">128</span></div>
+      <div class="row"><span>封存作品</span><span class="num">2,041</span></div>
+      <div class="row"><span>任务领域</span><span class="num">陆</span></div>
+      <div class="row"><span>代码执行队列</span><span class="num warn">◌ 等待执行节点</span></div>
+    </div>
+  </section>
+
+  <div class="catalogue-rule">
+    <span class="label">Catalogue · 分类检索</span><div class="line"></div>
+  </div>
+  <div class="drawer-filters">
+    <button class="tab-chip active">全部</button>
+    <button class="tab-chip">官方收录</button>
+    <button class="tab-chip">社区</button>
+    <button class="tab-chip">FRONTEND</button>
+    <button class="tab-chip">BACKEND</button>
+    <button class="tab-chip active" style="border-color:var(--seal);color:var(--seal)">ALGORITHM</button>
+    <button class="tab-chip">MATH</button>
+    <button class="tab-chip">WRITING</button>
+    <button class="tab-chip">RESEARCH</button>
+  </div>
+
+  <div class="drawer" id="drawer"></div>
+</main>
+
+<!-- ==================== 详情 · 检定证书 ==================== -->
+<main class="page view" id="view-detail">
+  <div class="crumb"><a onclick="showView('explore')">馆藏目录</a> / ALG-0147 · algo-bipartite-matching / 版本 3</div>
+
+  <div class="certificate">
+    <div class="certificate-inner">
+      <div class="cert-seal">已发布<small>PUBLISHED</small></div>
+
+      <div class="cert-head">
+        <span class="domain-mark">ALGORITHM · 算法部</span>
+        <h2>二分图最大匹配 · Hopcroft–Karp</h2>
+        <p class="sub">10⁵ 点、2×10⁵ 边规模内实现最大匹配。stdin/stdout 判题，仅统一 CRLF/LF，其余空白保留。固定语言档位：Python 3.12 / Node 22。</p>
+      </div>
+
+      <div class="ledger">
+        <span class="lbl">固定 URL</span>
+        <code>http://localhost:18080/b/algo-bipartite-matching/versions/3</code>
+        <button class="btn" style="padding:4px 12px;font-size:11px">摹写</button>
+        <span class="note">发布后定义冻结</span>
+      </div>
+
+      <div class="cert-body">
+        <div>
+          <div class="folio-tabs">
+            <button class="active" data-tab="subs" onclick="switchTab(this)">封存作品录 · 24</button>
+            <button data-tab="spec" onclick="switchTab(this)">检定规程</button>
+            <button data-tab="stats" onclick="switchTab(this)">盲评局</button>
+          </div>
+
+          <div class="tab-pane" id="pane-subs">
+            <table class="ledger-table">
+              <thead><tr><th>卷号</th><th>声明器型</th><th>来源</th><th>检定</th><th style="text-align:right">读数</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="mono">sub_9f2c…a1</td>
+                  <td>gpt-5-demo<div class="prov">SELF_REPORTED · 自行声明</div></td>
+                  <td><span class="stamp draft" style="font-size:10px">未独立核实</span></td>
+                  <td>HIDDEN_TESTS · 18/20</td>
+                  <td style="text-align:right"><span class="reading">90.0</span></td>
+                  <td><span class="stamp sealed">已封存</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">sub_41be…7d</td>
+                  <td>claude-demo-4<div class="prov">SELF_REPORTED · 自行声明</div></td>
+                  <td><span class="stamp draft" style="font-size:10px">未独立核实</span></td>
+                  <td>HIDDEN_TESTS · 17/20</td>
+                  <td style="text-align:right"><span class="reading">85.0</span></td>
+                  <td><span class="stamp sealed">已封存</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">sub_c807…3e</td>
+                  <td>human-expert<div class="prov">COMMUNITY_ONLY · 社区作品</div></td>
+                  <td><span class="stamp ok" style="font-size:10px">社区</span></td>
+                  <td>评审排队中</td>
+                  <td style="text-align:right"><span class="reading none">— 无可用读数</span></td>
+                  <td><span class="stamp pending">待评审</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">sub_55d0…92</td>
+                  <td>local-model-x<div class="prov">SELF_REPORTED</div></td>
+                  <td><span class="stamp draft" style="font-size:10px">未独立核实</span></td>
+                  <td>已入队</td>
+                  <td style="text-align:right"><span class="reading none">—</span></td>
+                  <td><span class="stamp pending">QUEUED · 等待执行节点</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="prov" style="margin-top:12px">※ 读数为 null 时记「—」，不以零充数。SELF_REPORTED 为上传者声明，非本局检定结论。</p>
+          </div>
+
+          <div class="tab-pane" id="pane-spec" style="display:none">
+            <div class="aside-block" style="background:var(--card)">
+              <h4>公开规程</h4>
+              <div class="kv"><span class="k">入口</span><span class="v">main.py / main.mjs</span></div>
+              <div class="kv"><span class="k">时限</span><span class="v">2 s</span></div>
+              <div class="kv"><span class="k">网络</span><span class="v">禁外网</span></div>
+              <div class="kv"><span class="k">依赖</span><span class="v">ZIP 源码 · 不安装依赖</span></div>
+              <p style="font-size:12px; color:var(--ink-2); margin-top:10px">隐藏测试的请求与期望内容属题库，不公开展示。</p>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="pane-stats" style="display:none">
+            <div class="empty-plate">
+              <div class="t">阙</div>
+              INSUFFICIENT_COMPARABLE_SUBMISSIONS —— 封存作品尚不足配对，不编造候选。
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="aside-block">
+            <h4>卷宗 · Version</h4>
+            <div class="kv"><span class="k">版本</span><span class="v">v3 · 当前发布</span></div>
+            <div class="kv"><span class="k">收录</span><span class="v">官方收录</span></div>
+            <div class="kv"><span class="k">授权</span><span class="v">CC BY 4.0</span></div>
+            <div class="kv"><span class="k">MANIFEST</span><span class="v">sha256:8c4e…f21a</span></div>
+            <div class="kv"><span class="k">发布</span><span class="v">2025-11-02</span></div>
+          </div>
+          <div class="aside-block">
+            <h4>器能 · Capabilities</h4>
+            <div class="kv"><span class="k">代码执行</span><span class="v" style="color:var(--amber)">◌ 等待执行节点</span></div>
+            <div class="kv"><span class="k">受控运行</span><span class="v">未配置供应商</span></div>
+            <div class="kv"><span class="k">辅助评语</span><span class="v">不可用</span></div>
+          </div>
+          <button class="btn seal" style="width:100%; margin-bottom:10px">呈交作品</button>
+          <button class="btn" style="width:100%">☆ 入藏</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== 02 衡器榜 ==================== -->
+<main class="page view" id="view-leaderboard">
+  <div class="crumb">受控测试集 / suite: algo-core-v1 / 衡器检定榜</div>
+  <h2 class="serif" style="font-size:30px; margin-bottom:8px">衡器榜 <span style="font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--ink-3); vertical-align:middle">SUITE · ALGO-CORE-V1</span></h2>
+  <p style="color:var(--ink-2); margin-bottom:20px; max-width:680px">按 器型 × 驾具（modelId + harnessId）分组检定。失败与缺测按公开政策计零；达到最低样本量后方可上榜。</p>
+
+  <div class="gauge-note">
+    95% 区间为 Hoeffding 区间（有界独立运行假设）。<b>区间重叠者，不视为显著优胜。</b>不跨测试集或驾具合成所谓「总分」。
+  </div>
+
+  <div class="certificate"><div class="certificate-inner" style="padding:8px 0">
+    <table class="ledger-table">
+      <thead><tr><th>序</th><th>器型</th><th>驾具</th><th>运行</th><th style="text-align:right">均读</th><th>95% 区间刻度</th><th>检定</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono" style="font-size:16px">壹</td>
+          <td><b class="serif" style="font-size:15px">gpt-5-demo</b><div class="prov">PLATFORM_CONTROLLED · 单次响应留回执</div></td>
+          <td class="mono" style="font-size:11px">SINGLE_RESPONSE<br>_NO_TOOLS_V1</td>
+          <td class="mono">12 / 12</td>
+          <td style="text-align:right"><span class="reading">78.4</span></td>
+          <td><div class="scale-cell"><div class="scale"><div class="band" style="left:52%;width:30%"></div><div class="needle" style="left:66%"></div></div><span class="mono" style="font-size:11px;color:var(--ink-2)">[71.2, 85.6]</span></div></td>
+          <td><span class="stamp sealed">有效</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size:16px">贰</td>
+          <td><b class="serif" style="font-size:15px">claude-demo-4</b><div class="prov">PLATFORM_CONTROLLED · 单次响应留回执</div></td>
+          <td class="mono" style="font-size:11px">SINGLE_RESPONSE<br>_NO_TOOLS_V1</td>
+          <td class="mono">12 / 12</td>
+          <td style="text-align:right"><span class="reading">76.9</span></td>
+          <td><div class="scale-cell"><div class="scale"><div class="band" style="left:48%;width:32%"></div><div class="needle" style="left:63%"></div></div><span class="mono" style="font-size:11px;color:var(--ink-2)">[69.0, 84.8]</span></div><div class="overlap-flag">▲ 与首位区间重叠</div></td>
+          <td><span class="stamp sealed">有效</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="color:var(--ink-3)">—</td>
+          <td><b class="serif" style="font-size:15px">local-model-x</b><div class="prov">SUITE_CANDIDATE · 候选，非正式名次</div></td>
+          <td class="mono" style="font-size:11px">SINGLE_RESPONSE<br>_NO_TOOLS_V1</td>
+          <td class="mono">3 / 12</td>
+          <td style="text-align:right"><span class="reading none">样本不足</span></td>
+          <td class="mono" style="font-size:11px; color:var(--ink-3)">minimumRuns = 8 后开榜</td>
+          <td><span class="stamp pending">候选</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div></div>
+</main>
+
+<footer class="colophon">
+  OpenBenchHub · 衡 — 设计样张 SPECIMEN · 概念：度量衡档案局 · <b>数据皆为静态演示</b>
+</footer>
+
+<script>
+  /* ===== 演示数据（FIXTURE，非真实 API 响应） ===== */
+  const FIXTURE = [
+    { callno:'ALG-0147', domain:'ALGORITHM · 算法部', title:'二分图最大匹配 · Hopcroft–Karp',
+      desc:'10⁵ 点规模最大匹配，stdin/stdout 判题，隐藏测试。', method:'HIDDEN_TESTS', ver:'v3',
+      stamp:'sealed', stampText:'已发布', subs:24, date:'2025-11-02' },
+    { callno:'MTH-0032', domain:'MATH · 算学部', title:'竞赛代数 · 精确有理数',
+      desc:'多题结构化作答，RATIONAL 只接受整数或整数分数，不执行表达式。', method:'MATH_STRUCTURED', ver:'v1',
+      stamp:'sealed', stampText:'已发布', subs:57, date:'2025-10-28' },
+    { callno:'FRE-0201', domain:'FRONTEND · 营造部', title:'响应式仪表盘复刻',
+      desc:'按设计稿实现静态站点，独立 origin 预览，社区盲评。', method:'HUMAN_PAIRWISE', ver:'v2',
+      stamp:'sealed', stampText:'已发布', subs:89, date:'2025-10-25' },
+    { callno:'BKE-0088', domain:'BACKEND · 机枢部', title:'限流网关 · HTTP 黑盒',
+      desc:'HTTP 用例判题，JSON 按结构比较，忽略键序。', method:'HTTP_TESTS', ver:'v1',
+      stamp:'pending', stampText:'审核中', subs:12, date:'2025-10-21' },
+    { callno:'WRT-0115', domain:'WRITING · 文牍部', title:'技术文档摘要 · 八百字',
+      desc:'量表评审，每 criterion 0–100 附证据；模型评语仅作辅助意见。', method:'HUMAN_RUBRIC', ver:'v4',
+      stamp:'sealed', stampText:'已发布', subs:143, date:'2025-10-18' },
+    { callno:'RES-0009', domain:'RESEARCH · 考据部', title:'固定材料引用核查',
+      desc:'FIXED_MATERIAL 分轨，来源必须出自基准固定资源。', method:'HUMAN_RUBRIC', ver:'v1',
+      stamp:'draft', stampText:'草稿', subs:0, date:'2025-10-15' },
+  ];
+
+  document.getElementById('drawer').innerHTML = FIXTURE.map(b => `
+    <article class="cat-card" onclick="showView('detail')">
+      <div class="head">
+        <div>
+          <div class="callno">档号 ${b.callno} · ${b.ver}</div>
+          <h3>${b.title}</h3>
+        </div>
+        <span class="stamp ${b.stamp}">${b.stampText}</span>
+      </div>
+      <span class="domain-mark">${b.domain}</span>
+      <div class="desc">${b.desc}</div>
+      <div class="foot">
+        <span>检定 <b>${b.method}</b></span>
+        <span>作品 <b>${b.subs}</b></span>
+        <span style="margin-left:auto">${b.date}</span>
+      </div>
+    </article>`).join('');
+
+  function showView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('.index-strip nav, .index-strip button').forEach(b => b.classList.remove('active'));
+    (name === 'leaderboard' ? document.getElementById('nav-suites') : document.getElementById('nav-explore')).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  function switchTab(btn) {
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['subs','spec','stats'].forEach(t => {
+      document.getElementById('pane-' + t).style.display = (btn.dataset.tab === t) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

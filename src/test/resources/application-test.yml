@@ -4,6 +4,15 @@ spring:
     username: ${TEST_DB_USER}
     password: ${TEST_DB_PASSWORD}
 app:
+  security:
+    auth-global-per-quarter-hour: 0
+    quotas:
+      enabled: false
+  registration:
+    global-per-hour: 100000
+    ip-per-day: 100000
+  releases:
+    enabled: false
   dispatcher:
     enabled: false
   preview-key: integration-test-only-preview-secret-32-characters

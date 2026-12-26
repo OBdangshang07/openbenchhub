@@ -1,0 +1,178 @@
+{
+  "completedAt": "2026-09-25T14:06:32.879484+00:00",
+  "state": "DEPLOYED_AND_VERIFIED",
+  "project": "G:\\projects\\openbenchhub",
+  "site": "https://openbenchhub.com",
+  "deployment": {
+    "release": "/opt/openbenchhub/releases/20260925T135113Z",
+    "previousRelease": "/opt/openbenchhub/releases/20260924T211635Z",
+    "backup": "/opt/openbenchhub/shared/runtime/backups/20260925T135527Z-0cd710",
+    "archiveSha256": "fb5e4ad54b5c7da04a0c855ea0dd4da53b03555921c6978820301ca643e46d36",
+    "verifiedFiles": 458,
+    "imageIds": {
+      "api": "sha256:654d64565e772aaf6d6a6ad4bd142e61a149718cef750e409afc1816328c84a3",
+      "frontend": "sha256:1480d37a9ab1ba6dd015f89362b859ef423ecccda411dfbe4dafc3f234047f07"
+    },
+    "health": "UP",
+    "immutableRecordsPreserved": 9,
+    "schemaVersion": "11"
+  },
+  "java": {
+    "tests": 97,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "javaRunNote": "Full 97 run followed by corrected Registry13 and PublicPage2 targeted reruns; not a later single all-green full run.",
+  "frontendUnitTests": 34,
+  "agentCliTests": 31,
+  "frontendBuild": "Local and final Linux production builds passed",
+  "npmVulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "mavenAdvisories": {
+    "provider": "OSV",
+    "packagesChecked": 139,
+    "findings": []
+  },
+  "localBrowserRoutes": {
+    "chromium": {
+      "routes": 63,
+      "dimensions": 378,
+      "pageErrors": [],
+      "overflowCount": 0
+    },
+    "webkit": {
+      "routes": 63,
+      "dimensions": 378,
+      "pageErrors": [],
+      "overflowCount": 0
+    }
+  },
+  "journeys": {
+    "chromium": {
+      "passed": 16,
+      "pageErrors": []
+    },
+    "webkit": {
+      "passed": 16,
+      "pageErrors": []
+    }
+  },
+  "publicBrowserChecks": {
+    "chromium": {
+      "groups": 5,
+      "dimensions": 18,
+      "pageErrors": [],
+      "serverErrors": []
+    },
+    "webkit": {
+      "groups": 5,
+      "dimensions": 18,
+      "pageErrors": [],
+      "serverErrors": []
+    }
+  },
+  "externalServices": {
+    "email": "NOT_CONFIGURED",
+    "offsite": "NOT_CONFIGURED",
+    "alerts": "NOT_CONFIGURED"
+  },
+  "productionOperations": {
+    "timersEnabled": [
+      "monitor",
+      "offsite",
+      "restore"
+    ],
+    "oldBackupTimerDisabled": true,
+    "initialV11Backup": "20260925T135647Z-2818f8",
+    "restoredMigrations": 11,
+    "assetDigestsVerified": 4,
+    "activeDatabaseModifiedByRestore": false,
+    "finalHealth": "UP"
+  },
+  "productionSyntheticWrites": false,
+  "realModelCalls": 0,
+  "evidenceDirectory": "G:\\projects\\openbenchhub\\.runtime\\comprehensive-polish-20260925",
+  "edgeJourneys": 6,
+  "resticFullAcceptance": {
+    "fullSqlAndAssetsEncryptedBackup": true,
+    "resticCheck": true,
+    "restoredDatabaseAndAssetDigests": true,
+    "externalStorageUsed": false
+  },
+  "desktopComparison": {
+    "passed": true,
+    "checks": [
+      {
+        "route": "home",
+        "width": 1280,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "home",
+        "width": 1440,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "explore",
+        "width": 1280,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "explore",
+        "width": 1440,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "benchmark",
+        "width": 1280,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "benchmark",
+        "width": 1440,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "rankings",
+        "width": 1280,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "rankings",
+        "width": 1440,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "suite",
+        "width": 1280,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "suite",
+        "width": 1440,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "model",
+        "width": 1280,
+        "unchangedThemeAndHeader": true
+      },
+      {
+        "route": "model",
+        "width": 1440,
+        "unchangedThemeAndHeader": true
+      }
+    ],
+    "pageErrors": [],
+    "fontResourceErrors": [],
+    "actualDesktopPointer": true,
+    "productionTouched": false
+  }
+}

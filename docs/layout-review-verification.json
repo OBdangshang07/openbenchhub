@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-09-14T19:11:30.6167008Z",
+  "pageViewportChecks": 84,
+  "desktopViewports": [
+    "1024x768",
+    "1280x960",
+    "1600x1200"
+  ],
+  "mobilePageViewport": "390x844",
+  "horizontalOverflowCount": 0,
+  "pageErrors": [],
+  "interaction": {
+    "passed": true,
+    "checks": [
+      {
+        "viewport": "320x720",
+        "cardRowsAligned": true,
+        "searchAndPrimaryActionWork": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": true
+      },
+      {
+        "viewport": "390x844",
+        "cardRowsAligned": true,
+        "searchAndPrimaryActionWork": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": true
+      },
+      {
+        "viewport": "1024x768",
+        "cardRowsAligned": true,
+        "searchAndPrimaryActionWork": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      },
+      {
+        "viewport": "1280x960",
+        "cardRowsAligned": true,
+        "searchAndPrimaryActionWork": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      },
+      {
+        "viewport": "1600x1200",
+        "cardRowsAligned": true,
+        "searchAndPrimaryActionWork": true,
+        "longTitleAvoidsSealAndOverflow": true,
+        "mobileTableCanScroll": false
+      }
+    ],
+    "pageErrors": [],
+    "themeSourceUnchanged": true,
+    "themeSha256": "c80d274de6f248e77064864ab090cde131fe35d40f748a7180ee6be8829f23bd",
+    "businessMutations": 0
+  },
+  "typecheckAndBuildPassed": true,
+  "businessDataModified": false,
+  "apiChanged": false,
+  "notes": "Local Chromium layout verification; not all administration mutations or browsers tested."
+}

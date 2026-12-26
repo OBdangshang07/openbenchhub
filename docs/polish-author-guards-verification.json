@@ -1,0 +1,17 @@
+{
+  "testedAt": "2026-09-24T11:25:17.355489+00:00",
+  "checks": [
+    "/new/benchmark: clean load navigates; dirty cancel preserves content; explicit discard works",
+    "/versions/6a5689e9-4d27-452e-8f0b-d62c4d929ec4/edit: clean load navigates; dirty cancel preserves content; explicit discard works",
+    "/versions/62658439-97b5-42a8-9824-717753b5a46f/submit: clean load navigates; dirty cancel preserves content; explicit discard works",
+    "Changing submission benchmark after discard clears answer and run declarations",
+    "Saved submission receipt/publication action does not carry into another benchmark",
+    "Private numeric answer clears when switching draft versions after discard",
+    "Late private answer from previous draft never replaces the current draft private view",
+    "In-flight private save locks all editing and dirty navigation; successful save leaves cleanly"
+  ],
+  "pageErrors": [],
+  "businessDatabaseModified": false,
+  "modelCalls": 0,
+  "ui": "http://localhost:5176"
+}

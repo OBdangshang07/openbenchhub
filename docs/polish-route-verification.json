@@ -1,0 +1,2749 @@
+{
+  "testedAt": "2026-09-24T11:10:41.178048+00:00",
+  "ui": "http://localhost:5176",
+  "api": "http://127.0.0.1:18082",
+  "routeCount": 50,
+  "checks": 228,
+  "records": [
+    {
+      "route": "agent-authorize",
+      "role": "author",
+      "path": "/agent/authorize",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 135
+    },
+    {
+      "route": "me-agents",
+      "role": "author",
+      "path": "/me/agents",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 128
+    },
+    {
+      "route": "new-suite",
+      "role": "author",
+      "path": "/new/suite",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 119
+    },
+    {
+      "route": "me-suites",
+      "role": "author",
+      "path": "/me/suites",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 765
+    },
+    {
+      "route": "admin-rankings",
+      "role": "admin",
+      "path": "/admin/rankings",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 444
+    },
+    {
+      "route": "admin-suite-reviews",
+      "role": "admin",
+      "path": "/admin/suite-reviews",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 487
+    },
+    {
+      "route": "me-versions",
+      "role": "author",
+      "path": "/me/versions",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 916
+    },
+    {
+      "route": "me-submissions",
+      "role": "author",
+      "path": "/me/submissions",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 2141
+    },
+    {
+      "route": "me-bookmarks",
+      "role": "author",
+      "path": "/me/bookmarks",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 45
+    },
+    {
+      "route": "me-collections",
+      "role": "author",
+      "path": "/me/collections",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 115
+    },
+    {
+      "route": "me-jobs",
+      "role": "author",
+      "path": "/me/jobs",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 320
+    },
+    {
+      "route": "me-review-assignments",
+      "role": "reviewer",
+      "path": "/me/review-assignments",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 142
+    },
+    {
+      "route": "me-controlled-runs",
+      "role": "author",
+      "path": "/me/controlled-runs",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 219
+    },
+    {
+      "route": "me-reports",
+      "role": "author",
+      "path": "/me/reports",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 210
+    },
+    {
+      "route": "new-benchmark",
+      "role": "author",
+      "path": "/new/benchmark",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 667
+    },
+    {
+      "route": "admin-reviews",
+      "role": "admin",
+      "path": "/admin/reviews",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 672
+    },
+    {
+      "route": "admin-collections",
+      "role": "admin",
+      "path": "/admin/collections",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 468
+    },
+    {
+      "route": "admin-reports",
+      "role": "admin",
+      "path": "/admin/reports",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 499
+    },
+    {
+      "route": "admin-users",
+      "role": "admin",
+      "path": "/admin/users",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 1728
+    },
+    {
+      "route": "admin-review-assignments",
+      "role": "admin",
+      "path": "/admin/review-assignments",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 2913
+    },
+    {
+      "route": "admin-models",
+      "role": "admin",
+      "path": "/admin/models",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 798
+    },
+    {
+      "route": "admin-harnesses",
+      "role": "admin",
+      "path": "/admin/harnesses",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 924
+    },
+    {
+      "route": "admin-suites",
+      "role": "admin",
+      "path": "/admin/suites",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 1262
+    },
+    {
+      "route": "admin-workers",
+      "role": "admin",
+      "path": "/admin/workers",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 853
+    },
+    {
+      "route": "admin-audit",
+      "role": "admin",
+      "path": "/admin/audit",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 3649
+    },
+    {
+      "route": "admin-controlled-runs",
+      "role": "admin",
+      "path": "/admin/controlled-runs",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 557
+    },
+    {
+      "route": "benchmark-version",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35/v/1.0.0",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 590
+    },
+    {
+      "route": "suite-edit",
+      "role": "author",
+      "path": "/suites/269faafa-51ec-42ac-a1da-5e0a704057ef/edit",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 183
+    },
+    {
+      "route": "pairs",
+      "role": "reviewer",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/pairs",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 428
+    },
+    {
+      "route": "compare",
+      "role": "anonymous",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/compare?ids=c1be5cac-3cc6-4a09-a78b-2e0a7068aac1,97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 315
+    },
+    {
+      "route": "version-edit",
+      "role": "author",
+      "path": "/versions/05518fca-ae55-4d60-9e4b-0806ecebb569/edit",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 644
+    },
+    {
+      "route": "version-submit",
+      "role": "author",
+      "path": "/versions/62658439-97b5-42a8-9824-717753b5a46f/submit",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 406
+    },
+    {
+      "route": "benchmark-detail",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 590
+    },
+    {
+      "route": "collection-detail",
+      "role": "anonymous",
+      "path": "/collections/40593266-3d6c-43ea-bf7d-af8652a9ae33",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 310
+    },
+    {
+      "route": "suite-detail",
+      "role": "anonymous",
+      "path": "/suites/fd554255-63f0-4d63-a6fe-8586d35f3f46",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 445
+    },
+    {
+      "route": "submission-detail",
+      "role": "anonymous",
+      "path": "/submissions/0930343a-e052-4c4d-bc22-e52193343ee6",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 911
+    },
+    {
+      "route": "home",
+      "role": "anonymous",
+      "path": "/",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 1282
+    },
+    {
+      "route": "explore",
+      "role": "anonymous",
+      "path": "/explore",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 3592
+    },
+    {
+      "route": "agent-guide",
+      "role": "anonymous",
+      "path": "/agent",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 715
+    },
+    {
+      "route": "collections",
+      "role": "anonymous",
+      "path": "/collections",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 209
+    },
+    {
+      "route": "models",
+      "role": "anonymous",
+      "path": "/models",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 386
+    },
+    {
+      "route": "harnesses",
+      "role": "anonymous",
+      "path": "/harnesses",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 377
+    },
+    {
+      "route": "rankings",
+      "role": "anonymous",
+      "path": "/rankings",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 196
+    },
+    {
+      "route": "suites",
+      "role": "anonymous",
+      "path": "/suites",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 590
+    },
+    {
+      "route": "login",
+      "role": "anonymous",
+      "path": "/login",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 39
+    },
+    {
+      "route": "register",
+      "role": "anonymous",
+      "path": "/register",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 124
+    },
+    {
+      "route": "me",
+      "role": "author",
+      "path": "/me",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 466
+    },
+    {
+      "route": "admin",
+      "role": "admin",
+      "path": "/admin",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 647
+    },
+    {
+      "route": "forbidden",
+      "role": "anonymous",
+      "path": "/403",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 6
+    },
+    {
+      "route": "not-found",
+      "role": "anonymous",
+      "path": "/synthetic-missing-page",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 13
+    },
+    {
+      "route": "submission-frontend",
+      "role": "anonymous",
+      "path": "/submissions/97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 817
+    },
+    {
+      "route": "submission-backend",
+      "role": "anonymous",
+      "path": "/submissions/9f84e2a9-0078-478f-b759-7e24030a8eda",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 822
+    },
+    {
+      "route": "submission-algorithm",
+      "role": "anonymous",
+      "path": "/submissions/4a682235-f3be-4a3a-8f28-b854e6a3154d",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 799
+    },
+    {
+      "route": "submission-writing",
+      "role": "anonymous",
+      "path": "/submissions/343859c1-3973-463b-8549-4091cab115d0",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 797
+    },
+    {
+      "route": "submission-research",
+      "role": "anonymous",
+      "path": "/submissions/12ddac49-4879-4275-bf3e-2c82596e25e3",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 1186
+    },
+    {
+      "route": "submission-proof",
+      "role": "anonymous",
+      "path": "/submissions/4398058a-5a0d-4b04-8e59-a7ff55034305",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 668
+    },
+    {
+      "route": "submission-structured",
+      "role": "anonymous",
+      "path": "/submissions/35a39414-1e35-4a86-a5db-c701bf21ce35",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyText": 904
+    },
+    {
+      "route": "agent-authorize",
+      "role": "author",
+      "path": "/agent/authorize",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 135
+    },
+    {
+      "route": "me-agents",
+      "role": "author",
+      "path": "/me/agents",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 128
+    },
+    {
+      "route": "new-suite",
+      "role": "author",
+      "path": "/new/suite",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 119
+    },
+    {
+      "route": "me-suites",
+      "role": "author",
+      "path": "/me/suites",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 765
+    },
+    {
+      "route": "admin-rankings",
+      "role": "admin",
+      "path": "/admin/rankings",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 444
+    },
+    {
+      "route": "admin-suite-reviews",
+      "role": "admin",
+      "path": "/admin/suite-reviews",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 487
+    },
+    {
+      "route": "me-versions",
+      "role": "author",
+      "path": "/me/versions",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 916
+    },
+    {
+      "route": "me-submissions",
+      "role": "author",
+      "path": "/me/submissions",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 2141
+    },
+    {
+      "route": "me-bookmarks",
+      "role": "author",
+      "path": "/me/bookmarks",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 45
+    },
+    {
+      "route": "me-collections",
+      "role": "author",
+      "path": "/me/collections",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 115
+    },
+    {
+      "route": "me-jobs",
+      "role": "author",
+      "path": "/me/jobs",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 320
+    },
+    {
+      "route": "me-review-assignments",
+      "role": "reviewer",
+      "path": "/me/review-assignments",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 142
+    },
+    {
+      "route": "me-controlled-runs",
+      "role": "author",
+      "path": "/me/controlled-runs",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 219
+    },
+    {
+      "route": "me-reports",
+      "role": "author",
+      "path": "/me/reports",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 210
+    },
+    {
+      "route": "new-benchmark",
+      "role": "author",
+      "path": "/new/benchmark",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 667
+    },
+    {
+      "route": "admin-reviews",
+      "role": "admin",
+      "path": "/admin/reviews",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 672
+    },
+    {
+      "route": "admin-collections",
+      "role": "admin",
+      "path": "/admin/collections",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 468
+    },
+    {
+      "route": "admin-reports",
+      "role": "admin",
+      "path": "/admin/reports",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 499
+    },
+    {
+      "route": "admin-users",
+      "role": "admin",
+      "path": "/admin/users",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 1728
+    },
+    {
+      "route": "admin-review-assignments",
+      "role": "admin",
+      "path": "/admin/review-assignments",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 2913
+    },
+    {
+      "route": "admin-models",
+      "role": "admin",
+      "path": "/admin/models",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 798
+    },
+    {
+      "route": "admin-harnesses",
+      "role": "admin",
+      "path": "/admin/harnesses",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 924
+    },
+    {
+      "route": "admin-suites",
+      "role": "admin",
+      "path": "/admin/suites",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 1262
+    },
+    {
+      "route": "admin-workers",
+      "role": "admin",
+      "path": "/admin/workers",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 853
+    },
+    {
+      "route": "admin-audit",
+      "role": "admin",
+      "path": "/admin/audit",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 3649
+    },
+    {
+      "route": "admin-controlled-runs",
+      "role": "admin",
+      "path": "/admin/controlled-runs",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 557
+    },
+    {
+      "route": "benchmark-version",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35/v/1.0.0",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 590
+    },
+    {
+      "route": "suite-edit",
+      "role": "author",
+      "path": "/suites/269faafa-51ec-42ac-a1da-5e0a704057ef/edit",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 183
+    },
+    {
+      "route": "pairs",
+      "role": "reviewer",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/pairs",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 428
+    },
+    {
+      "route": "compare",
+      "role": "anonymous",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/compare?ids=c1be5cac-3cc6-4a09-a78b-2e0a7068aac1,97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 315
+    },
+    {
+      "route": "version-edit",
+      "role": "author",
+      "path": "/versions/05518fca-ae55-4d60-9e4b-0806ecebb569/edit",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 644
+    },
+    {
+      "route": "version-submit",
+      "role": "author",
+      "path": "/versions/62658439-97b5-42a8-9824-717753b5a46f/submit",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 406
+    },
+    {
+      "route": "benchmark-detail",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 590
+    },
+    {
+      "route": "collection-detail",
+      "role": "anonymous",
+      "path": "/collections/40593266-3d6c-43ea-bf7d-af8652a9ae33",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 310
+    },
+    {
+      "route": "suite-detail",
+      "role": "anonymous",
+      "path": "/suites/fd554255-63f0-4d63-a6fe-8586d35f3f46",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 445
+    },
+    {
+      "route": "submission-detail",
+      "role": "anonymous",
+      "path": "/submissions/0930343a-e052-4c4d-bc22-e52193343ee6",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 911
+    },
+    {
+      "route": "home",
+      "role": "anonymous",
+      "path": "/",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 1282
+    },
+    {
+      "route": "explore",
+      "role": "anonymous",
+      "path": "/explore",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 3592
+    },
+    {
+      "route": "agent-guide",
+      "role": "anonymous",
+      "path": "/agent",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 715
+    },
+    {
+      "route": "collections",
+      "role": "anonymous",
+      "path": "/collections",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 209
+    },
+    {
+      "route": "models",
+      "role": "anonymous",
+      "path": "/models",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 386
+    },
+    {
+      "route": "harnesses",
+      "role": "anonymous",
+      "path": "/harnesses",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 377
+    },
+    {
+      "route": "rankings",
+      "role": "anonymous",
+      "path": "/rankings",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 196
+    },
+    {
+      "route": "suites",
+      "role": "anonymous",
+      "path": "/suites",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 590
+    },
+    {
+      "route": "login",
+      "role": "anonymous",
+      "path": "/login",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 39
+    },
+    {
+      "route": "register",
+      "role": "anonymous",
+      "path": "/register",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 124
+    },
+    {
+      "route": "me",
+      "role": "author",
+      "path": "/me",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 466
+    },
+    {
+      "route": "admin",
+      "role": "admin",
+      "path": "/admin",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 647
+    },
+    {
+      "route": "forbidden",
+      "role": "anonymous",
+      "path": "/403",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 6
+    },
+    {
+      "route": "not-found",
+      "role": "anonymous",
+      "path": "/synthetic-missing-page",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 13
+    },
+    {
+      "route": "submission-frontend",
+      "role": "anonymous",
+      "path": "/submissions/97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 817
+    },
+    {
+      "route": "submission-backend",
+      "role": "anonymous",
+      "path": "/submissions/9f84e2a9-0078-478f-b759-7e24030a8eda",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 822
+    },
+    {
+      "route": "submission-algorithm",
+      "role": "anonymous",
+      "path": "/submissions/4a682235-f3be-4a3a-8f28-b854e6a3154d",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 799
+    },
+    {
+      "route": "submission-writing",
+      "role": "anonymous",
+      "path": "/submissions/343859c1-3973-463b-8549-4091cab115d0",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 797
+    },
+    {
+      "route": "submission-research",
+      "role": "anonymous",
+      "path": "/submissions/12ddac49-4879-4275-bf3e-2c82596e25e3",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 1186
+    },
+    {
+      "route": "submission-proof",
+      "role": "anonymous",
+      "path": "/submissions/4398058a-5a0d-4b04-8e59-a7ff55034305",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 668
+    },
+    {
+      "route": "submission-structured",
+      "role": "anonymous",
+      "path": "/submissions/35a39414-1e35-4a86-a5db-c701bf21ce35",
+      "viewport": [
+        1280,
+        960
+      ],
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyText": 904
+    },
+    {
+      "route": "agent-authorize",
+      "role": "author",
+      "path": "/agent/authorize",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 135
+    },
+    {
+      "route": "me-agents",
+      "role": "author",
+      "path": "/me/agents",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 128
+    },
+    {
+      "route": "new-suite",
+      "role": "author",
+      "path": "/new/suite",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 119
+    },
+    {
+      "route": "me-suites",
+      "role": "author",
+      "path": "/me/suites",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 765
+    },
+    {
+      "route": "admin-rankings",
+      "role": "admin",
+      "path": "/admin/rankings",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 444
+    },
+    {
+      "route": "admin-suite-reviews",
+      "role": "admin",
+      "path": "/admin/suite-reviews",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 487
+    },
+    {
+      "route": "me-versions",
+      "role": "author",
+      "path": "/me/versions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 916
+    },
+    {
+      "route": "me-submissions",
+      "role": "author",
+      "path": "/me/submissions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 2141
+    },
+    {
+      "route": "me-bookmarks",
+      "role": "author",
+      "path": "/me/bookmarks",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 45
+    },
+    {
+      "route": "me-collections",
+      "role": "author",
+      "path": "/me/collections",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 115
+    },
+    {
+      "route": "me-jobs",
+      "role": "author",
+      "path": "/me/jobs",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 320
+    },
+    {
+      "route": "me-review-assignments",
+      "role": "reviewer",
+      "path": "/me/review-assignments",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 142
+    },
+    {
+      "route": "me-controlled-runs",
+      "role": "author",
+      "path": "/me/controlled-runs",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 219
+    },
+    {
+      "route": "me-reports",
+      "role": "author",
+      "path": "/me/reports",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 210
+    },
+    {
+      "route": "new-benchmark",
+      "role": "author",
+      "path": "/new/benchmark",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 667
+    },
+    {
+      "route": "admin-reviews",
+      "role": "admin",
+      "path": "/admin/reviews",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 672
+    },
+    {
+      "route": "admin-collections",
+      "role": "admin",
+      "path": "/admin/collections",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 468
+    },
+    {
+      "route": "admin-reports",
+      "role": "admin",
+      "path": "/admin/reports",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 499
+    },
+    {
+      "route": "admin-users",
+      "role": "admin",
+      "path": "/admin/users",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 1728
+    },
+    {
+      "route": "admin-review-assignments",
+      "role": "admin",
+      "path": "/admin/review-assignments",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 2913
+    },
+    {
+      "route": "admin-models",
+      "role": "admin",
+      "path": "/admin/models",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 798
+    },
+    {
+      "route": "admin-harnesses",
+      "role": "admin",
+      "path": "/admin/harnesses",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 924
+    },
+    {
+      "route": "admin-suites",
+      "role": "admin",
+      "path": "/admin/suites",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 1262
+    },
+    {
+      "route": "admin-workers",
+      "role": "admin",
+      "path": "/admin/workers",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 853
+    },
+    {
+      "route": "admin-audit",
+      "role": "admin",
+      "path": "/admin/audit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 3649
+    },
+    {
+      "route": "admin-controlled-runs",
+      "role": "admin",
+      "path": "/admin/controlled-runs",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 557
+    },
+    {
+      "route": "benchmark-version",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35/v/1.0.0",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 590
+    },
+    {
+      "route": "suite-edit",
+      "role": "author",
+      "path": "/suites/269faafa-51ec-42ac-a1da-5e0a704057ef/edit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 183
+    },
+    {
+      "route": "pairs",
+      "role": "reviewer",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/pairs",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 428
+    },
+    {
+      "route": "compare",
+      "role": "anonymous",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/compare?ids=c1be5cac-3cc6-4a09-a78b-2e0a7068aac1,97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 315
+    },
+    {
+      "route": "version-edit",
+      "role": "author",
+      "path": "/versions/05518fca-ae55-4d60-9e4b-0806ecebb569/edit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 644
+    },
+    {
+      "route": "version-submit",
+      "role": "author",
+      "path": "/versions/62658439-97b5-42a8-9824-717753b5a46f/submit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 406
+    },
+    {
+      "route": "benchmark-detail",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 590
+    },
+    {
+      "route": "collection-detail",
+      "role": "anonymous",
+      "path": "/collections/40593266-3d6c-43ea-bf7d-af8652a9ae33",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 310
+    },
+    {
+      "route": "suite-detail",
+      "role": "anonymous",
+      "path": "/suites/fd554255-63f0-4d63-a6fe-8586d35f3f46",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 445
+    },
+    {
+      "route": "submission-detail",
+      "role": "anonymous",
+      "path": "/submissions/0930343a-e052-4c4d-bc22-e52193343ee6",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 911
+    },
+    {
+      "route": "home",
+      "role": "anonymous",
+      "path": "/",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 1282
+    },
+    {
+      "route": "explore",
+      "role": "anonymous",
+      "path": "/explore",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 3592
+    },
+    {
+      "route": "agent-guide",
+      "role": "anonymous",
+      "path": "/agent",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 715
+    },
+    {
+      "route": "collections",
+      "role": "anonymous",
+      "path": "/collections",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 209
+    },
+    {
+      "route": "models",
+      "role": "anonymous",
+      "path": "/models",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 386
+    },
+    {
+      "route": "harnesses",
+      "role": "anonymous",
+      "path": "/harnesses",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 377
+    },
+    {
+      "route": "rankings",
+      "role": "anonymous",
+      "path": "/rankings",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 196
+    },
+    {
+      "route": "suites",
+      "role": "anonymous",
+      "path": "/suites",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 590
+    },
+    {
+      "route": "login",
+      "role": "anonymous",
+      "path": "/login",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 39
+    },
+    {
+      "route": "register",
+      "role": "anonymous",
+      "path": "/register",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 124
+    },
+    {
+      "route": "me",
+      "role": "author",
+      "path": "/me",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 466
+    },
+    {
+      "route": "admin",
+      "role": "admin",
+      "path": "/admin",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 647
+    },
+    {
+      "route": "forbidden",
+      "role": "anonymous",
+      "path": "/403",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 6
+    },
+    {
+      "route": "not-found",
+      "role": "anonymous",
+      "path": "/synthetic-missing-page",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 13
+    },
+    {
+      "route": "submission-frontend",
+      "role": "anonymous",
+      "path": "/submissions/97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 817
+    },
+    {
+      "route": "submission-backend",
+      "role": "anonymous",
+      "path": "/submissions/9f84e2a9-0078-478f-b759-7e24030a8eda",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 822
+    },
+    {
+      "route": "submission-algorithm",
+      "role": "anonymous",
+      "path": "/submissions/4a682235-f3be-4a3a-8f28-b854e6a3154d",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 799
+    },
+    {
+      "route": "submission-writing",
+      "role": "anonymous",
+      "path": "/submissions/343859c1-3973-463b-8549-4091cab115d0",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 797
+    },
+    {
+      "route": "submission-research",
+      "role": "anonymous",
+      "path": "/submissions/12ddac49-4879-4275-bf3e-2c82596e25e3",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 1186
+    },
+    {
+      "route": "submission-proof",
+      "role": "anonymous",
+      "path": "/submissions/4398058a-5a0d-4b04-8e59-a7ff55034305",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 668
+    },
+    {
+      "route": "submission-structured",
+      "role": "anonymous",
+      "path": "/submissions/35a39414-1e35-4a86-a5db-c701bf21ce35",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyText": 904
+    },
+    {
+      "route": "agent-authorize",
+      "role": "author",
+      "path": "/agent/authorize",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 135
+    },
+    {
+      "route": "me-agents",
+      "role": "author",
+      "path": "/me/agents",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 128
+    },
+    {
+      "route": "new-suite",
+      "role": "author",
+      "path": "/new/suite",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 119
+    },
+    {
+      "route": "me-suites",
+      "role": "author",
+      "path": "/me/suites",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 765
+    },
+    {
+      "route": "admin-rankings",
+      "role": "admin",
+      "path": "/admin/rankings",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 444
+    },
+    {
+      "route": "admin-suite-reviews",
+      "role": "admin",
+      "path": "/admin/suite-reviews",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 487
+    },
+    {
+      "route": "me-versions",
+      "role": "author",
+      "path": "/me/versions",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 916
+    },
+    {
+      "route": "me-submissions",
+      "role": "author",
+      "path": "/me/submissions",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 2141
+    },
+    {
+      "route": "me-bookmarks",
+      "role": "author",
+      "path": "/me/bookmarks",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 45
+    },
+    {
+      "route": "me-collections",
+      "role": "author",
+      "path": "/me/collections",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 115
+    },
+    {
+      "route": "me-jobs",
+      "role": "author",
+      "path": "/me/jobs",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 320
+    },
+    {
+      "route": "me-review-assignments",
+      "role": "reviewer",
+      "path": "/me/review-assignments",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 142
+    },
+    {
+      "route": "me-controlled-runs",
+      "role": "author",
+      "path": "/me/controlled-runs",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 219
+    },
+    {
+      "route": "me-reports",
+      "role": "author",
+      "path": "/me/reports",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 210
+    },
+    {
+      "route": "new-benchmark",
+      "role": "author",
+      "path": "/new/benchmark",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 667
+    },
+    {
+      "route": "admin-reviews",
+      "role": "admin",
+      "path": "/admin/reviews",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 672
+    },
+    {
+      "route": "admin-collections",
+      "role": "admin",
+      "path": "/admin/collections",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 468
+    },
+    {
+      "route": "admin-reports",
+      "role": "admin",
+      "path": "/admin/reports",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 499
+    },
+    {
+      "route": "admin-users",
+      "role": "admin",
+      "path": "/admin/users",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 1728
+    },
+    {
+      "route": "admin-review-assignments",
+      "role": "admin",
+      "path": "/admin/review-assignments",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 2913
+    },
+    {
+      "route": "admin-models",
+      "role": "admin",
+      "path": "/admin/models",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 798
+    },
+    {
+      "route": "admin-harnesses",
+      "role": "admin",
+      "path": "/admin/harnesses",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 924
+    },
+    {
+      "route": "admin-suites",
+      "role": "admin",
+      "path": "/admin/suites",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 1262
+    },
+    {
+      "route": "admin-workers",
+      "role": "admin",
+      "path": "/admin/workers",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 853
+    },
+    {
+      "route": "admin-audit",
+      "role": "admin",
+      "path": "/admin/audit",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 3649
+    },
+    {
+      "route": "admin-controlled-runs",
+      "role": "admin",
+      "path": "/admin/controlled-runs",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 557
+    },
+    {
+      "route": "benchmark-version",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35/v/1.0.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 590
+    },
+    {
+      "route": "suite-edit",
+      "role": "author",
+      "path": "/suites/269faafa-51ec-42ac-a1da-5e0a704057ef/edit",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 183
+    },
+    {
+      "route": "pairs",
+      "role": "reviewer",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/pairs",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 428
+    },
+    {
+      "route": "compare",
+      "role": "anonymous",
+      "path": "/versions/2924a761-5f8b-464f-9706-5c9bca3593b5/compare?ids=c1be5cac-3cc6-4a09-a78b-2e0a7068aac1,97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 315
+    },
+    {
+      "route": "version-edit",
+      "role": "author",
+      "path": "/versions/05518fca-ae55-4d60-9e4b-0806ecebb569/edit",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 644
+    },
+    {
+      "route": "version-submit",
+      "role": "author",
+      "path": "/versions/62658439-97b5-42a8-9824-717753b5a46f/submit",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 406
+    },
+    {
+      "route": "benchmark-detail",
+      "role": "anonymous",
+      "path": "/b/ui-math-26caf63c35",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 590
+    },
+    {
+      "route": "collection-detail",
+      "role": "anonymous",
+      "path": "/collections/40593266-3d6c-43ea-bf7d-af8652a9ae33",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 310
+    },
+    {
+      "route": "suite-detail",
+      "role": "anonymous",
+      "path": "/suites/fd554255-63f0-4d63-a6fe-8586d35f3f46",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 445
+    },
+    {
+      "route": "submission-detail",
+      "role": "anonymous",
+      "path": "/submissions/0930343a-e052-4c4d-bc22-e52193343ee6",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 911
+    },
+    {
+      "route": "home",
+      "role": "anonymous",
+      "path": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 1434
+    },
+    {
+      "route": "explore",
+      "role": "anonymous",
+      "path": "/explore",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 3592
+    },
+    {
+      "route": "agent-guide",
+      "role": "anonymous",
+      "path": "/agent",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 715
+    },
+    {
+      "route": "collections",
+      "role": "anonymous",
+      "path": "/collections",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 209
+    },
+    {
+      "route": "models",
+      "role": "anonymous",
+      "path": "/models",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 386
+    },
+    {
+      "route": "harnesses",
+      "role": "anonymous",
+      "path": "/harnesses",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 377
+    },
+    {
+      "route": "rankings",
+      "role": "anonymous",
+      "path": "/rankings",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 196
+    },
+    {
+      "route": "suites",
+      "role": "anonymous",
+      "path": "/suites",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 590
+    },
+    {
+      "route": "login",
+      "role": "anonymous",
+      "path": "/login",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 39
+    },
+    {
+      "route": "register",
+      "role": "anonymous",
+      "path": "/register",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 124
+    },
+    {
+      "route": "me",
+      "role": "author",
+      "path": "/me",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 466
+    },
+    {
+      "route": "admin",
+      "role": "admin",
+      "path": "/admin",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 647
+    },
+    {
+      "route": "forbidden",
+      "role": "anonymous",
+      "path": "/403",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 6
+    },
+    {
+      "route": "not-found",
+      "role": "anonymous",
+      "path": "/synthetic-missing-page",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 13
+    },
+    {
+      "route": "submission-frontend",
+      "role": "anonymous",
+      "path": "/submissions/97c8a54d-f321-4e63-a072-25c871ed2ecc",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 817
+    },
+    {
+      "route": "submission-backend",
+      "role": "anonymous",
+      "path": "/submissions/9f84e2a9-0078-478f-b759-7e24030a8eda",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 822
+    },
+    {
+      "route": "submission-algorithm",
+      "role": "anonymous",
+      "path": "/submissions/4a682235-f3be-4a3a-8f28-b854e6a3154d",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 799
+    },
+    {
+      "route": "submission-writing",
+      "role": "anonymous",
+      "path": "/submissions/343859c1-3973-463b-8549-4091cab115d0",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 797
+    },
+    {
+      "route": "submission-research",
+      "role": "anonymous",
+      "path": "/submissions/12ddac49-4879-4275-bf3e-2c82596e25e3",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 1186
+    },
+    {
+      "route": "submission-proof",
+      "role": "anonymous",
+      "path": "/submissions/4398058a-5a0d-4b04-8e59-a7ff55034305",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 668
+    },
+    {
+      "route": "submission-structured",
+      "role": "anonymous",
+      "path": "/submissions/35a39414-1e35-4a86-a5db-c701bf21ce35",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyText": 904
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "businessDatabaseModified": false,
+  "modelCalls": 0
+}

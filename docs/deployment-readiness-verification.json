@@ -1,0 +1,222 @@
+{
+  "recordedAt": "2026-09-24T14:21:13.584774+00:00",
+  "status": "LOCAL_PRODUCTION_REHEARSAL_PASSED_SERVER_DEPLOYMENT_PENDING",
+  "project": "G:/projects/openbenchhub",
+  "serverDeployed": false,
+  "realModelCalls": 0,
+  "frontendThemeChanged": false,
+  "javaBusinessLogicChangedThisRound": false,
+  "builds": {
+    "api": "SOURCE_COMPILED_WITH_TRUSTED_DEPENDENCY_CACHE",
+    "defaultDockerfileWithExistingCache": "PASSED",
+    "coldNetworkOnlyBuild": "NOT_COMPLETED",
+    "frontend": "LINUX_TYPECHECK_AND_STATIC_BUILD_PASSED",
+    "runtimeImages": {
+      "api": "sha256:647b092b69b880c0ab13afa3d36a5a12e32547333557d92732c33c14b984f950",
+      "frontend": "sha256:d7d7c759841834ed797630cf4115e9eb952f7f01497e5cd1630f59a48e5e4edd"
+    }
+  },
+  "previousFeatureRound": {
+    "evidence": "account-model-verification.json",
+    "backend": {
+      "fullMySqlTests": 69,
+      "finalTargetedMySqlRegressionTests": 24,
+      "failures": 0,
+      "skipped": 0,
+      "evidence": [
+        ".runtime/model-profile-20260924/java-delivery.log",
+        ".runtime/model-profile-20260924/java-alias-search.log"
+      ]
+    }
+  },
+  "unitTestsThisRound": {
+    "cli": 25,
+    "worker": 7,
+    "failed": 0
+  },
+  "productionSmoke": {
+    "passed": true,
+    "synthetic": true,
+    "realModelCalls": 0,
+    "project": "obh-deploy-audit",
+    "checks": [
+      "Built SPA supports deep-link refresh without the Vite development server",
+      "Public ingress rejects internal/actuator routes and missing static assets do not return the SPA",
+      "Worker and paid-provider features are visibly disabled until configured",
+      "Registration with six-character password and Chinese display-name update work through the production proxy",
+      "Fixed benchmark HTML/Markdown/manifest/result template and Agent CLI downloads route to the backend",
+      "Separate preview origin rejects drafts and preserves both sandbox and frame-ancestor CSP headers",
+      "Two real client IPs get separate rate-limit counters; spoofed X-Forwarded-For and proxy IP are not trusted as client identities",
+      "Real Chromium renders the built leaderboard, benchmark deep link and sandboxed published artifact iframe"
+    ],
+    "browserErrors": [],
+    "tls": "Configuration validated; public certificate issuance deferred to actual DNS/server",
+    "runtimeImages": {
+      "api": "sha256:647b092b69b880c0ab13afa3d36a5a12e32547333557d92732c33c14b984f950",
+      "frontend": "sha256:d7d7c759841834ed797630cf4115e9eb952f7f01497e5cd1630f59a48e5e4edd"
+    }
+  },
+  "runtimeInspection": {
+    "passed": true,
+    "containers": {
+      "mysql": {
+        "running": true,
+        "publishedPorts": {},
+        "image": "sha256:85b9bf2e29cf836ecb8c2a15a935d4ba0c606631dff1dd79531a11983c638f2a"
+      },
+      "api": {
+        "running": true,
+        "publishedPorts": {},
+        "image": "sha256:647b092b69b880c0ab13afa3d36a5a12e32547333557d92732c33c14b984f950",
+        "user": "10001:10001"
+      },
+      "frontend": {
+        "running": true,
+        "publishedPorts": {},
+        "image": "sha256:d7d7c759841834ed797630cf4115e9eb952f7f01497e5cd1630f59a48e5e4edd",
+        "staticOnly": true
+      },
+      "preview": {
+        "running": true,
+        "publishedPorts": {},
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      },
+      "edge": {
+        "running": true,
+        "publishedPorts": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "18084"
+            }
+          ],
+          "8081/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "18085"
+            }
+          ]
+        },
+        "image": "sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b"
+      }
+    }
+  },
+  "productionPreflight": {
+    "validConfigPassed": true,
+    "rejectedCases": [
+      "same origin",
+      "weak secret",
+      "BCrypt overflow",
+      "example host",
+      "literal IP",
+      "broad proxy trust",
+      "edge outside subnet",
+      "dynamic IP collision",
+      "dynamic outside subnet",
+      "mixed IPv6",
+      "scheme",
+      "missing email"
+    ],
+    "composeValidationPassed": true,
+    "publicDNSOrTLSChecked": false
+  },
+  "backups": {
+    "business": {
+      "restored": true,
+      "assetDigestsVerified": 3,
+      "successfulMigrations": 8,
+      "activeDatabaseModified": false,
+      "testedAt": "2026-09-24T13:42:06.920083+00:00"
+    },
+    "businessBackupDirectory": ".runtime/backups/20260924T134146Z-e1b065",
+    "productionFlagsRehearsal": {
+      "restored": true,
+      "assetDigestsVerified": 2,
+      "successfulMigrations": 8,
+      "activeDatabaseModified": false,
+      "testedAt": "2026-09-24T14:18:17.313275+00:00",
+      "backupDirectory": ".runtime\\backups\\20260924T141758Z-3bd105",
+      "explicitProductionFlagsPassed": true
+    }
+  },
+  "businessPreserved": {
+    "fingerprintsUnchanged": true,
+    "counts": {
+      "user_accounts": 11,
+      "assets": 3,
+      "benchmarks": 9,
+      "benchmark_versions": 11,
+      "submissions": 9,
+      "evaluations": 5,
+      "benchmark_suites": 0,
+      "ranking_snapshots": 0
+    },
+    "api18080Health": "UP"
+  },
+  "dependencyAudit": {
+    "productionNpm": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "allNpm": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "total": 2
+    },
+    "remaining": [
+      {
+        "name": "esbuild",
+        "severity": "moderate"
+      },
+      {
+        "name": "vite",
+        "severity": "high"
+      }
+    ],
+    "productionRuntimeHasVite": false,
+    "completeJvmAndContainerScanPerformed": false
+  },
+  "fixedIssues": [
+    "Missing production static frontend/edge packaging",
+    "Protocol Markdown/JSON routes incorrectly returned SPA HTML",
+    "Dynamic addresses collided with fixed trusted edge IP",
+    "Source build dependency cache setup",
+    "Docker Desktop esbuild ETXTBSY installation",
+    "Maintenance commands did not select production Compose",
+    "Git-only archive would omit current untracked implementation"
+  ],
+  "pending": [
+    "Server SSH, Linux/architecture/resources and network inventory",
+    "Main/preview DNS and public TLS issuance/renewal",
+    "Production secrets and local-data migration decision",
+    "Scheduled and off-host backups, restore on target and monitoring",
+    "Public end-to-end and capacity acceptance",
+    "Separate runsc worker acceptance before enabling code execution",
+    "Approved provider budget and live acceptance before enabling controlled model calls"
+  ],
+  "naming": {
+    "recommended": "OpenBenchHub",
+    "renamed": false,
+    "domainAvailabilityChecked": false
+  },
+  "changedDeploymentFileDigests": {
+    "Dockerfile": "eec6c15d19ed9ca3f713fbce2bbdcd9cdf1bd81a6549500d1558e032e955224c",
+    "Dockerfile.frontend": "9575fb1807bd545490fd9b203324bbc12f489795f383bec21afbc2d25aacbb1e",
+    "compose.production.yml": "abf095970628299c91cdf97d74d6dc426f034bff1e6f734ee20ad3e7618ab2de",
+    "infra/Caddyfile": "1034e302a02c482d55d116dbfcf62d54c4d6ad128544c9df9d561df064824ab7",
+    "infra/frontend.conf": "b365c7f5111652e6b630f96a8755108043320823eec2912f52bf02a8ce52f897",
+    ".env.production.example": "ad6e4192a8805716a1fbaf9e950520e017c5222c42052344b54400ba821d5c9f",
+    "scripts/production_check.py": "9c04edba20508fcec488bd319f3c826b22d677bb5d691bc6b1f83fd86703733f",
+    "scripts/maintenance.py": "b81147f61b416339cfe2d86797950b108587e771ce75f7de2ce27f31baa3e415",
+    "scripts/deployment_smoke.py": "f56140e5106e11ec53013f6d2b0c401ad95cd17e14fa5172adc5937d91288dbd",
+    "scripts/package_release.py": "41d67a35d6fde31d3427eee1d05510ad8468ee54a8d909abc6a0a089a01d4d3c"
+  },
+  "logsDirectory": ".runtime/deploy-audit-20260924"
+}

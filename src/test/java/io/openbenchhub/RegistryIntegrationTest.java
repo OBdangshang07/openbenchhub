@@ -217,17 +217,73 @@ class RegistryIntegrationTest {
         assertThat(call(get(url), null, null).status).isEqualTo(404);
         var preview = call(get(url).header("X-Preview-Key", "integration-test-only-preview-secret-32-characters"), null, null);
         assertThat(preview.status).as(preview.response.text).isEqualTo(200);
-        assertThat(preview.response.headers.get("content-security-policy")).contains("sandbox allow-scripts", "connect-src 'none'").doesNotContain("allow-same-origin");
+        assertThat(preview.response.headers.get("content-security-policy")).contains("sandbox allow-scripts", "worker-src blob:", "https://cdnjs.cloudflare.com", "/submissions/"+id+"/site/")
+            .doesNotContain("allow-same-origin", "'unsafe-eval'", "connect-src *", "worker-src 'self'");
         call(post("/api/v1/admin/submissions/" + id + "/hide"), admin, Map.of("note", "Hide preview fixture"));
         assertThat(call(get(url).header("X-Preview-Key", "integration-test-only-preview-secret-32-characters"), null, null).status).isEqualTo(404);
     }
 
-    @Test void blindVotesHideMetadataPreventDuplicatesAndExcludeAuthorVotes() throws Exception {
+    @Test void originalProjectArchiveKeepsBytesAndFindsUnicodeEntryWithoutServingPrivateFiles() throws Exception {
+        var author=user(false);var admin=user(true);
+        var data=zip(Map.of("维港 原产出/index.html","<script src='场景.js'></script>".getBytes(StandardCharsets.UTF_8),
+            "维港 原产出/场景.js","window.fixture=true".getBytes(StandardCharsets.UTF_8),
+            "维港 原产出/serve.ps1","local server script fixture".getBytes(),
+            "维港 原产出/README.md","fixture readme".getBytes(),
+            "维港 原产出/.git/config.json","{\"private\":true}".getBytes()));
+        var uploaded=upload(author,"原始作品.zip",data,"SUBMISSION");assertThat(uploaded.status).as(uploaded.response.text).isEqualTo(201);
+        assertThat(uploaded.json.path("staticSite").asBoolean()).isTrue();
+        assertThat(uploaded.json.at("/preview/entrypoint").asText()).isEqualTo("维港 原产出/index.html");
+        String aid=uploaded.json.path("id").asText();assertThat(Files.readAllBytes(storage.blob(aid))).isEqualTo(data);
+        var version=publish(author,admin,createVersion(author,spec("FRONTEND","HUMAN_PAIRWISE","STATIC_SITE")));
+        String sid=submit(author,version,null,aid).path("id").asText();
+        String prefix="/internal/preview/submissions/"+sid+"/site/";
+        var entry=call(get(prefix+"index.html").header("X-Preview-Key","integration-test-only-preview-secret-32-characters"),null,null);
+        assertThat(entry.status).isEqualTo(302);
+        assertThat(entry.response.headers.get("location")).startsWith("/submissions/"+sid+"/site/").contains("%E7%BB%B4");
+        String encoded=org.springframework.web.util.UriUtils.encodePath("维港 原产出/场景.js",StandardCharsets.UTF_8);
+        var js=call(get(java.net.URI.create(prefix+encoded)).header("X-Preview-Key","integration-test-only-preview-secret-32-characters"),null,null);
+        assertThat(js.status).as(js.response.text).isEqualTo(200);assertThat(js.response.text).contains("window.fixture");
+        for(String path:List.of("维港 原产出/serve.ps1","维港 原产出/.git/config.json"))
+            assertThat(call(get(java.net.URI.create(prefix+org.springframework.web.util.UriUtils.encodePath(path,StandardCharsets.UTF_8))).header("X-Preview-Key","integration-test-only-preview-secret-32-characters"),null,null).status).isEqualTo(404);
+        assertThat(Files.readAllBytes(storage.blob(aid))).isEqualTo(data);
+    }
+
+    @Test void compiledDocsAreDetectedAheadOfUnbuiltSourceAndMissingBuildHasClearStatus() throws Exception {
+        var owner=user(false);
+        var result=upload(owner,"original.zip",zip(Map.of("project/docs/index.html","<script src='app.js'></script>".getBytes(),"project/docs/app.js","window.fixture=true".getBytes(),
+            "project/src/index.html","<script type='module' src='main.ts'></script>".getBytes(),"project/src/main.ts","const a:number=1".getBytes(),"project/README.md","fixture".getBytes())),"SUBMISSION");
+        assertThat(result.status).isEqualTo(201);assertThat(result.json.at("/preview/entrypoint").asText()).isEqualTo("project/docs/index.html");
+        var raw=upload(owner,"source.zip",zip(Map.of("index.html","<script type='module' src='main.ts'></script>".getBytes(),"main.ts","const a:number=1".getBytes())),"SUBMISSION");
+        assertThat(raw.status).isEqualTo(201);assertThat(raw.json.path("staticSite").asBoolean()).isFalse();assertThat(raw.json.at("/preview/status").asText()).isEqualTo("NEEDS_BUILD");
+    }
+
+    @Test void multiplePagesCanBeSelectedWithoutChangingOriginalArchiveAndChoiceBindsIdempotency() throws Exception {
+        var owner=user(false);byte[] data=zip(Map.of("a.html","<h1>A</h1>".getBytes(),"b.html","<h1>B</h1>".getBytes()));
+        var ambiguous=upload(owner,"pages.zip",data,"SUBMISSION");assertThat(ambiguous.status).isEqualTo(201);
+        assertThat(ambiguous.json.at("/preview/status").asText()).isEqualTo("CHOOSE_ENTRY");
+        String key="entry-"+suffix();
+        var picked=call(multipart("/api/v1/assets").file(new MockMultipartFile("file","pages.zip","application/zip",data)).param("purpose","SUBMISSION").param("entrypoint","b.html").header("Idempotency-Key",key),owner,null);
+        assertThat(picked.status).isEqualTo(201);assertThat(picked.json.at("/preview/entrypoint").asText()).isEqualTo("b.html");
+        assertThat(picked.json.path("sha256").asText()).isEqualTo(ambiguous.json.path("sha256").asText());
+        var conflict=call(multipart("/api/v1/assets").file(new MockMultipartFile("file","pages.zip","application/zip",data)).param("purpose","SUBMISSION").param("entrypoint","a.html").header("Idempotency-Key",key),owner,null);
+        assertThat(conflict.status).isEqualTo(409);
+        var invalid=call(multipart("/api/v1/assets").file(new MockMultipartFile("file","pages.zip","application/zip",data)).param("purpose","SUBMISSION").param("entrypoint","../a.html"),owner,null);
+        assertThat(invalid.status).isEqualTo(400);
+    }
+
+    @Test void unicodePathsStillRejectTraversalEncodedSeparatorsAndNormalisationCollisions() throws Exception {
+        var owner=user(false);
+        for(String name:List.of("../逃逸.html","作品/../../escape.txt","a\\b.html","a/%2e%2e/b.html","C:/index.html","a/CON.txt","a/../b.js"))
+            assertThat(upload(owner,"bad.zip",zip(Map.of(name,new byte[]{1})),"SUBMISSION").status).as(name).isEqualTo(400);
+        assertThat(upload(owner,"bad.zip",zip(Map.of("café.txt",new byte[]{1},"cafe\u0301.txt",new byte[]{2})),"SUBMISSION").status).isEqualTo(400);
+    }
+
+    @Test void blindVotesHideMetadataPreventDuplicatesAndKeepVotesOwned() throws Exception {
         var author = user(false); var admin = user(true); var a = user(false); var b = user(false); var judge = user(false);
         var version = publish(author, admin, createVersion(author, spec("WRITING", "HUMAN_PAIRWISE", "TEXT")));
         var left = submit(a, version, "The first fixture story.", null); var right = submit(b, version, "The second fixture story.", null);
         String versionId = version.path("id").asText();
-        assertThat(call(post("/api/v1/versions/" + versionId + "/pairs"), a, null).status).isEqualTo(409);
+        assertThat(call(post("/api/v1/versions/" + versionId + "/pairs?mode=COMMUNITY"), a, null).status).isEqualTo(200);
         var pair = call(post("/api/v1/versions/" + versionId + "/pairs"), judge, null);
         assertThat(pair.status).as(pair.response.text).isEqualTo(200);
         assertThat(pair.response.text).doesNotContain("fixture-model", a.id, b.id, left.path("id").asText(), right.path("id").asText());
@@ -283,7 +339,11 @@ class RegistryIntegrationTest {
         String benchmarkRef = schema.json.at("/paths/~1api~1v1~1benchmarks/post/requestBody/content/application~1json/schema/$ref").asText();
         assertThat(schema.json.at(benchmarkRef.substring(1)).path("properties").has("slug")).isTrue();
         assertThat(schema.json.at("/paths/~1api~1v1~1auth~1login/post/security").size()).isZero();
-        assertThat(schema.json.at("/paths/~1api~1v1~1benchmarks/post/security").size()).isEqualTo(1);
+        var security=schema.json.at("/paths/~1api~1v1~1benchmarks/post/security");
+        assertThat(security.size()).isEqualTo(2);
+        assertThat(security.get(0).has("bearerAuth")).isTrue();
+        assertThat(security.get(1).has("browserCookie")).isTrue();
+        assertThat(schema.json.at("/paths/~1api~1v1~1auth~1browser~1login/post/security").size()).isZero();
         assertThat(schema.response.text).doesNotContain("/internal/preview/");
         var scoreSchema = schema.json.path("components").path("schemas").path("io.openbenchhub.review.ReviewService.EvaluationView").path("properties").path("score");
         assertThat(scoreSchema.path("nullable").asBoolean() || scoreSchema.path("type").toString().contains("null")).isTrue();
